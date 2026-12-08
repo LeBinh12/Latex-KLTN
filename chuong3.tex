@@ -1,0 +1,24 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%+ Revised: 3/09/2014
+%+ Last revised: / /2014
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{chapter}{2}
+\chapter{GIẢI PHÁP  PHÁT HIỆN VÀ NGĂN CHẶN\\ TẤN CÔNG NGẬP LỤT}
+
+Chương này phân tích chi tiết một số giải pháp phát hiện và ngăn chặn tấn công ngập lụt đã được công bố. Qua đó, luận án chỉ ra một số tồn tại trong các giải pháp dựa trên giá trị ngưỡng và đề xuất hai giải pháp phát hiện, ngăn chặn tấn công ngập lụt tên là SMA và FADA. Đồng thời, luận án đã tích hợp chúng vào giao thức AODV tạo hai giao thức cải tiến SMAAODV và FAPRP có thể pháp hiện và ngăn chặn tấn công ngập lụt hiệu quả.
+
+\section{Giới thiệu}
+
+Điểm hạn chế của các giao thức định tuyến theo yêu cầu là các gói điều khiển tuyến không được thiết kế nhằm mục đích an ninh. Vì vậy, nút độc hại có thể tấn công mạng bằng cách phát liên tục gói tin với tần suất cao, được gọi là tấn công ngập lụt. Tin tặc có thể sử dụng gói RREQ, HELLO và gói DATA để tấn công, trong đó tấn công ngập lụt gói RREQ là gây hại nặng nhất do tạo ra bão quảng bá gói tin trên mạng, gây lãng phí tài nguyên và tăng hao phí truyền thông. Hình \ref{FD_Description} mô tả hai nút độc hại $M_1$ và $M_2$ thực hiện tấn công ngập lụt gói RREQ với hai tần suất tấn công là 10pkt/s và 20pkt/s, các nút còn lại là nút bình thường nên chúng khám phá tuyến thấp hơn rất nhiều so với hai nút $M_1$ và $M_2$.
+
+\section{Tiểu kết Chương 3}
+
+Chương này của luận án đã phân tích chi tiết và chỉ ra một số tồn tại của các giải pháp phát hiện và ngăn chặn tấn công ngập lụt, tiêu biểu như FAP, EFS và BI. Trên cơ sở ưu điểm và tồn tại của các giải pháp đã công bố, luận án đề xuất hai giải pháp an ninh tên là SMA và FADA với những ưu điểm sau:
+
+\begin{itemize}
+	\item [(1)] Giải pháp SMA sử dụng giá trị ngưỡng linh động theo điều kiện của mạng. Mỗi nút trong mạng có một giá trị ngưỡng khác nhau, giúp tăng hiệu quả phát hiện nút độc hại so với các giải pháp sử dụng ngưỡng cố định. Ngoài ra, SMA có tỷ lệ phát hiện nút độc hại tốt hơn giải pháp sử dụng ngưỡng động BI;
+	\item [(2)] Giải pháp FADA dựa trên lịch sử khám phá tuyến của nút để nhận biết một nút là độc hại hoặc bình thường. Dữ liệu huấn luyện cài đặt vào mỗi nút trước khi vận hành nên nút có thể phát hiện tấn công mạng ngay khi bắt đầu hoạt động. Kết quả mô phỏng cho thấy FADA có tỷ lệ phát hiện nút độc hại tốt hơn SMA và BI. Tỷ lệ phát hiện nút độc hại tỷ lệ thuận với độ lớn của véc-tơ tần suất khám phá tuyến, nhưng nếu độ lớn của véc-tơ lớn sẽ ảnh hưởng thời gian xử lý của thuật toán;
+	\item [(3)] Hiệu năng của giao thức FAPRP và SMAAODV được cải thiện rất nhiều trong môi trường bị tấn công ngập lụt. Đặc biệt, tỷ lệ gửi gói thành công của hai giao thức cải tiến FAPRP và SMAAODV thấp hơn một ít so với giao thức AODV trong môi trường mạng bình thường. Điều này cho thấy giải pháp an ninh FADA và SMA ít ảnh hưởng đến hiệu năng của giao thức gốc.	
+\end{itemize}
+
+Tuy nhiên, hạn chế của hai giao thức cải tiến là độ phức tạp cao hơn so với giao thức gốc. Việc chọn thời gian huấn luyện hiệu quả của giải pháp SMA là khó khăn và yêu cầu không xuất hiện nút độc hại khi huấn luyện.

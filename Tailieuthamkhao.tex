@@ -1,0 +1,81 @@
+\clearpage
+\chapter*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {\list{\@biblabel{\theenumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\arabic{enumiv}}}%
+      \sloppy
+      \clubpenalty
+      \@widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr{\@latex@warning{Empty `thebibliography' environment}}\endlist}
+\makeatother
+\section*{Tiếng Anh}
+
+\begin{thebibliography}{99}
+
+
+	\bibitem{rfc6455}
+	The Internet Engineering Task Force (IETF),
+	``RFC 6455: The WebSocket Protocol,''
+	Dec. 2011.
+	Available: \url{https://datatracker.ietf.org/doc/html/rfc6455}.
+	Accessed: Mar. 2026.
+
+	\bibitem{mdn_websocket}
+	Mozilla Developer Network (MDN),
+	``Introducing WebSockets,''
+	Mozilla Foundation, 2023.
+	Available: \url{https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API}.
+	Accessed: Mar. 2026.
+
+	\bibitem{effective_go}
+	The Go Authors,
+	``Effective Go: Concurrency,''
+	Google, 2023.
+	Available: \url{https://go.dev/doc/effective_go#concurrency}.
+	Accessed: Mar. 2026.
+
+	\bibitem{go_programming_language}
+	A. A. Donovan and B. W. Kernighan,
+	\emph{The Go Programming Language}.
+	Boston, MA, USA: Addison-Wesley Professional, 2015.
+	Available: \url{https://www.gopl.io/}.
+	Accessed: Mar. 2026.
+
+	\bibitem{kafka_confluent}
+	Confluent Inc.,
+	``Kafka Documentation: Introduction to Event Streaming,''
+	2023.
+	Available: \url{https://docs.confluent.io/kafka/introduction.html}.
+	Accessed: Mar. 2026.
+
+	\bibitem{goroutine_medium}
+	D. Phan,
+	``Go Series Part 3: Goroutines vs Threads -- Understanding Concurrency the Go Way,''
+	\emph{Medium}, 2023.
+	Available: \url{https://0xdps.medium.com/go-series-part-3-goroutines-vs-threads-understanding-concurrency-the-go-way-142e8529d393}.
+	Accessed: Mar. 2026.
+
+\section*{Tiếng Việt}
+
+	\bibitem{nosql_mongodb}
+	Trần Đức Trung,
+	\emph{NoSQL và MongoDB -- Lý thuyết và thực hành}.
+	Hà Nội: Nhà xuất bản Thông tin và Truyền thông, 2021.
+
+	\bibitem{elasticsearch_hcm}
+	Khoa Công nghệ Thông tin -- Trường Đại học Công nghiệp TP.HCM,
+	``Bài giảng Hệ thống tìm kiếm thông tin -- Elasticsearch,''
+	2022.
+	Available: \url{https://www.elastic.co/guide/index.html}.
+	Accessed: Mar. 2026.
+
+\end{thebibliography}

@@ -1,0 +1,28 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%+ Revised: 3/09/2014
+%+ Last revised: / /2014
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{chapter}{3}
+\chapter{GIẢI PHÁP BẢO MẬT ĐỊNH TUYẾN \\TRÊN MẠNG MANET}
+
+Chương này phân tích những hạn chế của hai giải pháp bảo mật định tuyến dựa trên chữ ký số là SAODV và ARAN \cite{AODV_ARAN_PER}. Để khắc phục tồn tại của hai giải pháp này, luận án đề xuất cơ chế xác thực tin cậy (TAM \cite{TAMAN}) và cơ chế quản lý chứng chỉ số (DCMM \cite{DCMM}) theo chuẩn X.509. Đồng thời, luận án tích hợp hai giải pháp đề xuất vào thuật toán khám phá tuyến của AODV, tạo giao thức TAMAN \cite{TAMAN}.
+
+\section{Giới thiệu}
+
+Các giải pháp phát hiện và ngăn chặn tấn công mạng chỉ hiệu quả riêng lẻ trước mỗi hình thức tấn công và có thể bị sai lầm nên hiệu quả an ninh hạn chế. Trong thời gian qua, đã có một số nghiên cứu công bố theo hướng bảo mật định tuyến. Ý tưởng là dựa vào mật khẩu sử dụng một lần (OTP \cite{OTP}) hoặc chữ ký số để kiểm tra an ninh, tiêu biểu là: H(AODV) \cite{HAODV}, OTP\_AODV \cite{OTP_AODV}, SAODV \cite{SAODV} và ARAN \cite{ARAN}. Chúng có ưu điểm là phát hiện hầu hết các hình thức tấn công hiện tại. Tuy nhiên, hạn chế của H(AODV) và OTP\_AODV là không hỗ trợ kiểm tra toàn vẹn gói tin nên không thể phát hiện gói tin bị thay đổi. SAODV không hỗ trợ cơ chế quản lý khóa nên nút độc hại có thể tấn công bằng cách sử dụng khóa giả mạo \cite{AODV_ARAN_PER}. ARAN cải thiện được hạn chế này, nhưng ARAN không xác định được chi phí định tuyến. Đặc biệt, SAODV và ARAN không thể phát hiện và ngăn chặn tấn công lỗ sâu ở chế độ ẩn \cite{SEAODV, WH_HM}. Chương này của luận án sẽ giải quyết hạn chế của SAODV và ARAN bằng cơ chế xác thực tin cậy (TAM) dựa trên chứng chỉ số (DC) theo chuẩn X509 \cite{X509} và cơ chế DCMM để quản lý, cung cấp và thu hồi DC cho nút thành viên.
+
+\section{Phân tích ưu và nhược điểm của một số giải pháp bảo mật \\ định tuyến}
+
+Một số giải pháp bảo mật định tuyến đã công bố trong thời gian qua được thống kê trong Hình \ref{Tree_Prevention_All_Solutions}. Phần này phân tích ưu và nhược điểm của các giải pháp an ninh trên nền tảng chữ ký số để làm cơ sở cho những đề xuất của luận án.
+
+
+\section{Tiểu kết Chương 4}
+
+Chương này của luận án đã phân tích chi tiết và chỉ ra một số tồn tại của hai giao thức an ninh SAODV và ARAN. Trên cơ sở ưu điểm và tồn tại, luận án đề xuất cơ chế xác thực tin cậy TAM và cơ chế quản lý chứng chỉ số DCMM. Đồng thời, luận án tích hợp TAM và DCMM vào giao thức AODV tạo giao thức an ninh TAMAN có những ưu điểm sau:
+
+\begin{itemize}
+	\item [(1)] TAMAN có thể phát hiện và ngăn chặn hầu hết các hình thức tấn công hiện tại như: Blackhole/ Sinkhole, Gayhole, Flooding and Wormhole. Ngoài ra, TAMAN có thể phát hiện nút độc hại sử dụng khóa giả mạo, cải thiện tồn tại của SAODV. Đặc biệt, TAMAN có thể phát hiện và ngăn chặn tấn công lỗ sâu ở chế độ ẩn, cải thiện hạn chế của ARAN, SAODV, H(AODV) và OTP\_AODV;
+	\item [(2)] Cơ chế DCMM của TAMAN có các chức năng như một PKI là: (1) Lưu trữ chứng chỉ số; (2) cung cấp; và (3) thu hồi chứng chỉ. Kết quả này đã khắc phục hạn chế của một số nghiên cứu đã công bố là yêu cầu điều kiện giả thuyết về hạ tầng khóa công khai hỗ trợ để quản lý, cung cấp và thu hồi chứng chỉ số.
+\end{itemize}
+
+Tuy nhiên, do sử dụng chữ ký số nên kích thước gói tin điều khiển tuyến và độ phức tạp thuật toán của TAMAN lớn hơn nhiều so với AODV. Hạn chế này là tương tự với SAODV và ARAN.

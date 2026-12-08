@@ -1,0 +1,77 @@
+\contentsline {section}{Lời cam đoan}{}{Doc-Start}%
+\contentsline {section}{Lời cảm ơn}{}{Doc-Start}%
+\contentsline {section}{Mục lục}{}{Doc-Start}%
+\contentsline {section}{Danh mục từ viết tắt}{}{table.caption.2}%
+\contentsline {section}{Danh mục hình ảnh và đồ thị}{}{chapter*.3}%
+\contentsline {section}{Danh mục bảng biểu}{}{chapter*.3}%
+\contentsline {section}{Mở đầu}{1}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}Cơ sở lý thuyết}{6}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Các công trình liên quan}{6}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Cơ sở lý thuyết và kiến trúc hệ thống}{7}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Lý thuyết về lập trình bất đồng bộ và goroutine trong Golang}{7}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Lý thuyết về WebSocket}{8}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Lý thuyết về hệ thống phân tán và mô hình Publish/Subscribe}{9}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Lý thuyết về Apache Kafka và Message Streaming}{9}{subsection.1.2.4}%
+\contentsline {subsection}{\numberline {1.2.5}Lý thuyết về cơ sở dữ liệu NoSQL -- MongoDB}{11}{subsection.1.2.5}%
+\contentsline {subsection}{\numberline {1.2.6}Lý thuyết về hệ thống tìm kiếm -- Elasticsearch}{12}{subsection.1.2.6}%
+\contentsline {chapter}{\numberline {2}XÂY DỰNG CHƯƠNG TRÌNH}{14}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Đặt tả hệ thống và các biểu mẫu}{14}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Thiết kế cơ sở dữ liệu}{16}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Các mô hình phân tích thiết kế hệ thống}{30}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Sơ đồ hệ thống (System Diagram)}{30}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Sơ đồ Use Case}{31}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Sơ đồ Lớp (Class Diagram)}{39}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Sơ đồ Tuần tự (Sequence Diagram)}{41}{subsection.2.3.4}%
+\contentsline {section}{\numberline {2.4}Mô-đun tiêu biểu trong đề tài}{48}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Quy trình xử lý gửi tin nhắn}{48}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Quy trình tải lịch sử tin nhắn}{50}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Quy trình xử lý tìm kiếm tin nhắn thống chat thời gian thực}{52}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Quy trình xử lý cập nhật trạng thái tin nhắn trong hệ thống chat thời gian thực}{53}{subsection.2.4.4}%
+\contentsline {subsection}{\numberline {2.4.5}Quy trình xử lý tạo nhóm nhắn tin}{55}{subsection.2.4.5}%
+\contentsline {subsection}{\numberline {2.4.6}Quy trình xử lý quản lý nhóm}{57}{subsection.2.4.6}%
+\contentsline {section}{\numberline {2.5}Các công cụ, điều khiển tiêu biểu sử dụng để xây dựng demo}{59}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Visual Studio Code}{59}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Docker}{59}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Ngôn ngữ Backend Golang (Go)}{60}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Thư viện React và ngôn ngữ TypeScript}{60}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}Hệ thống hàng đợi thông điệp Apache Kafka}{60}{subsection.2.5.5}%
+\contentsline {subsection}{\numberline {2.5.6}Cơ sở dữ liệu NoSQL MongoDB}{61}{subsection.2.5.6}%
+\contentsline {subsection}{\numberline {2.5.7}Công cụ tìm kiếm Elasticsearch}{61}{subsection.2.5.7}%
+\contentsline {subsection}{\numberline {2.5.8}Hệ thống lưu trữ đối tượng MinIO}{61}{subsection.2.5.8}%
+\contentsline {section}{\numberline {2.6}Giới thiệu một số giao diện chính của chương trình}{62}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Giao diện đăng nhập hệ thống}{62}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Giao diện chính của hệ thống}{63}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Giao diện nhắn tin}{64}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}Giao diện tìm kiếm tin nhắn}{65}{subsection.2.6.4}%
+\contentsline {subsection}{\numberline {2.6.5}Giao diện thông tin hội thoại}{66}{subsection.2.6.5}%
+\contentsline {subsection}{\numberline {2.6.6}Giao diện tạo nhóm nhắn tin}{68}{subsection.2.6.6}%
+\contentsline {subsection}{\numberline {2.6.7}Giao diện thông tin cá nhân}{69}{subsection.2.6.7}%
+\contentsline {subsection}{\numberline {2.6.8}Giao diện giao việc}{70}{subsection.2.6.8}%
+\contentsline {subsection}{\numberline {2.6.9}Giao diện tạo công việc}{71}{subsection.2.6.9}%
+\contentsline {subsection}{\numberline {2.6.10}Giao diện chi tiết công việc}{73}{subsection.2.6.10}%
+\contentsline {subsection}{\numberline {2.6.11}Giao diện quản trị hệ thống}{74}{subsection.2.6.11}%
+\contentsline {subsection}{\numberline {2.6.12}Giao diện quản lý người dùng}{76}{subsection.2.6.12}%
+\contentsline {subsection}{\numberline {2.6.13}Giao diện quản lý vai trò}{77}{subsection.2.6.13}%
+\contentsline {subsection}{\numberline {2.6.14}Giao diện ma trận phân quyền}{79}{subsection.2.6.14}%
+\contentsline {chapter}{\numberline {3}ĐÁNH GIÁ HIỆU NĂNG VÀ KIỂM THỬ CHỊU TẢI}{81}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Mục tiêu kiểm thử}{81}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Môi trường kiểm thử}{82}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Cấu hình phần cứng}{82}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Cấu hình phần mềm}{83}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Giới thiệu công cụ kiểm thử}{83}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Kiến trúc và kỹ thuật kiểm thử}{84}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Các chỉ số kiểm thử}{85}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Kịch bản và kết quả kiểm thử}{86}{section.3.6}%
+\contentsline {section}{\numberline {3.7}So sánh và đánh giá kết quả kiểm thử}{91}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Phân tích và so sánh khả năng thiết lập và duy trì kết nối}{91}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Phân tích và so sánh mức sử dụng CPU theo các mức tải kết nối đồng thời}{92}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Phân tích và so sánh mức sử dụng bộ nhớ RAM theo các mức tải kết nối đồng thời}{93}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.4}Kết luận kiểm thử hiệu năng}{95}{subsection.3.7.4}%
+\contentsline {chapter}{\numberline {4}GIẢI PHÁP BẢO MẬT ĐỊNH TUYẾN \\TRÊN MẠNG MANET}{96}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Giới thiệu}{96}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Phân tích ưu và nhược điểm của một số giải pháp bảo mật \\ định tuyến}{96}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Tiểu kết Chương 4}{97}{section.4.3}%
+\contentsline {section}{KẾT LUẬN}{97}{section.4.3}%
+\contentsline {section}{DANH MỤC CÔNG TRÌNH CỦA TÁC GIẢ}{100}{section.4.3}%
+\contentsline {section}{TÀI LIỆU THAM KHẢO}{102}{chapter*.64}%
+\contentsfinish 

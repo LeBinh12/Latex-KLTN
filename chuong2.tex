@@ -1,0 +1,2172 @@
+﻿\chapter{XÂY DỰNG CHƯƠNG TRÌNH}
+\label{ch:system_design}
+
+Trong chương này, đề tài tập trung trình bày quá trình phân tích và thiết kế chi tiết cho hệ thống nhắn tin và thông báo thời gian thực. Nội dung chương bao gồm việc đặc tả các yêu cầu chức năng và phi chức năng, thiết kế cấu trúc cơ sở dữ liệu trên nền tảng NoSQL MongoDB để đảm bảo tính linh hoạt và khả năng mở rộng, cùng việc xây dựng các mô hình phân tích hệ thống như sơ đồ Use Case, sơ đồ Lớp và sơ đồ Tuần tự. Qua đó, chương này cung cấp một cái nhìn tổng thể về kiến trúc và cơ chế vận hành của hệ thống, làm nền tảng cho việc triển khai và đánh giá hiệu năng.
+
+\section{Đặt tả hệ thống và các biểu mẫu}
+\label{sec:design_specs}
+
+Hệ thống nhắn tin và thông báo thời gian thực được xây dựng với mục tiêu cung cấp khả năng trao đổi thông tin tức thì giữa các người dùng thông qua WebSocket và Kafka. 
+Backend của hệ thống được triển khai bằng Golang, chịu trách nhiệm duy trì kết nối, xử lý logic và trung chuyển tin nhắn. 
+MongoDB được sử dụng để lưu trữ lịch sử tin nhắn, trong khi Kafka đóng vai trò là \textit{message streaming} giúp phân phối sự kiện theo mô hình \textit{publish/subscribe} và đồng thời chuyển dữ liệu vào cơ sở dữ liệu.
+
+Các chức năng chính của hệ thống bao gồm:
+
+\begin{itemize}
+	\item Thiết lập kết nối WebSocket giữa client và server.
+	\item Gửi và nhận tin nhắn 1-1 hoặc tin nhắn nhóm theo thời gian thực.
+	\item Sử dụng Kafka để trung chuyển tin nhắn nhằm đảm bảo không mất dữ liệu.
+	\item Lưu trữ tin nhắn vào MongoDB.
+	\item Xử lý các thông báo thời gian thực.
+	\item Quản lý danh sách người dùng đang online hoặc offline.
+\end{itemize}
+
+\subsubsection*{Yêu cầu chức năng}
+
+\begin{itemize}
+	\item Hệ thống phải cho phép người dùng thiết lập kết nối WebSocket với server.
+	\item Hệ thống phải cho phép gửi tin nhắn từ client đến server.
+	\item Hệ thống phải phân phối tin nhắn đến đúng người nhận theo thời gian thực.
+	\item Tin nhắn phải được lưu trữ vào MongoDB.
+	\item Tìm kiếm tin nhắn phải nhanh nhờ Elasticsearch
+	\item Kafka phải đảm bảo tin nhắn không bị mất khi xảy ra lỗi server.
+	\item Hệ thống phải hiển thị danh sách người dùng đang online.
+	\item Người dùng phải nhận được thông báo thời gian thực khi có tin nhắn mới.
+	\item Người dùng có thể tạo nhóm nhắn tin.
+	\item Người dùng có thể tìm kiếm nhanh các tin nhắn cá nhân hoặc tin nhắn nhóm.
+\end{itemize}
+
+\subsubsection*{Yêu cầu phi chức năng}
+
+\textbf{Hiệu năng (Performance):}
+\begin{itemize}
+	\item Độ trễ truyền tin của hệ thống nhỏ hơn 200ms trong điều kiện mạng bình thường.
+	\item Hệ thống phải xử lý tối thiểu 3.000 tin nhắn mỗi phút trong điều kiện hoạt động bình thường.
+	\item Thời gian phản hồi của các API REST không được vượt quá 500ms ở mức tải trung bình.
+	\item Kết quả tìm kiếm tin nhắn phải được trả về trong vòng 1 giây đối với dữ liệu lịch sử lên đến 1 triệu bản ghi.
+\end{itemize}
+
+\textbf{Khả năng mở rộng (Scalability):}
+\begin{itemize}
+	\item Kiến trúc hệ thống phải hỗ trợ mở rộng theo chiều ngang (horizontal scaling) bằng cách tăng số lượng instance dịch vụ mà không cần thay đổi mã nguồn.
+	\item Apache Kafka phải được cấu hình với ít nhất 3 broker và cơ chế replica để đảm bảo không mất sự kiện khi một broker gặp sự cố.
+	\item MongoDB phải được triển khai theo mô hình replica set, hỗ trợ đọc dữ liệu từ các node phụ để giảm tải cho node chính.
+\end{itemize}
+
+\textbf{Độ tin cậy và sẵn sàng (Reliability \& Availability):}
+\begin{itemize}
+	\item Hệ thống phải đảm bảo tin nhắn không bị mất trong trường hợp dịch vụ WebSocket Server bị khởi động lại đột ngột, nhờ cơ chế lưu trữ bền vững của Kafka.
+	\item Client phải tự động thực hiện kết nối lại (reconnect) khi mất kết nối WebSocket, với cơ chế exponential backoff để tránh tạo quá nhiều yêu cầu kết nối liên tiếp.
+	\item Hệ thống phải đạt độ sẵn sàng ít nhất 99\% trong giờ làm việc của trường.
+\end{itemize}
+
+\textbf{Bảo mật (Security):}
+\begin{itemize}
+	\item Tất cả kết nối WebSocket và API phải được xác thực bằng JWT (JSON Web Token) trước khi xử lý bất kỳ yêu cầu nào.
+	\item Mật khẩu người dùng phải được băm bằng thuật toán bcrypt với hệ số cost phù hợp trước khi lưu vào cơ sở dữ liệu.
+	\item Dữ liệu truyền qua mạng phải được mã hóa bằng giao thức TLS/HTTPS.
+	\item Hệ thống phân quyền phải kiểm tra quyền truy cập (authorization) ở cấp độ API Gateway trước khi cho phép thực hiện tác vụ.
+\end{itemize}
+
+\textbf{Khả năng bảo trì (Maintainability):}
+\begin{itemize}
+	\item Mã nguồn phải được tổ chức theo kiến trúc rõ ràng, tách biệt giữa các lớp xử lý nghiệp vụ, truy cập dữ liệu và giao tiếp mạng.
+	\item Hệ thống phải ghi log (logging) đầy đủ các sự kiện quan trọng để hỗ trợ truy vết lỗi và giám sát hoạt động.
+	\item Các dịch vụ phải được đóng gói bằng Docker để đảm bảo môi trường triển khai nhất quán giữa development và production.
+\end{itemize}
+
+\section{Thiết kế cơ sở dữ liệu}
+\label{sec:design_database}
+
+Hệ thống nhắn tin và thông báo thời gian thực yêu cầu khả năng xử lý lượng lớn dữ liệu phi cấu trúc hoặc bán cấu trúc với tốc độ ghi cực kỳ nhanh. Do đó, đề tài lựa chọn hệ quản trị cơ sở dữ liệu NoSQL MongoDB làm nền tảng lưu trữ chính. MongoDB hoạt động dựa trên cơ chế hướng tài liệu (document-oriented), lưu trữ dữ liệu dưới định dạng BSON (Binary JSON) linh hoạt, cho phép dễ dàng mở rộng theo chiều ngang (horizontal scaling) thông qua cơ chế sharding và replica set. Việc thiết kế cơ sở dữ liệu được tối ưu hóa theo hướng giảm thiểu tối đa các truy vấn liên kết phức tạp (JOIN) vốn là điểm yếu của các cơ sở dữ liệu quan hệ truyền thống khi xử lý tải cao.
+
+Trong quá trình thiết kế các bộ sưu tập (collections), đề tài áp dụng cả hai chiến lược nhúng dữ liệu (embedding) và tham chiếu dữ liệu (referencing) một cách hợp lý. Đối với các dữ liệu ít thay đổi hoặc có kích thước nhỏ như tin nhắn trả lời rút gọn hay trạng thái cảm xúc, cơ chế nhúng sẽ được ưu tiên để tối ưu hóa tốc độ đọc dữ liệu trong một lần truy vấn. Ngược lại, đối với các thực thể độc lập có xu hướng tăng trưởng lớn theo thời gian như người dùng, tin nhắn, nhóm chat hay tệp tin đa phương tiện, cơ chế tham chiếu thông qua trường định danh độc nhất \textit{\_id} (ObjectID) sẽ được áp dụng nhằm tránh vượt quá giới hạn dung lượng tài liệu 16MB của MongoDB. Dưới đây là chi tiết thiết kế các bảng (collections) chính được triển khai trong hệ thống:
+
+Bảng~\ref{tab:db_users} lưu trữ toàn bộ thông tin tài khoản và hồ sơ cá nhân của người dùng sau khi hoàn tất quy trình đăng ký thành công trên hệ thống. Bên cạnh các dữ liệu cơ bản phục vụ đăng nhập như tên tài khoản, mật khẩu băm bảo mật và địa chỉ email, bảng còn lưu trữ chi tiết cá nhân phục vụ việc thiết lập trang cá nhân như tên hiển thị, ảnh đại diện, ngày sinh, và giới tính. Đồng thời, các trường mốc thời gian tạo mới và cập nhật cũng được lưu lại giúp hệ thống dễ dàng theo dõi lịch sử hoạt động, kiểm tra xem hồ sơ của người dùng đã được điền đầy đủ hay chưa để đưa ra các gợi ý tối ưu trải nghiệm. Các trường dữ liệu quan trọng như tên tài khoản và địa chỉ email cũng được thiết lập chỉ mục duy nhất nhằm đảm bảo tính toàn vẹn và ngăn ngừa việc đăng ký tài khoản trùng lặp.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng người dùng}
+	\label{tab:db_users}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		\_id & ObjectID & ID duy nhất của người dùng \\
+		
+		username & String & Tài khoản đăng nhập \\
+		
+		password & String & Mật khẩu đã được mã hóa (hash) để đăng nhập \\
+		
+		email & String & Email liên hệ với người dùng \\
+		
+		display\_name & String & Tên hiển thị của người dùng \\
+		
+		avatar & String & Ảnh đại diện người dùng (URL hoặc đường dẫn) \\
+		
+		birthday & Datetime & Ngày tháng năm sinh của người dùng \\
+		
+		gender & String & Giới tính của người dùng \\
+		
+		is\_profile\_complete & Boolean & Đánh dấu người dùng đã hoàn thành thông tin hồ sơ hay chưa \\
+		
+		created\_at & Datetime & Thời gian tạo tài khoản \\
+		
+		updated\_at & Datetime & Thời gian cập nhật thông tin tài khoản \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_messages} là collection trung tâm chịu trách nhiệm lưu trữ chi tiết toàn bộ nội dung và lịch sử tin nhắn được trao đổi qua lại giữa các thực thể trong hệ thống chat. Dữ liệu tin nhắn được thiết kế linh hoạt để hỗ trợ cả cuộc hội thoại cá nhân (1-1) lẫn hội thoại nhóm bằng các trường liên kết tùy biến dạng nullable đến người nhận hoặc nhóm chat. Ngoài nội dung văn bản thuần túy, bảng còn lưu trữ thông tin về tệp đính kèm đa phương tiện, trạng thái đọc nhận tin nhắn, phản ứng cảm xúc của các thành viên, cùng cấu trúc phân cấp tin nhắn cha-con để xây dựng luồng thảo luận sâu (thread) trong nhóm một cách có tổ chức.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng tin nhắn}
+	\label{tab:db_messages}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, MongoDB tự sinh \\
+		
+		sender\_id & ObjectID & ID người gửi \\
+		
+		receiver\_id & ObjectID & ID người nhận nếu là tin nhắn cá nhân (nullable) \\
+		
+		group\_id & ObjectID & ID nhóm chat nếu tin nhắn được gửi trong nhóm (nullable) \\
+		
+		media\_ids & Array[ObjectID] & Tham chiếu đến các media liên quan như hình ảnh, video hoặc file \\
+		
+		type & String & Loại tin nhắn: "text", "image", "video", "file" \\
+		
+		content & String & Nội dung tin nhắn \\
+		
+		created\_at & Datetime & Thời gian gửi tin \\
+		
+		status & Enum / String & Trạng thái tin nhắn: "sent", "delivered", "seen", "failed" \\
+		
+		is\_read & Boolean & Đánh dấu tin nhắn đã được đọc hay chưa \\
+		
+		deleted\_for & Array[ObjectID] & Danh sách người dùng đã xóa tin nhắn này (xóa cục bộ) \\
+		
+		reply & Object & Thông tin tin nhắn được trả lời (ReplyMessageMini), có thể null \\
+		
+		reaction & Object & Thông tin cảm xúc của tin nhắn \\
+		
+		thread\_depth & Number & Độ sâu của chuỗi bình luận tin nhắn \\
+		
+		parent\_message\_id & ObjectID & Mã của tin nhắn cha trong chuỗi bình luận \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_user_status} đảm nhận vai trò lưu trữ trạng thái hoạt động thời gian thực của người dùng trong hệ thống nhằm hỗ trợ hiển thị các chỉ báo trực tuyến (online/offline/away). Khi người dùng thực hiện kết nối hoặc ngắt kết nối WebSocket với máy chủ, hệ thống sẽ tự động cập nhật bản ghi tương ứng để thông báo trạng thái mới đến danh sách bạn bè và các thành viên nhóm chat liên quan. Thông qua việc ghi nhận mốc thời gian cập nhật trạng thái gần nhất, hệ thống có thể dễ dàng quản lý phiên làm việc, hỗ trợ kiểm tra thời gian hoạt động cuối cùng của người dùng khi họ không online và dọn dẹp các kết nối ảo còn tồn đọng.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng trạng thái người dùng}
+	\label{tab:db_user_status}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & ID duy nhất của trạng thái người dùng \\
+		
+		user\_id & ObjectID & ID của người dùng tương ứng \\
+		
+		status & String & Trạng thái hoạt động của người dùng (online, offline, away) \\
+		
+		updated\_at & Datetime & Thời gian cập nhật trạng thái gần nhất \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_chat_settings} được thiết kế để lưu trữ các tùy chọn cấu hình và thiết lập trò chuyện cá nhân hóa của từng người dùng đối với mỗi cuộc hội thoại cụ thể. Các cấu hình này giúp người dùng kiểm soát tốt hơn cách họ nhận thông báo từ hệ thống, bao gồm trạng thái bật/tắt âm thanh, tắt thông báo tạm thời trong một khoảng thời gian nhất định (sử dụng trường mốc thời gian kết thúc) hoặc tắt thông báo vĩnh viễn. Nhờ việc phân chia thiết lập riêng biệt theo cặp người dùng hoặc theo nhóm, hệ thống có thể tối ưu hóa hiệu năng đẩy thông báo đẩy (push notification) trên điện thoại và trình duyệt web mà không cần truy vấn cấu hình phức tạp. Để đảm bảo tốc độ phản hồi tối ưu khi người dùng gửi tin nhắn, một chỉ mục liên hợp (compound index) được thiết lập trên hai trường \textit{user\_id} và \textit{target\_id}. Điều này cho phép dịch vụ thông báo truy xuất cấu hình tắt tiếng của người nhận gần như tức thời trước khi quyết định kích hoạt tiến trình gửi Firebase Cloud Messaging (FCM). Hơn nữa, việc tách rời các tùy chọn cấu hình này ra khỏi bộ sưu tập tin nhắn chính giúp giảm thiểu tối đa kích thước tài liệu tin nhắn và tránh hiện tượng xung đột khóa (lock contention) trên các bảng có tần suất ghi cao. Các giá trị mặc định của cấu hình sẽ tự động được áp dụng nếu bản ghi tương ứng chưa tồn tại, giúp tiết kiệm không gian lưu trữ cho cơ sở dữ liệu. Thiết kế này cũng hỗ trợ khả năng mở rộng trong tương lai như bổ sung các cài đặt về hình nền phòng chat hoặc trạng thái ghim cuộc hội thoại lên đầu danh sách một cách dễ dàng.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng cài đặt chat của người dùng}
+	\label{tab:db_chat_settings}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính của bản ghi, được MongoDB tự động sinh \\
+		
+		user\_id & ObjectID & ID người dùng thực hiện cấu hình thông báo \\
+		
+		target\_id & ObjectID & ID mục tiêu có thể là người dùng khác hoặc nhóm chat \\
+		
+		is\_group & Boolean & Đánh dấu mục tiêu là nhóm (true) hay hội thoại cá nhân (false) \\
+		
+		is\_muted & Boolean & Trạng thái tắt thông báo (true: đã tắt, false: đang bật) \\
+		
+		mute\_until & Datetime (nullable) & Thời điểm kết thúc tắt thông báo tạm thời; giá trị null nếu tắt vĩnh viễn hoặc chưa tắt \\
+		
+		created\_at & Datetime & Thời gian bản ghi được tạo \\
+		
+		updated\_at & Datetime & Thời gian cập nhật bản ghi gần nhất \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_reply_message} lưu trữ các thông tin tóm tắt và lược giản của tin nhắn gốc khi người dùng thực hiện hành vi trả lời (reply) một tin nhắn cụ thể trong luồng trò chuyện. Thay vì phải thực hiện truy vấn kết nối (join) phức tạp hoặc truy xuất ngược toàn bộ collection tin nhắn lớn, hệ thống nhúng trực tiếp tài liệu mini này vào tin nhắn mới để hiển thị nhanh nội dung, tên người gửi gốc và loại phương tiện của tin nhắn gốc. Cách tiếp cận này giúp tối ưu hóa hiệu năng hiển thị trên giao diện người dùng, giảm độ trễ phản hồi từ cơ sở dữ liệu và đảm bảo thông tin ngữ cảnh của cuộc trò chuyện luôn được hiển thị nhất quán. Thiết kế phi chuẩn hóa (denormalization) này cực kỳ hiệu quả trong MongoDB vì nó chuyển đổi một thao tác truy xuất dữ liệu phân tán vốn tốn kém thành một thao tác đọc tuần tự đơn lẻ (single read operation). Khi một người dùng tải lịch sử cuộc trò chuyện chứa hàng trăm tin nhắn phản hồi, việc nhúng sẵn thông tin gốc giúp máy chủ tránh được hiện tượng bão hòa truy vấn đọc (read amplification) và giảm đáng kể thời gian phản hồi API. Đặc biệt, nếu tin nhắn gốc bị xóa hoặc bị thay đổi trạng thái trong tương lai, phần thông tin tóm tắt được lưu trữ tĩnh trong tài liệu trả lời này vẫn giữ nguyên, giúp bảo toàn mạch ngữ cảnh lịch sử cho cuộc hội thoại mà không bị đứt gãy. Hơn nữa, kích thước của đối tượng nhúng này được giới hạn chặt chẽ bằng cách chỉ cắt lấy một đoạn ngắn (snippet) của nội dung gốc, từ đó bảo đảm tài liệu tin nhắn cha luôn nằm trong tầm kiểm soát về mặt bộ nhớ và băng thông truyền tải qua mạng.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng thông tin tin nhắn trả lời}
+	\label{tab:db_reply_message}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		id & ObjectID & ID của tin nhắn gốc được trả lời \\
+		
+		sender & String & Người gửi của tin nhắn gốc \\
+		
+		content & String & Nội dung của tin nhắn gốc \\
+		
+		media\_url & String & Đường dẫn đến media liên quan (nếu có), có thể null \\
+		
+		type & String & Loại tin nhắn gốc: text, image, video, file \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_message_seen} được thiết kế để quản lý trạng thái đã xem tin nhắn của từng người dùng trong phạm vi các cuộc trò chuyện cá nhân hoặc nhóm chat mà họ tham gia. Thay vì đánh dấu trạng thái đã đọc trên từng bản ghi tin nhắn riêng lẻ — một cách tiếp cận gây tốn kém chi phí ghi dữ liệu khi số lượng thành viên nhóm lớn — hệ thống chỉ lưu trữ một bản ghi duy nhất cho mỗi cặp (người dùng, cuộc hội thoại), ghi nhận ID của tin nhắn cuối cùng mà người dùng đó đã xem.
+
+Nhờ cách tiếp cận này, khi cần tính số lượng tin nhắn chưa đọc (unread count), hệ thống chỉ cần so sánh \textit{last\_seen\_message\_id} được lưu trong bảng với ID của tin nhắn mới nhất trong cuộc hội thoại. Toàn bộ quá trình này được thực hiện bằng một truy vấn đếm đơn giản trên tập con tin nhắn có ID lớn hơn \textit{last\_seen\_message\_id}, giúp hệ thống tránh phải quét toàn bộ lịch sử hội thoại và giảm đáng kể tải cho cơ sở dữ liệu dưới điều kiện nhiều người dùng đồng thời truy cập.
+
+Bảng này cũng đóng vai trò then chốt trong cơ chế đồng bộ hóa đa thiết bị. Khi người dùng đọc tin nhắn trên thiết bị A (ví dụ máy tính bàn), bản ghi \textit{last\_seen\_message\_id} sẽ được cập nhật ngay lập tức. Khi thiết bị B (điện thoại di động) kết nối lại với hệ thống, nó sẽ truy vấn bảng này để lấy giá trị mới nhất và cập nhật lại trạng thái hiển thị tin nhắn, đảm bảo người dùng không thấy lại các thông báo tin nhắn chưa đọc đã được xử lý trên thiết bị khác.
+
+Ngoài ra, thông tin trong bảng còn được WebSocket Server sử dụng để phát sự kiện \textit{seen} theo thời gian thực đến phía người gửi — giúp hiển thị dấu tích xanh (đã xem) ngay khi người nhận mở tin nhắn, tương tự như cơ chế hoạt động của các ứng dụng nhắn tin phổ biến hiện nay.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng trạng thái đã xem tin nhắn}
+	\label{tab:db_message_seen}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		user\_id & ObjectID & ID người dùng đã xem tin nhắn \\
+		
+		conversation\_id & ObjectID & ID cuộc hội thoại (có thể là hội thoại cá nhân hoặc nhóm) \\
+		
+		last\_seen\_message\_id & ObjectID & ID của tin nhắn cuối cùng mà người dùng đã xem \\
+		
+		updated\_at & Datetime & Thời gian cập nhật trạng thái xem tin nhắn gần nhất \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_groups} lưu trữ toàn bộ thông tin cấu hình và siêu dữ liệu (metadata) của các phòng trò chuyện nhóm được khởi tạo trên hệ thống chat nội bộ. Các thuộc tính cốt lõi bao gồm tên đại diện của nhóm, liên kết ảnh biểu tượng, mã định danh của người dùng sáng lập nhóm (creator) cùng trạng thái hoạt động hiện tại của nhóm (chẳng hạn như hoạt động, lưu trữ hoặc đã xóa). Cơ sở dữ liệu này giúp hệ thống quản lý tập trung vòng đời của nhóm chat, cung cấp thông tin cơ bản để hiển thị trên danh sách hội thoại của các thành viên và hỗ trợ kiểm soát tính toàn vẹn khi thực hiện các hoạt động tương tác nhóm.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng nhóm chat}
+	\label{tab:db_groups}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		name & String & Tên của nhóm chat \\
+		
+		image & String & Ảnh đại diện của nhóm (URL hoặc đường dẫn lưu trữ) \\
+		
+		creator\_id & ObjectID & ID của người tạo nhóm \\
+		
+		status & String & Trạng thái của nhóm (active, archived, deleted) \\
+		
+		created\_at & Datetime & Thời gian tạo nhóm \\
+		
+		updated\_at & Datetime & Thời gian cập nhật thông tin nhóm gần nhất \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_group_members} đóng vai trò là cầu nối liên kết mối quan hệ nhiều-nhiều giữa người dùng và các nhóm trò chuyện trong cơ sở dữ liệu của hệ thống. Bên cạnh việc lưu giữ mã định danh nhóm và mã người dùng tham gia, bảng còn ghi nhận vai trò cụ thể của từng thành viên trong nhóm (như chủ sở hữu, quản trị viên hoặc thành viên thường) cùng thời điểm gia nhập. Thông tin này được sử dụng để phân quyền thực hiện các thao tác quản trị nhóm như thêm thành viên, xóa thành viên, chỉ định vai trò và kiểm tra quyền gửi tin nhắn trong các kênh chat tương ứng.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng thành viên nhóm}
+	\label{tab:db_group_members}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		group\_id & ObjectID & ID của nhóm mà người dùng tham gia \\
+		
+		user\_id & ObjectID & ID của người dùng là thành viên trong nhóm \\
+		
+		role & String & Vai trò của thành viên trong nhóm (owner, admin, member) \\
+		
+		status & String & Trạng thái của thành viên trong nhóm (active, left, removed) \\
+		
+		joined\_at & Datetime & Thời gian người dùng tham gia nhóm \\
+		
+		created\_at & Datetime & Thời gian bản ghi được tạo \\
+		
+		updated\_at & Datetime & Thời gian bản ghi được cập nhật gần nhất \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_media} chịu trách nhiệm quản lý và lưu giữ thông tin chi tiết về tất cả các tệp đính kèm đa phương tiện được người dùng tải lên hệ thống trong quá trình nhắn tin. Các thông tin kỹ thuật được lưu lại bao gồm phân loại phương tiện (hình ảnh, video, âm thanh hoặc tài liệu), tên gốc của tệp, dung lượng đo bằng byte và liên kết đường dẫn truy cập trực tiếp trên máy chủ hoặc dịch vụ lưu trữ đám mây. Việc quản lý tệp tin qua bảng riêng biệt giúp hệ thống kiểm soát dung lượng lưu trữ hiệu quả, hỗ trợ tìm kiếm lại các phương tiện đã chia sẻ trong cuộc trò chuyện và tối ưu hóa tốc độ tải dữ liệu trên client.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng media}
+	\label{tab:db_media}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		type & String & Loại media: image, video hoặc file \\
+		
+		filename & String & Tên gốc của tệp được tải lên \\
+		
+		size & Int64 & Kích thước của tệp (đơn vị byte) \\
+		
+		url & String & Đường dẫn hoặc URL truy cập tệp \\
+		
+		created\_at & Datetime & Thời gian bản ghi được tạo \\
+		
+		updated\_at & Datetime & Thời gian cập nhật bản ghi gần nhất \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_pinned_messages} được sử dụng để quản lý danh sách các tin nhắn quan trọng được người dùng thực hiện ghim lên phần đầu của các cuộc trò chuyện cá nhân hoặc phòng chat nhóm. Mỗi bản ghi trong bảng sẽ tham chiếu trực tiếp đến mã tin nhắn được ghim, mã cuộc hội thoại chứa tin nhắn đó, thông tin người thực hiện thao tác ghim cùng mốc thời gian ghim. Nhờ vào bảng này, các thành viên trong cuộc hội thoại có thể nhanh chóng xem lại các thông báo, tài liệu chia sẻ hoặc các nội dung quan trọng cần chú ý mà không cần phải cuộn tìm thủ công trong lịch sử tin nhắn dài.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng tin nhắn ghim}
+	\label{tab:db_pinned_messages}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		conversation\_id & ObjectID & ID của cuộc hội thoại hoặc nhóm chat \\
+		
+		message\_id & ObjectID & ID của tin nhắn được ghim \\
+		
+		pinned\_by & ObjectID & ID của người thực hiện ghim tin nhắn \\
+		
+		pinned\_at & Datetime & Thời gian tin nhắn được ghim \\
+		
+		note & String & Ghi chú thêm cho tin nhắn ghim (nếu có) \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_roles} lưu trữ định nghĩa chi tiết về các vai trò quản trị và phân quyền người dùng trong phạm vi toàn hệ thống hoặc trong các phân hệ quản lý cụ thể. Mỗi vai trò được định danh bằng một mã duy nhất và đi kèm với tên hiển thị cùng mô tả chi tiết để phân biệt quyền hạn (chẳng hạn như Quản trị viên hệ thống, Quản trị viên phòng ban, Thành viên). Việc trừu tượng hóa các quyền thành từng vai trò riêng biệt giúp người quản trị dễ dàng phân bổ, thay đổi và quản lý quyền hạn của lượng lớn tài khoản người dùng một cách nhất quán và an toàn.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng vai trò}
+	\label{tab:db_roles}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		code & String & Mã định danh của vai trò \\
+		
+		name & String & Tên vai trò (ví dụ: admin, moderator, member) \\
+		
+		description & String & Mô tả chi tiết về vai trò \\
+		
+		created\_at & Datetime & Thời gian tạo vai trò \\
+		
+		updated\_at & Datetime & Thời gian cập nhật thông tin vai trò \\
+		
+		is\_deleted & Boolean & Trạng thái xóa mềm của vai trò \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_permissions} lưu trữ danh sách toàn bộ các quyền hạn (permissions) và hành động tác vụ cụ thể mà một thực thể trong hệ thống được phép thực hiện, chẳng hạn như tạo người dùng mới, chỉnh sửa thông tin tài khoản, xóa tin nhắn nhóm, quản lý vai trò hoặc cập nhật cấu hình hệ thống. Mỗi quyền được định danh duy nhất thông qua trường \texttt{code}, cho phép hệ thống dễ dàng ánh xạ quyền với các chức năng tương ứng trên giao diện người dùng (Frontend) và các API xử lý nghiệp vụ ở Backend. Thông qua cơ chế này, hệ thống có thể thực hiện kiểm tra xác thực và phân quyền truy cập trước khi xử lý bất kỳ yêu cầu nào từ người dùng, từ đó đảm bảo tính bảo mật và hạn chế truy cập trái phép vào các tài nguyên quan trọng. Việc tổ chức quyền theo từng mô-đun chức năng cũng giúp hệ thống dễ dàng mở rộng và quản lý khi bổ sung thêm tính năng mới trong tương lai. Ngoài ra, bảng quyền đóng vai trò cốt lõi trong việc triển khai mô hình kiểm soát truy cập dựa trên vai trò (Role-Based Access Control -- RBAC). Thay vì gán trực tiếp quyền cho từng người dùng, hệ thống có thể gán quyền cho các vai trò trung gian như Quản trị viên, Giảng viên hoặc Sinh viên, sau đó liên kết người dùng với vai trò tương ứng. Cách tiếp cận này giúp việc quản lý phân quyền trở nên linh hoạt, trực quan và dễ bảo trì hơn, đồng thời giảm thiểu việc thay đổi mã nguồn khi phát sinh yêu cầu cập nhật quyền hạn hoặc thay đổi chính sách truy cập của hệ thống. Bên cạnh đó, trường \texttt{is\_deleted} hỗ trợ cơ chế xóa mềm (soft delete), cho phép vô hiệu hóa quyền mà không làm mất dữ liệu lịch sử, phục vụ cho mục đích kiểm tra, audit và khôi phục khi cần thiết. Các trường thời gian như \texttt{created\_at} và \texttt{updated\_at} hỗ trợ theo dõi quá trình tạo lập và thay đổi quyền, giúp tăng tính minh bạch và khả năng quản trị hệ thống.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng quyền}
+	\label{tab:db_permissions}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\ 
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		code & String & Mã định danh của quyền \\
+		
+		name & String & Tên quyền trong hệ thống \\
+		
+		description & String & Mô tả chi tiết về quyền \\
+		
+		module\_id & ObjectID & ID của mô-đun mà quyền thuộc về \\
+		
+		created\_at & Datetime & Thời gian tạo quyền \\
+		
+		updated\_at & Datetime & Thời gian cập nhật quyền \\
+		
+		is\_deleted & Boolean & Trạng thái xóa mềm của quyền \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_modules} lưu trữ thông tin phân nhóm các mô-đun và thành phần chức năng lớn hiện có trên hệ thống quản trị và vận hành ứng dụng chat. Các mô-đun này hoạt động như một danh mục cấp cao để nhóm các quyền liên quan lại với nhau (ví dụ: mô-đun quản lý người dùng, mô-đun cấu hình hệ thống, mô-đun quản trị tin nhắn). Ngoài việc tổ chức cây quyền truy cập khoa học, bảng còn lưu trữ thứ tự hiển thị của từng mô-đun trên thanh menu điều hướng của giao diện Admin Portal để đảm bảo bố cục giao diện trực quan và đồng bộ.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng mô-đun}
+	\label{tab:db_modules}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		code & String & Mã định danh của mô-đun \\
+		
+		name & String & Tên mô-đun trong hệ thống \\
+		
+		description & String & Mô tả chi tiết về mô-đun \\
+		
+		created\_at & Datetime & Thời gian tạo mô-đun \\
+		
+		updated\_at & Datetime & Thời gian cập nhật mô-đun \\
+		
+		display\_order & Number & Thứ tự hiển thị của mô-đun trong giao diện hệ thống \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_tasks} được xây dựng nhằm hỗ trợ tính năng quản lý công việc và cộng tác trực tiếp giữa các thành viên ngay trong các phòng chat nhóm của hệ thống. Mỗi tài liệu công việc lưu trữ đầy đủ tiêu đề, nội dung mô tả chi tiết, thông tin người khởi tạo, người chịu trách nhiệm thực hiện chính, thời gian bắt đầu và hạn chót hoàn thành. Bảng còn ghi nhận mức độ ưu tiên cùng trạng thái tiến độ hiện tại của công việc (như đang chờ xử lý, đang thực hiện hoặc đã hoàn thành) để làm cơ sở gửi thông báo nhắc nhở tự động cho thành viên khi sắp đến hạn.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng công việc}
+	\label{tab:db_tasks}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		title & String & Tiêu đề của công việc \\
+		
+		assign\_name & String & Tên người được giao công việc \\
+		
+		assign\_id & ObjectID & ID của người được giao công việc \\
+		
+		creator\_id & ObjectID & ID của người tạo công việc \\
+		
+		creator\_name & String & Tên người tạo công việc \\
+		
+		start\_time & Datetime & Thời gian bắt đầu thực hiện công việc \\
+		
+		end\_time & Datetime & Thời gian kết thúc công việc \\
+		
+		priority & Enum & Mức độ ưu tiên của công việc (low, medium, high) \\
+		
+		status & Enum & Trạng thái công việc (pending, in\_progress, completed) \\
+		
+		description & String & Mô tả chi tiết công việc \\
+		
+		created\_at & Datetime & Thời gian tạo công việc \\
+		
+		updated\_at & Datetime & Thời gian cập nhật công việc \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:db_task_comments} lưu giữ toàn bộ nội dung trao đổi, thảo luận và phản hồi của các thành viên nhóm liên quan đến từng đầu việc cụ thể được giao. Mỗi bình luận trong bảng liên kết chặt chẽ với ID công việc cha, mã người bình luận, tên hiển thị và liên kết ảnh đại diện tại thời điểm bình luận để hiển thị giao diện hội thoại đẹp mắt. Việc lưu trữ riêng biệt các bình luận giúp giảm kích thước tài liệu công việc chính, hỗ trợ phân trang danh sách bình luận khi thảo luận kéo dài và tăng hiệu năng truy vấn cho các hoạt động cộng tác nhóm.
+
+\begin{table}[H]
+	\centering
+	\caption{Bảng bình luận công việc}
+	\label{tab:db_task_comments}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}lp{3cm}p{7cm}@{}}
+		\toprule
+		\textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả} \\
+		\midrule
+		
+		\_id & ObjectID & Khóa chính, được MongoDB tự động sinh \\
+		
+		task\_id & ObjectID & ID của công việc được bình luận \\
+		
+		user\_id & ObjectID & ID của người dùng thực hiện bình luận \\
+		
+		user\_name & String & Tên người bình luận \\
+		
+		user\_avatar & String & Ảnh đại diện của người bình luận \\
+		
+		content & String & Nội dung bình luận \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+Bảng~\ref{tab:chat_indexes} trình bày các chỉ mục (index) được xây dựng trong cơ sở dữ liệu MongoDB nhằm tối ưu hiệu năng truy vấn cho hệ thống chat thời gian thực. 
+Các chỉ mục này giúp tăng tốc các thao tác phổ biến như kiểm tra tin nhắn chưa đọc, truy xuất danh sách hội thoại, 
+cập nhật trạng thái đã xem và quản lý thành viên trong nhóm chat. Ngoài ra, một số chỉ mục duy nhất (unique index) 
+được thiết lập để đảm bảo tính toàn vẹn dữ liệu và tránh việc tạo trùng bản ghi trong hệ thống.
+
+Trong hệ thống chat thời gian thực, tần suất đọc và ghi dữ liệu diễn ra liên tục với mật độ rất lớn. Nếu không có các chỉ mục được thiết kế hợp lý, hệ thống phải thực hiện quét toàn bộ bộ sưu tập (Collection Scan - COLLSCAN) để tìm kiếm các bản ghi thỏa mãn điều kiện. Việc quét toàn bộ này tiêu tốn nhiều tài nguyên CPU, I/O đĩa và tăng độ trễ truy vấn một cách nhanh chóng khi dữ liệu phình to. Bằng cách áp dụng cấu trúc dữ liệu cây B-Tree, các chỉ mục được xây dựng sẵn trong MongoDB giúp thu hẹp phạm vi tìm kiếm xuống mức tối thiểu (Index Scan - IXSCAN). Hệ thống chỉ cần duyệt qua một số lượng nút rất ít trên cây chỉ mục để định vị chính xác vị trí tài liệu cần tìm, từ đó rút ngắn thời gian phản hồi từ hàng trăm mili-giây xuống chỉ còn dưới vài mili-giây.
+
+Ngoài ra, đối với các trường lưu trữ danh sách dạng mảng như \textit{deleted\_for} (lưu ID những người dùng đã xóa tin nhắn phía local), MongoDB tự động áp dụng chỉ mục đa khóa (Multikey Index). Chỉ mục này tạo ra các phần tử chỉ mục riêng biệt cho từng giá trị trong mảng, cho phép hệ thống kiểm tra nhanh chóng xem một tin nhắn cụ thể có nằm trong danh sách đã xóa của người dùng hiện tại hay không. Đồng thời, các chỉ mục duy nhất (Unique Index) như cặp kết hợp \{\textit{user\_id}, \textit{conversation\_id}\} trong bảng \textit{chat\_seen\_status} hay \{\textit{group\_id}, \textit{user\_id}\} trong bảng \textit{group\_user\_roles} đóng vai trò như một lớp phòng ngự cuối cùng ở tầng dữ liệu. Chúng ngăn chặn tuyệt đối các xung đột dữ liệu hoặc lỗi đồng bộ bất đồng bộ từ phía Client, bảo đảm rằng mỗi người dùng chỉ có duy nhất một vai trò trong nhóm chat và một bản ghi trạng thái tin nhắn đã đọc tại một thời điểm, tránh gây lãng phí dung lượng lưu trữ.
+
+\begin{table}[H]
+	\centering
+	\caption{Các chỉ mục (Index) được sử dụng trong hệ thống chat}
+	\label{tab:chat_indexes}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{@{}llp{4.5cm}@{}}
+		\toprule
+		\textbf{Bảng} & \textbf{Trường Index} & \textbf{Mục đích sử dụng} \\
+		\midrule
+		
+		messages & receiver\_id, sender\_id, is\_read, \_id & Tối ưu truy vấn kiểm tra trạng thái tin nhắn chưa đọc và cập nhật trạng thái đã xem trong cuộc trò chuyện 1-1. \\
+		
+		messages & group\_id, is\_read, \_id & Tối ưu truy vấn đếm số lượng tin nhắn chưa đọc trong các cuộc trò chuyện nhóm. \\
+		
+		messages & sender\_id, receiver\_id, created\_at & Tăng tốc truy vấn lấy danh sách hội thoại và hiển thị tin nhắn mới nhất trong mỗi cuộc trò chuyện. \\
+		
+		messages & deleted\_for & Tối ưu kiểm tra tin nhắn đã bị xóa đối với một số người dùng trong hệ thống. \\
+		
+		chat\_seen\_status & user\_id, conversation\_id & Đảm bảo mỗi người dùng chỉ có một bản ghi trạng thái đã xem cho mỗi cuộc trò chuyện. \\
+		
+		group\_user\_roles & group\_id, user\_id & Ngăn chặn việc thêm trùng người dùng vào cùng một nhóm chat. \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Bên cạnh các chỉ mục ở Bảng~\ref{tab:chat_indexes}, hệ thống còn áp dụng chiến lược xây dựng chỉ mục kết hợp (compound index) cho các trường như \textit{conversation-id}, \textit{sender-id} và \textit{created-at}. Các trường này thường xuất hiện khi lấy danh sách tin nhắn, phân trang hoặc truy xuất tin nhắn mới nhất. Việc sử dụng compound index giúp MongoDB lọc và sắp xếp dữ liệu trực tiếp trên chỉ mục mà không cần quét toàn bộ collection, từ đó giảm chi phí I/O và cải thiện hiệu năng truy vấn. Thứ tự các trường trong index cũng được tối ưu hóa dựa trên tần suất lọc và sắp xếp, đảm bảo các truy vấn chat thời gian thực hoạt động ổn định ngay cả khi dữ liệu tăng lớn.
+
+
+
+
+\section{Các mô hình phân tích thiết kế hệ thống}
+\label{sec:design_models}
+
+\subsection{Sơ đồ hệ thống (System Diagram)}
+
+Sơ đồ hệ thống mô tả kiến trúc tổng thể và các luồng dữ liệu trao đổi giữa các thành phần trong hệ thống chat thời gian thực. Sơ đồ này giúp người đọc hình dung cách các dịch vụ như API Gateway, WebSocket Server, Kafka và cơ sở dữ liệu phối hợp hoạt động với nhau. Dưới đây là hình vẽ chi tiết biểu diễn cấu trúc kết nối của hệ thống:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth,height=1\textheight,keepaspectratio]{figures/media/image71.png}
+	\caption{Sơ đồ toàn hệ thống}
+	\label{fig:seq_system}
+\end{figure}
+
+Sơ đồ~\ref{fig:seq_system} được thiết kế theo mô hình client–server kết hợp với kiến trúc hướng sự kiện nhằm đảm bảo khả năng xử lý dữ liệu nhanh và hỗ trợ nhiều người dùng truy cập đồng thời.
+
+Người dùng truy cập hệ thống thông qua ứng dụng Web. Từ ứng dụng web, các yêu cầu được gửi đến máy chủ thông qua hai cơ chế chính là HTTP và WebSocket.
+
+Các yêu cầu HTTP được sử dụng cho các chức năng thông thường như lấy dữ liệu, tải thông tin ban đầu hoặc thực hiện các thao tác quản lý dữ liệu. Các yêu cầu này sẽ được chuyển đến API Service để xử lý và sau đó tiếp tục được gửi đến HandleService, nơi thực hiện các logic nghiệp vụ của hệ thống.
+
+Đối với các chức năng cần cập nhật theo thời gian thực, hệ thống sử dụng WebSocket để thiết lập kết nối liên tục giữa client và server. Khi người dùng gửi tin nhắn hoặc phát sinh sự kiện mới, dữ liệu sẽ được gửi thông qua WebSocket và được đưa vào Kafka. Kafka đóng vai trò như một hệ thống Event Streaming, giúp tiếp nhận và phân phối các sự kiện trong hệ thống.
+
+Sau đó, HandleService sẽ nhận dữ liệu từ Kafka để xử lý. Khi quá trình xử lý hoàn tất, dữ liệu tin nhắn sẽ được lưu vào MongoDB, đây là cơ sở dữ liệu chính của hệ thống.
+
+Để hỗ trợ chức năng tìm kiếm tin nhắn nhanh chóng, dữ liệu từ MongoDB sẽ được đồng bộ sang Elasticsearch. Elasticsearch giúp người dùng có thể tìm kiếm nội dung tin nhắn một cách nhanh và hiệu quả.
+
+Ngoài ra, hệ thống còn sử dụng cơ chế cache phía client nhằm giảm số lượng yêu cầu gửi đến server và tăng tốc độ phản hồi của ứng dụng. Sau khi dữ liệu tin nhắn được gửi từ WebSocket Server đến ứng dụng Web, dữ liệu này sẽ được lưu tạm thời trong state của ứng dụng thông qua thư viện quản lý trạng thái Recoil. State này hoạt động như một bộ nhớ đệm trên client, cho phép lưu trữ các dữ liệu đã được tải trước đó. Khi người dùng thực hiện các thao tác như xem lại tin nhắn hoặc tìm kiếm trong phạm vi dữ liệu đã có, ứng dụng sẽ ưu tiên truy xuất trực tiếp từ state thay vì gửi yêu cầu mới đến server. Cơ chế này giúp giảm độ trễ phản hồi, hạn chế các request không cần thiết và giảm tải cho hệ thống backend trong quá trình vận hành.
+
+Nhờ sự kết hợp giữa WebSocket, Kafka, MongoDB và Elasticsearch, hệ thống có thể xử lý tin nhắn theo thời gian thực, lưu trữ dữ liệu ổn định và hỗ trợ tìm kiếm hiệu quả.
+
+
+\subsection{Sơ đồ Use Case}
+\label{subsec:design_usecase}
+
+Sơ đồ Use Case đăng nhập mô tả các mối tương tác cơ bản giữa người dùng và các tính năng khởi đầu của hệ thống. Thông qua sơ đồ này, người đọc có thể nắm bắt được quy trình xác thực tài khoản và quyền truy cập vào các chức năng cốt lõi. Đây là bước tiền đề bắt buộc trước khi người dùng thực hiện bất kỳ hành động nào khác trên ứng dụng. Chi tiết sơ đồ Use Case đăng nhập được thể hiện cụ thể ở Hình~\ref{fig:usecase_login}: Quy trình đăng nhập được bắt đầu khi người dùng cung cấp thông tin định danh bao gồm tên tài khoản hoặc địa chỉ email cùng mật khẩu tương ứng. Hệ thống sẽ tiếp nhận yêu cầu, thực hiện giải mã và so khớp mật khẩu đã được băm với dữ liệu lưu trữ trong bộ sưu tập người dùng của MongoDB. Khi thông tin xác thực được kiểm tra là chính xác, máy chủ xác thực sẽ cấp phát một cặp mã thông báo bảo mật bao gồm Access Token và Refresh Token dưới định dạng JSON Web Token (JWT). Mã thông báo này sau đó được lưu trữ an toàn ở phía máy khách dưới dạng Cookie HttpOnly để ngăn chặn các cuộc tấn công đánh cắp phiên (session hijacking) và tấn công XSS. Các yêu cầu tiếp theo từ phía người dùng đến các tài nguyên hệ thống sẽ đi qua cổng API Gateway để xác minh chữ ký số của token này nhằm xác định danh tính và quyền hạn tương ứng của tài khoản. Thiết kế này đảm bảo tính bảo mật cao, giảm thiểu tải xác thực liên tục lên cơ sở dữ liệu và mang lại trải nghiệm mượt mà cho người sử dụng.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image7.png}
+	\caption{Sơ đồ Use Case đăng nhập người dùng}
+	\label{fig:usecase_login}
+\end{figure}
+
+Hình~\ref{fig:usecase_login} mô tả sơ đồ Use Case liên quan đến chức năng 
+đăng nhập và các thao tác cơ bản của người dùng trong hệ thống chat nội bộ. 
+Trong sơ đồ này, người dùng là tác nhân chính tương tác với hệ thống.
+
+Trước khi sử dụng các chức năng của hệ thống, người dùng cần thực hiện 
+đăng nhập để xác thực tài khoản và thiết lập phiên làm việc hợp lệ.
+
+Sau khi đăng nhập thành công, người dùng có thể thực hiện các chức năng sau:
+
+\begin{itemize}
+	\item \textbf{Quản lý hồ sơ cá nhân}: Cho phép người dùng xem và cập nhật 
+	thông tin cá nhân của mình trong hệ thống.
+	
+	\item \textbf{Tìm kiếm kênh hoặc hội thoại}: Cho phép người dùng tìm kiếm 
+	các kênh chat hoặc các cuộc hội thoại đang tồn tại trong hệ thống.
+	
+	\item \textbf{Tìm kiếm nội dung tin nhắn}: Cho phép người dùng tìm kiếm 
+	các tin nhắn theo nội dung trong các cuộc trò chuyện.
+	
+	\item \textbf{Đăng xuất}: Cho phép người dùng kết thúc phiên làm việc và 
+	rời khỏi hệ thống một cách an toàn.
+\end{itemize}
+
+Các chức năng như quản lý hồ sơ cá nhân, tìm kiếm kênh/hội thoại, tìm kiếm 
+nội dung tin nhắn và đăng xuất đều có quan hệ \textit{include} với chức năng 
+đăng nhập. Điều này có nghĩa là người dùng phải thực hiện đăng nhập thành 
+công trước khi có thể sử dụng các chức năng trên.
+
+Để làm rõ hơn cơ chế vận hành của nhóm chức năng này, dưới đây là đặc tả chi tiết của từng Use Case cụ thể:
+
+\begin{itemize}
+	\item \textbf{Use Case Đăng nhập (Login)}:
+	\begin{itemize}
+		\item \textit{Tác nhân}: Người dùng.
+		\item \textit{Mục đích}: Xác thực tài khoản của người dùng khi truy cập vào hệ thống chat nội bộ.
+		\item \textit{Điều kiện tiên quyết}: Người dùng đã có tài khoản được cấp bởi quản trị viên trên hệ thống.
+		\item \textit{Luồng xử lý chính}: 
+		\begin{enumerate}
+			\item Người dùng truy cập vào trang đăng nhập và nhập thông tin tài khoản bao gồm \textit{username} và \textit{password}.
+			\item Người dùng nhấn nút ``Đăng nhập''.
+			\item Client gửi yêu cầu xác thực đến Auth Service.
+			\item Auth Service kiểm tra thông tin đăng nhập trong cơ sở dữ liệu MongoDB.
+			\item Hệ thống xác thực thành công, khởi tạo mã JWT token đại diện cho phiên làm việc.
+			\item Hệ thống gửi mã JWT token về Client.
+			\item Client lưu trữ token vào bộ nhớ cục bộ, chuyển hướng người dùng sang giao diện chính và tự động khởi tạo kết nối WebSocket đến Chat Server để sẵn sàng nhận tin nhắn.
+		\end{enumerate}
+		\item \textit{Luồng xử lý phụ (Ngoại lệ)}: Nếu thông tin tài khoản hoặc mật khẩu không khớp, hoặc tài khoản đang bị khóa, hệ thống sẽ trả về thông báo lỗi chi tiết và yêu cầu người dùng nhập lại thông tin.
+	\end{itemize}
+	
+	\item \textbf{Use Case Quản lý hồ sơ cá nhân (Manage Profile)}:
+	\begin{itemize}
+		\item \textit{Tác nhân}: Người dùng.
+		\item \textit{Mục đích}: Xem và cập nhật các thông tin cá nhân của người dùng trên hệ thống.
+		\item \textit{Điều kiện tiên quyết}: Người dùng đã đăng nhập thành công và có phiên làm việc hợp lệ.
+		\item \textit{Luồng xử lý chính}:
+		\begin{enumerate}
+			\item Người dùng chọn chức năng xem thông tin cá nhân trên thanh điều hướng.
+			\item Client gửi yêu cầu và nhận thông tin hồ sơ của người dùng từ MongoDB để hiển thị lên cửa sổ modal.
+			\item Người dùng thực hiện thay đổi các thông tin được phép chỉnh sửa như tên hiển thị, số điện thoại, ngày sinh, giới tính.
+			\item Nếu người dùng thay đổi ảnh đại diện, Client sẽ tải tệp ảnh lên hệ thống lưu trữ đối tượng MinIO, nhận lại đường dẫn (URL) ảnh mới.
+			\item Người dùng nhấn chọn nút ``Lưu thay đổi''.
+			\item Client gửi yêu cầu cập nhật hồ sơ lên Server. Server kiểm tra tính hợp lệ và cập nhật dữ liệu vào MongoDB.
+			\item Hệ thống trả về thông báo thành công, đồng thời tự động đồng bộ tên hiển thị và ảnh đại diện mới của người dùng đến tất cả các cuộc hội thoại liên quan.
+		\end{enumerate}
+	\end{itemize}
+	
+	\item \textbf{Use Case Tìm kiếm kênh hoặc hội thoại (Search Conversations)}:
+	\begin{itemize}
+		\item \textit{Tác nhân}: Người dùng.
+		\item \textit{Mục đích}: Định vị nhanh một cuộc hội thoại cá nhân hoặc nhóm chat trong danh sách liên lạc.
+		\item \textit{Điều kiện tiên quyết}: Người dùng đã đăng nhập thành công và có phiên làm việc hợp lệ.
+		\item \textit{Luồng xử lý chính}:
+		\begin{enumerate}
+			\item Người dùng nhập từ khóa tìm kiếm (tên người dùng hoặc tên nhóm) vào thanh tìm kiếm ở danh sách chat bên trái.
+			\item Client tiến hành tìm kiếm và lọc dữ liệu trong bộ nhớ trạng thái (Recoil state) của ứng dụng hoặc gửi truy vấn lọc đến Backend.
+			\item Danh sách các kênh hoặc hội thoại khớp với từ khóa được hiển thị dưới dạng thời gian thực.
+			\item Người dùng nhấp chọn vào hội thoại mong muốn để hiển thị nội dung chi tiết ở khung chat trung tâm.
+		\end{enumerate}
+	\end{itemize}
+	
+	\item \textbf{Use Case Tìm kiếm nội dung tin nhắn (Search Message Content)}:
+	\begin{itemize}
+		\item \textit{Tác nhân}: Người dùng.
+		\item \textit{Mục đích}: Tìm lại các nội dung tin nhắn cũ theo từ khóa trong một cuộc hội thoại cụ thể.
+		\item \textit{Điều kiện tiên quyết}: Người dùng đang ở trong giao diện một cuộc trò chuyện cụ thể.
+		\item \textit{Luồng xử lý chính}:
+		\begin{enumerate}
+			\item Người dùng nhấp vào biểu tượng tìm kiếm tin nhắn của cuộc trò chuyện hiện tại.
+			\item Hệ thống hiển thị bảng tìm kiếm ở phía bên phải màn hình.
+			\item Người dùng nhập từ khóa cần tìm kiếm và nhấn Enter.
+			\item Client gửi yêu cầu truy vấn đến Backend. Backend thực hiện truy vấn tìm kiếm toàn văn (full-text search) trên Elasticsearch.
+			\item Elasticsearch trả về danh sách các tin nhắn phù hợp kèm theo người gửi và mốc thời gian.
+			\item Người dùng nhấp chọn một tin nhắn trong danh sách kết quả.
+			\item Client tự động di chuyển màn hình chat chính đến vị trí chứa tin nhắn đó và hiển thị các tin nhắn lân cận để cung cấp ngữ cảnh đầy đủ.
+		\end{enumerate}
+	\end{itemize}
+	
+	\item \textbf{Use Case Đăng xuất (Logout)}:
+	\begin{itemize}
+		\item \textit{Tác nhân}: Người dùng.
+		\item \textit{Mục đích}: Kết thúc phiên làm việc và rời khỏi hệ thống một cách an toàn.
+		\item \textit{Điều kiện tiên quyết}: Người dùng đã đăng nhập vào hệ thống.
+		\item \textit{Luồng xử lý chính}:
+		\begin{enumerate}
+			\item Người dùng nhấn nút đăng xuất trên giao diện.
+			\item Client gửi yêu cầu đăng xuất lên Server và tiến hành xóa JWT token lưu trữ ở local storage.
+			\item Server ngắt kết nối WebSocket hiện tại của người dùng.
+			\item Hệ thống cập nhật trạng thái hoạt động của người dùng sang ``offline'' trên MongoDB và thông báo qua WebSocket đến các Client khác.
+			\item Client chuyển hướng người dùng quay trở lại màn hình đăng nhập của ứng dụng.
+		\end{enumerate}
+	\end{itemize}
+\end{itemize}
+
+Sơ đồ Use Case các chức năng nhắn tin cung cấp cái nhìn chi tiết về các tương tác nghiệp vụ thường ngày của người dùng và chủ nhóm trong các cuộc trò chuyện. Sơ đồ này làm rõ các chức năng nhắn tin cốt lõi, quản trị phòng chat nhóm cũng như tính năng giao việc cộng tác thời gian thực. Chi tiết sơ đồ Use Case nhắn tin và cộng tác được biểu diễn trong Hình~\ref{fig:usecase_messaging}: Các tác vụ nhắn tin cơ bản được thiết kế để hỗ trợ trao đổi thông tin linh hoạt giữa các thành viên, bao gồm gửi tin nhắn văn bản, truyền tải tệp tin đa phương tiện và thực hiện phản hồi hoặc thu hồi tin nhắn. Đối với các cuộc hội thoại nhóm, tác nhân Chủ nhóm được cấp quyền hạn cao hơn nhằm duy trì trật tự phòng chat, cho phép ghim các thông báo quan trọng, phê duyệt thành viên mới hoặc điều chỉnh các thiết lập quyền hạn của thành viên. Ngoài ra, việc tích hợp tính năng giao việc trực tiếp trong ngữ cảnh trò chuyện giúp tối ưu hóa hiệu quả làm việc nhóm, cho phép người dùng theo dõi tiến độ công việc một cách trực quan mà không cần chuyển đổi sang ứng dụng quản lý tác vụ độc lập. Tất cả các hành động này được mô hình hóa rõ ràng thông qua các mối liên kết quan hệ bao gồm (include) và mở rộng (extend), giúp xác định chính xác các kiểm tra logic cần thực hiện ở tầng mã nguồn ứng dụng trước khi xử lý yêu cầu.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image8.png}
+	\caption{Sơ đồ Use Case các chức năng nhắn tin}
+	\label{fig:usecase_messaging}
+\end{figure}
+
+Hình~\ref{fig:usecase_messaging} mô tả sơ đồ Use Case của các chức năng 
+nhắn tin, quản lý nhóm và hỗ trợ cộng tác trong hệ thống chat nội bộ. 
+Trong sơ đồ này có hai tác nhân chính là \textit{Người dùng} và 
+\textit{Chủ nhóm}. Trong đó, tác nhân \textit{Chủ nhóm} kế thừa các quyền của 
+\textit{Người dùng} và được mở rộng thêm các quyền quản lý nhóm.
+
+Người dùng có thể thực hiện các chức năng nhắn tin cơ bản như gửi tin 
+nhắn văn bản, gửi tin nhắn đa phương tiện, trả lời tin nhắn, chỉnh sửa 
+tin nhắn, thu hồi tin nhắn, ghim tin nhắn và thả cảm xúc. Chức năng gửi 
+đa phương tiện bao gồm việc gửi hình ảnh, video, tệp tin và tin nhắn thoại.
+
+Trong quản lý nhóm, Người dùng có thể tạo nhóm trò chuyện và rời khỏi 
+nhóm khi không còn nhu cầu tham gia. Đối với tác nhân Chủ nhóm, ngoài 
+các chức năng của Người dùng, còn có thêm các quyền quản lý nhóm như 
+thêm thành viên vào nhóm, xóa thành viên khỏi nhóm và giải tán nhóm.
+
+Bên cạnh các chức năng nhắn tin, hệ thống còn hỗ trợ các chức năng cộng 
+tác như giao việc cho thành viên trong nhóm. Chức năng này được mở rộng 
+từ chức năng gửi tin nhắn văn bản nhằm hỗ trợ việc trao đổi và phối hợp 
+công việc giữa các thành viên trong nhóm một cách hiệu quả hơn.
+
+Để làm rõ hơn, các Use Case chính trong phân hệ này được đặc tả ngắn gọn như sau:
+
+\begin{itemize}
+	\item \textbf{Use Case Gửi tin nhắn}: Người dùng gửi nội dung trò chuyện (văn bản hoặc đa phương tiện qua MinIO) tới Server qua WebSocket, dữ liệu được đẩy vào Kafka và lưu tại MongoDB.
+	\item \textbf{Use Case Tạo nhóm}: Người dùng chọn các thành viên và khởi tạo nhóm mới, Server lưu thông tin nhóm vào MongoDB và đồng bộ danh sách qua WebSocket đến các thành viên.
+	\item \textbf{Use Case Quản lý thành viên}: Chủ nhóm thực hiện thêm, xóa thành viên hoặc cấp quyền Phó nhóm, thông tin được cập nhật và đồng bộ tức thì trên cơ sở dữ liệu.
+	\item \textbf{Use Case Giao việc}: Người dùng tạo công việc mới (tiêu đề, người nhận, hạn chót), Server lưu vào MongoDB và tự động hiển thị thẻ công việc trong giao diện nhóm.
+\end{itemize}
+
+Sơ đồ Use Case hệ thống quản trị mô tả toàn bộ các chức năng và công cụ quản trị dành riêng cho vai trò Admin của hệ thống. Đây là phân hệ quan trọng giúp người vận trị giám sát tài khoản, quản lý các nhóm trò chuyện, thiết lập vai trò và cấu hình ma trận phân quyền chi tiết. Dưới đây là chi tiết sơ đồ Use Case quản trị hệ thống tại Hình~\ref{fig:usecase_manager_system}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image9.png}
+	\caption{Sơ đồ Use Case hệ thống quản trị}
+	\label{fig:usecase_manager_system}
+\end{figure}
+
+Hình~\ref{fig:usecase_manager_system} mô tả sơ đồ Use Case của hệ thống 
+quản trị. Trong sơ đồ này, tác nhân chính là \textit{Admin}, người chịu 
+trách nhiệm quản lý và vận hành hệ thống. Admin có thể thực hiện các 
+chức năng như đăng nhập, đăng xuất, xem bảng điều khiển (Dashboard) và 
+quản lý các thành phần quan trọng của hệ thống.
+
+Hệ thống quản trị bao gồm các mô-đun quản lý chính như sau:
+
+\begin{itemize}
+	\item \textbf{Dashboard}: hiển thị các thông tin tổng quan của hệ thống 
+	như số lượng người dùng, số nhóm chat hoặc các thống kê hoạt động. 
+	Ngoài ra, Admin có thể thực hiện chức năng xuất dữ liệu ra tệp Excel, 
+	chức năng này có quan hệ \textit{extend} với Dashboard.
+	
+	\item \textbf{Quản lý người dùng}: cho phép Admin thực hiện các thao tác 
+	thêm mới, chỉnh sửa, xóa và tìm kiếm thông tin người dùng. Bên cạnh đó, 
+	hệ thống còn hỗ trợ chức năng cấp lại mật khẩu cho người dùng khi cần thiết.
+	
+	\item \textbf{Quản lý nhóm}: cho phép Admin theo dõi và xem danh sách 
+	các thành viên trong từng nhóm chat của hệ thống.
+	
+	\item \textbf{Quản lý vai trò}: cho phép Admin thêm mới, chỉnh sửa, 
+	xóa và tìm kiếm các vai trò trong hệ thống.
+	
+	\item \textbf{Quản lý quyền}: cho phép Admin thêm mới, chỉnh sửa, 
+	xóa và tìm kiếm các quyền truy cập tương ứng với từng chức năng của hệ thống.
+	
+	\item \textbf{Ma trận phân quyền}: được sử dụng để cấu hình quyền truy 
+	cập giữa các vai trò và các chức năng trong hệ thống, đồng thời cho 
+	phép lưu lại các thay đổi sau khi cấu hình.
+\end{itemize}
+
+Các chức năng con trong mỗi mô-đun được liên kết với chức năng chính 
+bằng quan hệ \textit{include}, thể hiện rằng các chức năng này là những 
+thành phần bắt buộc thuộc từng mô-đun quản lý tương ứng.
+
+\subsection{Sơ đồ Lớp (Class Diagram)}
+\label{subsec:design_class}
+
+Sơ đồ lớp tổng quát (Class Diagram) đóng vai trò thiết lập cấu trúc tĩnh và mối quan hệ giữa các đối tượng dữ liệu trong mã nguồn của hệ thống chat. Sơ đồ này biểu diễn sự kế thừa từ các mô hình cơ sở, cấu trúc liên kết của người dùng, tin nhắn, công việc và phân quyền hệ thống. Cấu trúc chi tiết của các lớp trong hệ thống được minh họa cụ thể ở Hình~\ref{fig:class_diagram}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image10.png}
+	\caption{Sơ đồ Class Diagram tổng quát}
+	\label{fig:class_diagram}
+\end{figure}
+
+Hình~\ref{fig:class_diagram} mô tả sơ đồ lớp tổng quát của hệ thống chat nội bộ
+kết hợp với chức năng quản lý công việc. Sơ đồ thể hiện cấu trúc dữ liệu chính
+cùng các mối quan hệ giữa các thực thể trong hệ thống.
+
+Trong sơ đồ này, lớp \textit{MongoModel} đóng vai trò là lớp cơ sở
+(base class), cung cấp các thuộc tính chung như \textit{Id},
+\textit{CreatedAt} và \textit{UpdatedAt}. Các lớp thực thể khác trong hệ
+thống có thể kế thừa từ lớp này nhằm đảm bảo tính nhất quán trong việc
+quản lý dữ liệu.
+
+Nhóm các lớp liên quan đến quản lý người dùng bao gồm \textit{User},
+\textit{UserStatus} và \textit{UserChatSetting}. Lớp \textit{User} lưu
+trữ thông tin tài khoản của người dùng, trong khi \textit{UserStatus}
+quản lý trạng thái hoạt động như trực tuyến hoặc ngoại tuyến. Lớp
+\textit{UserChatSetting} được sử dụng để lưu các thiết lập cá nhân của
+người dùng đối với hệ thống chat.
+
+Thành phần trung tâm của hệ thống là lớp \textit{Message}, đại diện cho
+mỗi tin nhắn được gửi giữa người dùng hoặc trong các nhóm trò chuyện.
+Một tin nhắn có thể chứa nội dung văn bản, tệp đính kèm thông qua lớp
+\textit{Media}, phản ứng cảm xúc thông qua lớp \textit{Reaction}, hoặc
+liên kết đến một công việc trong hệ thống. Ngoài ra, hệ thống còn hỗ trợ
+các chức năng mở rộng của tin nhắn như trả lời tin nhắn thông qua lớp
+\textit{ReplyMessageMini}, ghim tin nhắn bằng lớp \textit{PinnedMessage}
+và theo dõi trạng thái đã xem thông qua lớp \textit{ChatSeenStatus}.
+
+Bên cạnh chức năng nhắn tin, hệ thống còn tích hợp quản lý công việc
+thông qua các lớp \textit{Task}, \textit{AssigneeStatus} và
+\textit{TaskComment}. Các lớp này cho phép người dùng tạo công việc,
+phân công cho các thành viên và trao đổi thảo luận liên quan đến công
+việc trực tiếp trong cuộc trò chuyện.
+
+Ngoài ra, hệ thống còn hỗ trợ cơ chế phân quyền thông qua các lớp
+\textit{Role}, \textit{Permission}, \textit{UserRole} và
+\textit{GroupUserRole}. Các lớp này được sử dụng để xác định quyền truy
+cập của người dùng đối với các chức năng của hệ thống cũng như quyền
+trong từng nhóm trò chuyện.
+
+\subsection{Sơ đồ Tuần tự (Sequence Diagram)}
+\label{subsec:design_sequence}
+
+Sơ đồ tuần tự (Sequence Diagram) mô tả chi tiết trình tự thời gian và luồng thông điệp được trao đổi giữa các tác nhân và thành phần hệ thống trong quá trình thực hiện một nghiệp vụ. Các sơ đồ này giúp làm rõ vai trò của từng dịch vụ và trình tự tương tác cần thiết để hoàn thành công việc. Dưới đây là sơ đồ tuần tự biểu diễn quá trình gửi và nhận tin nhắn thời gian thực (Hình~\ref{fig:seq_messaging}):
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image11.png}
+	\caption{Sơ đồ tuần tự nhắn tin}
+	\label{fig:seq_messaging}
+\end{figure}
+
+Hình~\ref{fig:seq_messaging} mô tả sơ đồ tuần tự của quá trình nhắn tin
+trong hệ thống chat nội bộ. Sơ đồ thể hiện luồng tương tác giữa các
+thành phần chính của hệ thống bao gồm Client, Auth Service, WebSocket
+Server, Kafka và Database.
+
+\textbf{Bước 1: Đăng nhập hệ thống}
+
+\begin{itemize}
+	\item Người dùng nhập \textit{username} và \textit{password} trên ứng dụng Client.
+	\item Client gửi yêu cầu đăng nhập (Login Request) đến Auth Service.
+	\item Auth Service kiểm tra thông tin đăng nhập trong cơ sở dữ liệu.
+	\item Nếu thông tin hợp lệ, hệ thống trả về một \textit{Access Token}.
+	\item Client lưu token và cho phép người dùng truy cập vào hệ thống chat.
+\end{itemize}
+
+\textbf{Bước 2: Chọn người dùng để chat và tải lịch sử}
+
+\begin{itemize}
+	\item Người dùng chọn một người dùng khác để bắt đầu cuộc trò chuyện.
+	\item Client thiết lập kết nối đến Chat WebSocket Server và gửi kèm token để xác thực.
+	\item WebSocket Server xác thực token và yêu cầu truy xuất lịch sử tin nhắn từ Database.
+	\item Database trả về danh sách các tin nhắn giữa hai người dùng.
+	\item WebSocket Server gửi lịch sử chat về cho Client.
+	\item Client hiển thị nội dung lịch sử tin nhắn trên giao diện người dùng.
+\end{itemize}
+
+\textbf{Bước 3: Gửi tin nhắn}
+
+\begin{itemize}
+	\item Người dùng nhập nội dung tin nhắn và thực hiện thao tác gửi.
+	\item Client gửi tin nhắn thông qua kết nối WebSocket đến WebSocket Server.
+	\item WebSocket Server tiếp nhận tin nhắn và chuyển tiếp đến Kafka Producer.
+	\item Kafka Producer gửi tin nhắn vào Kafka Topic để xử lý bất đồng bộ.
+\end{itemize}
+
+\textbf{Bước 4: Xử lý tin nhắn qua Kafka}
+
+\begin{itemize}
+	\item Kafka Consumer lắng nghe Topic và nhận tin nhắn mới.
+	\item Consumer tiến hành lưu tin nhắn vào Database, bao gồm các thông tin như
+	người gửi, người nhận, nội dung và thời gian gửi.
+	\item Sau khi lưu thành công các tin nhắn sẽ tiếp tục được đẩy vào Elasticsearch sau đó Database phản hồi kết quả cho Consumer.
+\end{itemize}
+
+\textbf{Bước 5: Gửi tin nhắn thời gian thực}
+
+\begin{itemize}
+	\item Sau khi tin nhắn được lưu thành công, Consumer thông báo cho WebSocket Server.
+	\item WebSocket Server gửi tin nhắn thời gian thực cho người gửi để cập nhật giao diện.
+	\item Đồng thời, hệ thống gửi tin nhắn cho người nhận nếu người nhận đang trực tuyến và lưu tin nhắn.
+	\item Trong trường hợp người nhận không trực tuyến, tin nhắn vẫn được lưu trong
+	Database và sẽ được hiển thị khi người dùng mở lại cuộc trò chuyện.
+\end{itemize}
+
+Ngoài ra, hệ thống còn hỗ trợ cơ chế cập nhật trạng thái đã xem
+(\textit{seen status}). Khi người dùng mở một cuộc trò chuyện và xem các
+tin nhắn chưa đọc, hệ thống chỉ cập nhật trạng thái đã xem từ tin nhắn
+mới nhất đến tin nhắn cuối cùng đã xem trước đó, thay vì cập nhật toàn
+bộ lịch sử tin nhắn. Cách tiếp cận này giúp giảm số lượng thao tác ghi
+vào cơ sở dữ liệu và cải thiện hiệu năng của hệ thống. Cụ thể, thay vì
+duyệt qua toàn bộ lịch sử trò chuyện và cập nhật cờ đã xem cho từng bản
+ghi riêng lẻ, cơ chế này xác định vùng dữ liệu thay đổi (\textit{delta window})
+thông qua thuộc tính thời gian hoặc ID tin nhắn để chỉ cập nhật các tài liệu mới
+phát sinh. Điều này giúp tối ưu hóa số lượng chỉ mục cần cập nhật trong MongoDB,
+hạn chế hiện tượng khóa ghi (write lock) trên bộ nhớ và giảm đáng kể băng thông truyền
+tải dữ liệu qua mạng giữa các dịch vụ. Nhờ đó, trải nghiệm của người dùng luôn được
+đảm bảo mượt mà ngay cả khi hoạt động trong các nhóm trò chuyện có số lượng thành viên
+lớn và tần suất nhắn tin liên tục. Quy trình cập nhật trạng thái tin nhắn được biểu diễn chi tiết qua sơ đồ tuần tự ở Hình~\ref{fig:seq_msg_status} dưới đây:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image12.png}
+	\caption{Sơ đồ tuần tự trạng thái tin nhắn}
+	\label{fig:seq_msg_status}
+\end{figure}
+
+Hình~\ref{fig:seq_msg_status} mô tả sơ đồ tuần tự của quá trình cập nhật
+trạng thái tin nhắn trong hệ thống chat nội bộ. Sơ đồ thể hiện cách hệ
+thống xác định và cập nhật các tin nhắn chưa đọc khi người dùng mở một
+cuộc trò chuyện.
+
+\textbf{Bước 1: Đăng nhập hệ thống}
+
+\begin{itemize}
+	\item Người dùng nhập \textit{username} và \textit{password} trên ứng dụng Client.
+	\item Client gửi yêu cầu đăng nhập đến Auth Service.
+	\item Auth Service kiểm tra thông tin đăng nhập và trả về token xác thực hợp lệ.
+	\item Client lưu token và cho phép người dùng truy cập vào các chức năng của hệ thống chat.
+\end{itemize}
+
+\textbf{Bước 2: Mở cuộc trò chuyện}
+
+\begin{itemize}
+	\item Người dùng chọn một người dùng khác để xem cuộc trò chuyện.
+	\item Client thiết lập kết nối với Chat WebSocket Server và gửi kèm token để xác thực.
+\end{itemize}
+
+\textbf{Bước 3: Yêu cầu lấy tin nhắn chưa đọc}
+
+\begin{itemize}
+	\item Khi cuộc trò chuyện được mở, Client gửi yêu cầu 
+	\textit{RequestUnreadMessages(userId, partnerId)} đến WebSocket Server.
+	\item WebSocket Server tiếp nhận yêu cầu và tiến hành xử lý truy vấn trạng thái tin nhắn.
+\end{itemize}
+
+\textbf{Bước 4: Lấy tin nhắn cuối cùng đã xem}
+
+\begin{itemize}
+	\item WebSocket Server truy vấn bảng \textit{chat\_status\_user} để lấy
+	giá trị \textit{last\_seen\_message\_id}.
+	\item Giá trị này đại diện cho ID của tin nhắn cuối cùng mà người dùng
+	đã xem trong cuộc trò chuyện với đối phương.
+\end{itemize}
+
+\textbf{Bước 5: Cập nhật trạng thái tin nhắn}
+
+\begin{itemize}
+	\item WebSocket Server gửi lệnh cập nhật xuống bảng \textit{message}.
+	\item Chỉ những tin nhắn có \textit{message\_id} lớn hơn
+	\textit{last\_seen\_message\_id} mới được cập nhật trạng thái.
+	\item Các tin nhắn này được chuyển từ trạng thái \textit{chưa xem} sang
+	\textit{đã xem}.
+	\item Các tin nhắn đã được đọc trước đó sẽ không bị cập nhật lại.
+\end{itemize}
+
+Sau khi quá trình cập nhật hoàn tất, cơ sở dữ liệu phản hồi kết quả thành
+công cho WebSocket Server. Cách xử lý này giúp hệ thống chỉ cập nhật
+những tin nhắn cần thiết thay vì toàn bộ lịch sử tin nhắn, từ đó giảm
+số lượng thao tác ghi vào cơ sở dữ liệu và cải thiện hiệu năng hệ thống. Quy trình tìm kiếm tin nhắn sử dụng Elasticsearch là một phần quan trọng để tối ưu hóa trải nghiệm người dùng khi muốn tra cứu thông tin cũ. Sơ đồ tuần tự mô tả chi tiết các bước tương tác này được thể hiện trong Hình~\ref{fig:seq_msg_search}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image13.png}
+	\caption{Sơ đồ tuần tự tìm kiếm tin nhắn}
+	\label{fig:seq_msg_search}
+\end{figure}
+
+Hình~\ref{fig:seq_msg_search} mô tả sơ đồ tuần tự của quá trình tìm kiếm
+tin nhắn trong một cuộc hội thoại của hệ thống chat nội bộ. Sơ đồ thể
+hiện luồng xử lý giữa các thành phần chính bao gồm Client, Auth Service,
+WebSocket Server, Elasticsearch và Database.
+
+\textbf{Bước 1: Đăng nhập hệ thống}
+
+\begin{itemize}
+	\item Người dùng nhập tên đăng nhập và mật khẩu trên ứng dụng Client.
+	\item Client gửi yêu cầu xác thực đến Auth Service.
+	\item Sau khi kiểm tra thông tin hợp lệ, Auth Service trả về token xác thực.
+	\item Client lưu token và cho phép người dùng truy cập các chức năng của hệ thống chat.
+\end{itemize}
+
+\textbf{Bước 2: Chọn cuộc hội thoại}
+
+\begin{itemize}
+	\item Người dùng chọn một cuộc hội thoại với đối tác trò chuyện.
+	\item Client thiết lập kết nối với Chat WebSocket Server và gửi kèm token để xác thực.
+	\item Sau khi kết nối thành công, người dùng mở chức năng tìm kiếm tin nhắn trong cuộc hội thoại.
+\end{itemize}
+
+\textbf{Bước 3: Nhập từ khóa tìm kiếm}
+
+\begin{itemize}
+	\item Người dùng nhập từ khóa cần tìm kiếm.
+	\item Client gửi yêu cầu tìm kiếm đến WebSocket Server.
+\end{itemize}
+
+\textbf{Bước 4: Xử lý tìm kiếm bằng Elasticsearch}
+
+\begin{itemize}
+	\item WebSocket Server gửi truy vấn tìm kiếm đến Elasticsearch.
+	\item Truy vấn bao gồm từ khóa cần tìm và thông tin xác định cuộc hội thoại
+	(như \textit{conversationId} hoặc \textit{userId} và \textit{partnerId}).
+	\item Elasticsearch thực hiện tìm kiếm dựa trên cơ chế \textit{full-text search}
+	hoặc \textit{fuzzy search}.
+	\item Kết quả trả về bao gồm danh sách các tin nhắn phù hợp cùng với
+	\textit{message\_id} và điểm tương đồng (\textit{score}) nếu cần.
+\end{itemize}
+
+\textbf{Bước 5: Hiển thị danh sách kết quả}
+
+\begin{itemize}
+	\item WebSocket Server gửi danh sách tin nhắn tìm được về Client.
+	\item Client hiển thị các kết quả tìm kiếm để người dùng lựa chọn.
+\end{itemize}
+
+\textbf{Bước 6: Người dùng chọn một tin nhắn}
+
+\begin{itemize}
+	\item Khi người dùng chọn một tin nhắn trong danh sách kết quả,
+	Client gửi yêu cầu đến WebSocket Server với \textit{message\_id}.
+	\item WebSocket Server truy vấn bảng \textit{message} trong Database
+	để kiểm tra trạng thái của tin nhắn.
+\end{itemize}
+
+\textbf{Bước 7: Kiểm tra trạng thái tin nhắn}
+
+\begin{itemize}
+	\item Nếu tin nhắn đã bị xóa (soft delete hoặc hard delete),
+	WebSocket Server trả về thông báo lỗi \textit{MessageDeletedError}.
+	\item Client hiển thị thông báo cho người dùng rằng tin nhắn này
+	không còn tồn tại.
+\end{itemize}
+
+\textbf{Bước 8: Lấy đoạn hội thoại liên quan}
+
+\begin{itemize}
+	\item Nếu tin nhắn vẫn tồn tại, WebSocket Server tiếp tục truy vấn
+	Database để lấy các tin nhắn trước và sau tin nhắn được chọn.
+	\item Hệ thống trả về tin nhắn chính cùng với các tin nhắn lân cận
+	để hiển thị toàn bộ ngữ cảnh của cuộc hội thoại.
+\end{itemize}
+
+\textbf{Bước 9: Hiển thị kết quả cuối cùng}
+
+\begin{itemize}
+	\item Client hiển thị đoạn hội thoại bao gồm tin nhắn được tìm kiếm,
+	các tin nhắn trước và sau, cũng như trạng thái của tin nhắn.
+	\item Người dùng có thể tiếp tục xem chi tiết hoặc cuộn để đọc thêm nội dung hội thoại.
+\end{itemize}
+\section{Mô-đun tiêu biểu trong đề tài}
+\label{sec:impl_modules}
+
+\subsection{Quy trình xử lý gửi tin nhắn}
+\label{subsec:impl_send_msg}
+
+Quy trình gửi tin nhắn diễn ra thông qua sự phối hợp chặt chẽ giữa ứng dụng Web, WebSocket Server, Kafka và cơ sở dữ liệu MongoDB. Khi có dữ liệu đa phương tiện, hệ thống sẽ thực hiện tải lên MinIO trước khi khởi tạo thông điệp chính thức. Luồng xử lý chi tiết của quy trình gửi tin nhắn được biểu diễn cụ thể thông qua sơ đồ ở Hình~\ref{fig:flow_send_msg} dưới đây: Để bắt đầu quy trình, ứng dụng phía Client tiến hành kiểm tra tính hợp lệ của nội dung tin nhắn và xác định xem thông điệp có chứa tệp đính kèm như hình ảnh hay tài liệu hay không. Trong trường hợp có tệp đa phương tiện, Client sẽ thực hiện tải tệp lên máy chủ lưu trữ đối tượng MinIO thông qua API Gateway và nhận về đường dẫn URL của tài sản. Tiếp theo, gói dữ liệu tin nhắn hoàn chỉnh chứa nội dung chữ và liên kết tệp sẽ được đóng gói dưới định dạng JSON và truyền tải qua kết nối WebSocket đã thiết lập sẵn tới WebSocket Server. Sau khi nhận được tin nhắn, WebSocket Server không trực tiếp lưu trữ vào cơ sở dữ liệu mà đẩy thông điệp vào hàng đợi tin nhắn Apache Kafka dưới dạng một sự kiện (event) để đảm bảo khả năng chịu tải và phân phối bất đồng bộ. Từ Kafka, dịch vụ xử lý tin nhắn (Message Service) sẽ tiêu thụ sự kiện, ghi nhận thông tin vào MongoDB, đồng thời chuyển tiếp tin nhắn đến các máy khách của người nhận đang hoạt động.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image14.png}
+	\caption{Sơ đồ quy trình gửi tin nhắn}
+	\label{fig:flow_send_msg}
+\end{figure}
+
+Hình~\ref{fig:flow_send_msg} mô tả sơ đồ Activity của quy trình gửi và xử lý
+tin nhắn trong hệ thống chat nội bộ. Sơ đồ thể hiện luồng xử lý từ phía
+người dùng cho đến khi tin nhắn được lưu trữ và phân phối đến các thành
+viên trong cuộc hội thoại.
+
+Quy trình bắt đầu khi người dùng đăng nhập vào hệ thống, sau đó lựa chọn
+hoặc mở một cuộc hội thoại và soạn nội dung tin nhắn cần gửi.
+
+Hệ thống tiến hành kiểm tra tin nhắn có chứa dữ liệu đa phương tiện
+(media) như hình ảnh, video, tệp tin hoặc tin nhắn thoại hay không:
+
+\begin{itemize}
+	\item Nếu tin nhắn có chứa media, tệp tin sẽ được tải lên hệ thống
+	lưu trữ đối tượng MinIO. Sau khi quá trình tải lên hoàn tất, hệ thống
+	nhận được đường dẫn truy cập (URL) của tệp và tạo đối tượng
+	\textit{message} bao gồm nội dung văn bản và đường dẫn media.
+	
+	\item Nếu tin nhắn không chứa media, hệ thống chỉ tạo đối tượng
+	\textit{message} với nội dung văn bản.
+\end{itemize}
+
+Sau khi message được tạo, Client gửi dữ liệu tin nhắn đến server thông
+qua kết nối WebSocket nhằm đảm bảo việc truyền tải dữ liệu theo thời
+gian thực.
+
+Tiếp theo, hệ thống thực hiện các bước xử lý bất đồng bộ. WebSocket
+Server gửi message đến Kafka Producer, sau đó Producer đẩy dữ liệu vào
+Kafka Topic \textit{Chat-input}. Kafka Consumer lắng nghe topic này và
+thực hiện việc đọc message để lưu trữ vào cơ sở dữ liệu.
+
+Song song với quá trình lưu trữ, server xác định loại cuộc hội thoại để
+thực hiện phân phối tin nhắn:
+
+\begin{itemize}
+	\item Nếu tin nhắn thuộc hội thoại nhóm, server sẽ gửi tin nhắn đến
+	kênh nhóm và phân phối theo thời gian thực đến tất cả các thành viên
+	đang trực tuyến.
+	
+	\item Nếu là hội thoại một–một (1-1), server sẽ gửi tin nhắn theo
+	thời gian thực đến người gửi và người nhận.
+\end{itemize}
+
+Quy trình kết thúc khi tin nhắn đã được lưu thành công vào cơ sở dữ liệu
+và được phân phối đến các người dùng liên quan trong cuộc hội thoại.
+
+\subsection{Quy trình tải lịch sử tin nhắn}
+\label{subsec:impl_history}
+
+Khi người dùng mở cuộc trò chuyện, hệ thống sẽ tải lịch sử tin nhắn cũ từ cơ sở dữ liệu để hiển thị. Quy trình này đòi hỏi kiểm tra quyền truy cập, trạng thái xóa và khoảng thời gian phù hợp. Sơ đồ mô tả quy trình được thể hiện ở Hình~\ref{fig:flow_history}: Đầu tiên, yêu cầu tải lịch sử kèm mã định danh phòng và mã phân trang (cursor) được gửi đến hệ thống. API Gateway tiến hành xác thực JWT để bảo đảm tính hợp lệ. Đối với nhóm chat, máy chủ xác minh tư cách thành viên của người dùng trước khi truy vấn MongoDB. Các tin nhắn đã bị xóa hoặc ẩn bởi người dùng qua trường \textit{deleted\_for} sẽ bị loại bỏ. Kết quả cuối cùng được sắp xếp theo thời gian ngược và gửi về Client cập nhật vào state Recoil.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image15.png}
+	\caption{Sơ đồ tải lịch sử tin nhắn}
+	\label{fig:flow_history}
+\end{figure}
+
+Hình~\ref{fig:flow_history} mô tả sơ đồ Activity của quá trình tải
+lịch sử tin nhắn khi người dùng mở một cuộc hội thoại trong hệ thống
+chat nội bộ.
+
+Quy trình bắt đầu khi người dùng đăng nhập thành công vào hệ thống
+và chọn một cuộc trò chuyện trên giao diện ứng dụng. Cuộc trò chuyện
+có thể là hội thoại cá nhân (1-1) hoặc hội thoại nhóm.
+
+Sau khi người dùng mở cuộc trò chuyện, hệ thống tiến hành xác định
+loại hội thoại để áp dụng các điều kiện lọc dữ liệu phù hợp.
+
+\textbf{Trường hợp hội thoại nhóm}
+
+\begin{itemize}
+	\item Hệ thống chỉ lấy các tin nhắn được gửi sau thời điểm
+	người dùng tham gia nhóm.
+	
+	\item Các tin nhắn đã bị người dùng xóa cho riêng mình
+	sẽ được loại bỏ khỏi danh sách kết quả.
+	
+	\item Hệ thống tiếp tục lọc tin nhắn theo phạm vi thời gian
+	cần tải, ví dụ như một số lượng tin nhắn gần nhất
+	hoặc từ thời điểm \textit{last\_seen} đến hiện tại.
+	
+	\item Sau khi hoàn tất quá trình lọc, hệ thống tổng hợp
+	các thông tin cần hiển thị và trả về danh sách tin nhắn
+	cho Client.
+\end{itemize}
+
+\textbf{Trường hợp hội thoại cá nhân (1-1)}
+
+\begin{itemize}
+	\item Hệ thống truy xuất các tin nhắn giữa hai người dùng.
+	
+	\item Kiểm tra trạng thái xóa của từng tin nhắn. Nếu một
+	tin nhắn đã bị xóa bởi một trong hai bên, tin nhắn đó
+	sẽ không được hiển thị trong cuộc hội thoại.
+	
+	\item Các tin nhắn còn hợp lệ tiếp tục được lọc theo
+	phạm vi thời gian yêu cầu.
+	
+	\item Sau khi hoàn tất, hệ thống trả về danh sách tin nhắn
+	hợp lệ cho Client.
+\end{itemize}
+
+Trong trường hợp không tồn tại tin nhắn nào thỏa điều kiện,
+hệ thống sẽ trả về một mảng rỗng.
+
+Kết quả cuối cùng, Client nhận được danh sách các tin nhắn
+đã được lọc theo quyền truy cập, trạng thái xóa và phạm vi
+thời gian, sau đó hiển thị nội dung cuộc trò chuyện trên
+giao diện người dùng.
+
+\subsection{Quy trình xử lý tìm kiếm tin nhắn thống chat thời gian thực}
+\label{subsec:impl_chat_history}
+
+Chức năng tìm kiếm tin nhắn giúp người dùng nhanh chóng tra cứu lại các thông tin trò chuyện cũ dựa trên từ khóa mong muốn. Để đạt hiệu năng cao, hệ thống gửi truy vấn đến Elasticsearch để tìm kiếm toàn văn thay vì quét trực tiếp trên cơ sở dữ liệu MongoDB. Quy trình xử lý và lọc kết quả tìm kiếm tin nhắn được minh họa cụ thể thông qua sơ đồ ở Hình~\ref{fig:flow_chat_realtime} dưới đây:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image16.png}
+	\caption{Sơ đồ tìm kiếm tin nhắn trong cuộc trò chuyện}
+	\label{fig:flow_chat_realtime}
+\end{figure}
+
+Hình~\ref{fig:flow_chat_realtime} mô tả quy trình tìm kiếm tin nhắn
+trong một cuộc trò chuyện của hệ thống chat nội bộ.
+
+Quy trình bắt đầu khi người dùng đăng nhập thành công vào hệ thống
+và mở một cuộc trò chuyện cụ thể, có thể là hội thoại cá nhân hoặc
+hội thoại nhóm. Tại giao diện cuộc trò chuyện, người dùng nhập từ
+khóa cần tìm vào ô tìm kiếm tin nhắn.
+
+Sau khi nhận được yêu cầu tìm kiếm, hệ thống không truy vấn trực tiếp
+trong cơ sở dữ liệu MongoDB mà gửi truy vấn đến Elasticsearch.
+Toàn bộ dữ liệu tin nhắn trước đó đã được đồng bộ từ hệ thống
+thông qua cơ chế streaming hoặc các tiến trình đồng bộ dữ liệu. Nhờ sử dụng Elasticsearch, hệ thống có thể thực
+hiện tìm kiếm toàn văn (full-text search) với tốc độ cao ngay cả
+khi số lượng tin nhắn lớn.
+
+Elasticsearch xử lý truy vấn và trả về danh sách các tin nhắn phù
+hợp với từ khóa tìm kiếm. Mỗi kết quả bao gồm các thông tin cơ bản
+như định danh tin nhắn (message\_id), thời gian gửi, người gửi và
+đoạn nội dung khớp với từ khóa.
+
+Sau khi nhận được danh sách kết quả, hệ thống tiến hành kiểm tra
+trạng thái hiển thị của từng tin nhắn đối với người dùng hiện tại.
+Cụ thể, hệ thống kiểm tra xem tin nhắn đó có bị người dùng xóa
+riêng (delete for me) hay không. Nếu tin nhắn đã bị xóa đối với
+người dùng hiện tại, hệ thống sẽ không hiển thị nội dung mà thay
+thế bằng thông báo rằng tin nhắn đã bị xóa. Ngược lại, nếu tin
+nhắn vẫn còn hợp lệ thì hệ thống tiếp tục xử lý bước tiếp theo.
+
+Để đảm bảo người dùng có thể hiểu rõ ngữ cảnh của tin nhắn được
+tìm thấy, hệ thống sẽ truy xuất thêm một số tin nhắn lân cận
+trong cùng cuộc trò chuyện, ví dụ như các tin nhắn trước và sau
+tin nhắn được tìm thấy trong một khoảng nhất định (khoảng 10 đến
+20 tin nhắn).
+
+Cuối cùng, hệ thống trả về kết quả cho Client để hiển thị trên
+giao diện người dùng. Nội dung tin nhắn sẽ được hiển thị cùng
+với các tin nhắn xung quanh và phần từ khóa tìm kiếm có thể
+được đánh dấu nổi bật để người dùng dễ dàng nhận biết.
+
+
+
+\subsection{Quy trình xử lý cập nhật trạng thái tin nhắn trong hệ thống chat thời gian thực}
+\label{subsec:impl_update_status}
+
+Quy trình cập nhật trạng thái tin nhắn được thực hiện ngay khi người dùng kết nối WebSocket và mở một cuộc hội thoại cụ thể. Hệ thống sẽ so sánh mã tin nhắn cuối cùng đã đọc để chuyển đổi trạng thái của các tin nhắn mới từ chưa xem sang đã xem một cách bất đồng bộ. Dưới đây là sơ đồ hoạt động mô tả chi tiết quy trình cập nhật trạng thái tin nhắn tại Hình~\ref{fig:activity_update_status}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.6\textheight]{figures/media/image31.png}
+	\caption{Sơ đồ hoạt động quy trình tìm kiếm tin nhắn}
+	\label{fig:activity_update_status}
+\end{figure}
+
+Hình~\ref{fig:activity_update_status} mô tả quy trình cập nhật trạng thái tin nhắn của hệ thống chat nội bộ.
+
+Quy trình bắt đầu khi người dùng nhập username và password trên giao diện ứng dụng. Sau đó, client gửi yêu cầu đăng nhập đến Auth Service để xác thực thông tin tài khoản.
+
+Auth Service tiến hành kiểm tra thông tin đăng nhập. Nếu thông tin hợp lệ, hệ thống tạo và trả về token xác thực cho client. Client lưu token này để sử dụng cho các yêu cầu tiếp theo trong hệ thống. Nếu thông tin đăng nhập không hợp lệ, hệ thống sẽ trả về thông báo đăng nhập thất bại và kết thúc quy trình.
+
+Sau khi đăng nhập thành công, người dùng mở cuộc trò chuyện với một người dùng khác. Lúc này client sẽ thiết lập kết nối WebSocket đến Chat Server để duy trì kết nối hai chiều phục vụ cho việc trao đổi dữ liệu theo thời gian thực.
+
+Khi cuộc trò chuyện được mở, client gửi yêu cầu lấy danh sách tin nhắn chưa đọc. Server dựa vào thông tin last-seen-message-id của người dùng để xác định các tin nhắn chưa được đọc trong cuộc hội thoại.
+
+Tiếp theo, server thực hiện cập nhật trạng thái của các tin nhắn từ chưa đọc sang đã đọc trong cơ sở dữ liệu. Sau khi trạng thái tin nhắn được cập nhật, dữ liệu tin nhắn sẽ được gửi về client thông qua kết nối WebSocket.
+
+Cuối cùng, client nhận dữ liệu và hiển thị nội dung tin nhắn trên giao diện, đồng thời thể hiện trạng thái đã đọc của các tin nhắn trong cuộc trò chuyện. Quy trình kết thúc khi toàn bộ tin nhắn được hiển thị cho người dùng.
+
+\subsection{Quy trình xử lý tạo nhóm nhắn tin}
+\label{subsec:impl_create_group}
+
+Khi người dùng có nhu cầu trao đổi công việc hoặc thảo luận chung với nhiều thành viên, tính năng tạo nhóm chat cho phép thiết lập nhanh một phòng chat mới. Hệ thống sẽ xử lý thông tin đầu vào, tải ảnh đại diện nhóm lên MinIO và đồng bộ dữ liệu nhóm đến tất cả các thành viên qua kết nối thời gian thực. Cụ thể, quá trình khởi tạo một nhóm trò chuyện mới đòi hỏi sự xác thực nghiêm ngặt về danh sách người tham gia ban đầu, kiểm tra tính duy nhất của mã định danh và cấp quyền sở hữu (\textit{owner}) cho người tạo. Hệ thống sẽ chạy các bộ lọc nghiệp vụ để kiểm tra xem danh sách tài khoản được chọn có đang hoạt động bình thường hay không, đồng thời đảm bảo tên nhóm không chứa các ký tự đặc biệt gây lỗi truy vấn. Tệp ảnh đại diện của nhóm, nếu có, sẽ được mã hóa và chuyển tiếp trực tiếp đến hệ thống lưu trữ đối tượng MinIO nhằm tối ưu bộ nhớ cho cơ sở dữ liệu chính MongoDB. Khi cơ sở dữ liệu ghi nhận thành công bản ghi của nhóm mới và cập nhật vai trò tương ứng cho từng thành viên trong bảng liên kết, một phản hồi HTTP 201 Created sẽ được trả về phía máy khách để cập nhật cục bộ. Đồng thời, WebSocket Server sẽ kích hoạt một sự kiện phát sóng (\textit{broadcast event}) chuyên biệt để tự động cập nhật danh mục hội thoại thời gian thực cho mọi thành viên có tên trong danh sách, giúp họ ngay lập tức nhìn thấy và tham gia trao đổi tin nhắn mà không cần phải tải lại ứng dụng. Chi tiết các bước của quy trình tạo nhóm nhắn tin được thể hiện qua sơ đồ hoạt động ở Hình~\ref{fig:activity_create_group}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.6\textheight]{figures/media/image32.png}
+	\caption{Sơ đồ hoạt động quy trình tạo nhóm nhắn tin}
+	\label{fig:activity_create_group}
+\end{figure}
+
+Sơ đồ \ref{fig:activity_create_group} mô tả quy trình tạo nhóm nhắn tin trong hệ thống chat thời gian thực.
+
+Quy trình bắt đầu khi người dùng đăng nhập vào hệ thống bằng cách nhập \textit{username} và \textit{password} trên ứng dụng Client. Sau khi thông tin đăng nhập được xác thực thành công, người dùng có thể truy cập vào các chức năng của hệ thống.
+
+Tiếp theo, người dùng lựa chọn chức năng \textit{tạo nhóm chat}. Hệ thống sẽ hiển thị giao diện cho phép người dùng nhập \textit{tên nhóm}, lựa chọn \textit{các thành viên} tham gia nhóm và tùy chọn \textit{ảnh đại diện nhóm}.
+
+Sau khi nhập đầy đủ thông tin cần thiết, người dùng nhấn nút \textit{Tạo nhóm} để gửi yêu cầu đến hệ thống. Trong trường hợp người dùng chọn ảnh đại diện nhóm, Client sẽ thực hiện tải ảnh lên hệ thống lưu trữ đối tượng \textit{MinIO}. Sau khi quá trình tải ảnh hoàn tất, hệ thống sẽ nhận lại \textit{đường dẫn (URL)} của ảnh đại diện.
+
+Khi đã có đầy đủ thông tin bao gồm tên nhóm, danh sách thành viên và đường dẫn ảnh đại diện, Client sẽ gửi yêu cầu tạo nhóm đến máy chủ thông qua \textit{API}. Server tiếp nhận yêu cầu, tiến hành tạo nhóm mới trong cơ sở dữ liệu và thêm các thành viên đã được chọn vào nhóm.
+
+Sau khi nhóm được tạo thành công, Server sử dụng cơ chế \textit{WebSocket} để gửi thông báo theo thời gian thực đến các thành viên vừa được thêm vào nhóm, nhằm thông báo rằng họ đã được thêm vào một nhóm chat mới.
+
+Cuối cùng, Client nhận thông báo từ Server và hiển thị nhóm chat mới trên giao diện người dùng.
+
+
+\subsection{Quy trình xử lý quản lý nhóm}
+\label{subsec:impl_group_management}
+
+Quản lý nhóm chat là phân hệ dành riêng cho chủ nhóm và quản trị viên nhằm duy trì tính bảo mật, trật tự và phân quyền thành viên trong phòng chat. Quy trình này bao gồm việc kiểm tra quyền hạn hiện có, cho phép thực hiện thêm, xóa hoặc bổ nhiệm vai trò và đồng bộ các cập nhật đó đến toàn nhóm. Cụ thể, phía ứng dụng khách (Client) sẽ dựa trên trạng thái phân quyền lưu trữ tạm thời trong Recoil state để bật/tắt động các nút điều khiển tương ứng trên giao diện người dùng, ngăn chặn việc nhấp chuột vào các chức năng chưa được phân quyền. Khi một người dùng gửi yêu cầu thực hiện hành động quản trị (như thêm thành viên mới, xóa thành viên hiện tại, hoặc bổ nhiệm một thành viên lên vai trò phó nhóm), Middleware xác thực phía Server sẽ tiến hành giải mã mã JWT và đối chiếu quyền hạn thực tế được lưu trữ trong bảng \textit{group\_members} của cơ sở dữ liệu MongoDB. Hệ thống chỉ cho phép luồng logic đi tiếp khi xác thực người yêu cầu thực sự sở hữu các quyền hạn hợp lệ, tránh tuyệt đối các hành vi tấn công giả mạo yêu cầu qua API (\textit{API spoofing}) hoặc leo thang đặc quyền bất hợp pháp. Trong trường hợp chủ nhóm muốn rời khỏi nhóm trò chuyện hiện tại, hệ thống bắt buộc họ phải tiến hành chuyển nhượng quyền quản trị cao nhất (\textit{owner}) cho một thành viên khác được chỉ định trước khi hệ thống chấp nhận xóa họ ra khỏi nhóm, đảm bảo tính toàn vẹn dữ liệu và tránh tình trạng nhóm chat bị rơi vào trạng thái mồ côi (\textit{orphan group}). Sau khi các cập nhật về cơ cấu thành viên được ghi nhận thành công xuống cơ sở dữ liệu, một sự kiện tương ứng sẽ được đẩy lên WebSocket Server để phân phối tức thì đến thiết bị của tất cả các thành viên đang hoạt động trong nhóm, giúp đồng bộ giao diện làm việc thời gian thực một cách đồng nhất. Sơ đồ hoạt động mô tả quy trình quản lý nhóm được thể hiện trong Hình~\ref{fig:activity_group_management}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.6\textheight]{figures/media/image33.png}
+	\caption{Sơ đồ hoạt động quy trình quản lý nhóm}
+	\label{fig:activity_group_management}
+\end{figure}
+
+Sơ đồ \ref{fig:activity_group_management} mô tả quy trình quản lý nhóm trong hệ thống chat thời gian thực, bao gồm việc kiểm tra quyền của người dùng và hiển thị các chức năng quản lý phù hợp.
+
+Quy trình bắt đầu khi người dùng đăng nhập vào hệ thống. Sau khi đăng nhập thành công, ứng dụng Client sẽ gửi yêu cầu đến Backend để lấy danh sách các quyền (permissions) của người dùng. Backend tiến hành xử lý yêu cầu và trả về danh sách quyền tương ứng với vai trò của người dùng trong hệ thống. Client sau đó lưu các quyền này vào \textit{state} của ứng dụng để phục vụ cho việc kiểm tra quyền và điều khiển hiển thị giao diện.
+
+Tiếp theo, người dùng chọn một nhóm chat cần quản lý. Hệ thống sẽ hiển thị thông tin chi tiết của nhóm bao gồm danh sách thành viên và các thông tin liên quan. Dựa trên danh sách quyền đã được lưu trước đó, Client tiến hành kiểm tra các quyền quản lý nhóm của người dùng như quyền \textit{thêm thành viên}, \textit{xóa thành viên}, \textit{chỉ định phó nhóm} hoặc \textit{nhường quyền trưởng nhóm}. Các quyền này cũng xác định khả năng chỉnh sửa cấu hình nhóm như thay đổi ảnh đại diện hay đổi tên nhóm trực quan trên giao diện ứng dụng.
+
+Tùy thuộc vào các quyền mà người dùng sở hữu, hệ thống sẽ hiển thị các chức năng quản lý tương ứng trên giao diện. Những chức năng mà người dùng không có quyền thực hiện sẽ không được hiển thị nhằm đảm bảo tính bảo mật và hạn chế các thao tác không hợp lệ.
+
+Trong trường hợp trưởng nhóm thực hiện thao tác rời khỏi nhóm, hệ thống sẽ yêu cầu trưởng nhóm lựa chọn một thành viên khác trong nhóm để chuyển quyền trưởng nhóm. Danh sách thành viên trong nhóm sẽ được hiển thị để người dùng lựa chọn người kế nhiệm phù hợp.
+
+Sau khi các thao tác quản lý nhóm được thực hiện, Client sẽ gửi yêu cầu cập nhật đến Server. Server tiến hành cập nhật các thay đổi trong cơ sở dữ liệu và đồng bộ trạng thái nhóm đến các thành viên liên quan, đảm bảo tất cả người dùng trong nhóm đều nhận được thông tin cập nhật mới nhất.
+
+Quy trình kết thúc sau khi các thay đổi về thông tin và quyền trong nhóm được cập nhật và đồng bộ thành công trong hệ thống.
+
+\section{Các công cụ, điều khiển tiêu biểu sử dụng để xây dựng demo}
+\label{sec:impl_tools}
+
+\subsection{Visual Studio Code}
+
+Visual Studio Code (VS Code) là một trình soạn thảo mã nguồn miễn phí, nhẹ và mạnh mẽ do Microsoft phát triển, hỗ trợ chạy trên nhiều hệ điều hành như Windows, macOS và Linux. Công cụ này hỗ trợ nhiều ngôn ngữ lập trình phổ biến như JavaScript, TypeScript và Node.js, đồng thời có hệ sinh thái tiện ích mở rộng phong phú giúp tích hợp thêm các ngôn ngữ khác như C++, C\#, Java và Python.
+
+Visual Studio Code cung cấp nhiều tính năng hữu ích cho quá trình phát triển phần mềm như hỗ trợ gỡ lỗi (debugging), tích hợp hệ thống quản lý phiên bản Git, tự động hoàn thành mã thông minh (IntelliSense) và khả năng tùy chỉnh giao diện linh hoạt thông qua các extension.
+
+\textbf{Mục đích sử dụng:} Visual Studio Code được sử dụng làm môi trường phát triển tích hợp (IDE) chính để xây dựng hệ thống Backend bằng Golang và phát triển phần Frontend của ứng dụng.
+
+\subsection{Docker}
+
+Docker là một nền tảng phần mềm cho phép xây dựng, triển khai và vận hành ứng dụng thông qua công nghệ container. Mỗi container đóng gói toàn bộ ứng dụng cùng các thành phần phụ thuộc như thư viện, công cụ hệ thống, mã nguồn và môi trường runtime thành một đơn vị độc lập. Nhờ đó, ứng dụng có thể chạy nhất quán trên nhiều môi trường khác nhau mà không gặp vấn đề về sự khác biệt cấu hình hệ thống.
+
+Trong quá trình phát triển hệ thống, Docker giúp đơn giản hóa việc cài đặt và quản lý các dịch vụ phụ trợ.
+
+\textbf{Mục đích sử dụng:} Docker được sử dụng để nhanh chóng triển khai và quản lý các dịch vụ của hệ thống như Kafka, Elasticsearch, MongoDB và MinIO, từ đó giúp giảm thời gian cài đặt và đảm bảo môi trường phát triển nhất quán.
+
+\subsection{Ngôn ngữ Backend Golang (Go)}
+
+Golang là ngôn ngữ lập trình mã nguồn mở được thiết kế bởi Google, nổi bật với hiệu năng cao như C/C++ nhưng có cú pháp đơn giản, rõ ràng và dễ bảo trì như Python hay Java. Điểm mạnh vượt trội của Golang nằm ở cơ chế concurrency (xử lý đồng thời) mạnh mẽ dựa trên Goroutines cực kỳ nhẹ (chỉ tiêu tốn vài KB bộ nhớ) và Channels để giao tiếp an toàn giữa các tiến trình. Điều này cho phép Golang quản lý hàng chục ngàn kết nối mạng đồng thời một cách dễ dàng, biến nó thành lựa chọn lý tưởng cho các ứng dụng trò chuyện thời gian thực và xử lý luồng dữ liệu lớn.
+
+\textbf{Mục đích sử dụng:} Golang được sử dụng để xây dựng toàn bộ hệ thống API Gateway, các dịch vụ xử lý logic nghiệp vụ chat, và máy chủ WebSocket Server nhằm tiếp nhận, xử lý và phân phối tin nhắn thời gian thực.
+
+\subsection{Thư viện React và ngôn ngữ TypeScript}
+
+React là một thư viện JavaScript mã nguồn mở được phát triển bởi Facebook, chuyên dụng để xây dựng giao diện người dùng (UI) động, phản hồi nhanh và tương tác cao. Nhờ cơ chế Virtual DOM tối ưu, React giảm thiểu các thao tác cập nhật trực tiếp lên cây DOM của trình duyệt, giúp nâng cao hiệu năng kết xuất đáng kể. Đi kèm với đó, TypeScript được áp dụng để bổ sung cơ chế kiểm tra kiểu dữ liệu tĩnh mạnh mẽ, giúp phát hiện lỗi lập trình ngay trong quá trình viết mã, tăng tính đóng gói và khả năng tự kiểm soát của ứng dụng khi quy mô codebase lớn dần.
+
+\textbf{Mục đích sử dụng:} Bộ đôi React và TypeScript được sử dụng để xây dựng giao diện người dùng phía máy khách (Client Application), bao gồm khung chat thời gian thực và bảng điều khiển quản trị Admin Portal với các biểu đồ thống kê trực quan.
+
+\subsection{Hệ thống hàng đợi thông điệp Apache Kafka}
+
+Apache Kafka là một nền tảng event streaming (truyền sự kiện) phân tán mã nguồn mở có khả năng xử lý hàng triệu sự kiện mỗi giây với độ trễ cực thấp và tính toàn vẹn dữ liệu cực kỳ cao. Kafka hoạt động theo mô hình Publish/Subscribe (Xuất bản/Đăng ký) và tổ chức dữ liệu dưới dạng các commit log phân tán, cho phép lưu trữ dữ liệu bền vững và bền bỉ ngay cả khi có sự cố xảy ra ở các dịch vụ tiêu thụ phía sau. Cơ chế này giúp phân tách (decouple) hoàn toàn giữa dịch vụ nhận tin nhắn WebSocket và dịch vụ ghi dữ liệu vào cơ sở dữ liệu, tăng khả năng chịu tải và chống nghẽn cho hệ thống.
+
+\textbf{Mục đích sử dụng:} Apache Kafka đóng vai trò là xương sống trung chuyển sự kiện, tiếp nhận các tin nhắn được gửi từ WebSocket Server và phân phối một cách bất đồng bộ xuống các dịch vụ lưu trữ MongoDB và Elasticsearch để ghi nhận lịch sử.
+
+\subsection{Cơ sở dữ liệu NoSQL MongoDB}
+
+MongoDB là hệ quản trị cơ sở dữ liệu phi quan hệ (NoSQL) hướng tài liệu phổ biến nhất hiện nay, lưu trữ dữ liệu dưới định dạng tài liệu BSON giống JSON. Cấu trúc linh hoạt của tài liệu giúp các thuộc tính dữ liệu có thể dễ dàng thay đổi mà không cần định nghĩa trước schema cứng nhắc như các cơ sở dữ liệu quan hệ truyền thống. MongoDB hỗ trợ cơ chế đánh chỉ mục đa dạng, phân mảnh dữ liệu (sharding) để mở rộng theo chiều ngang và nhân bản (replica set) giúp đảm bảo tính sẵn sàng cao và khả năng phục hồi dữ liệu vượt trội dưới tải trọng lớn.
+
+\textbf{Mục đích sử dụng:} MongoDB được lựa chọn làm cơ sở dữ liệu chính của hệ thống, chịu trách nhiệm lưu trữ lịch sử tin nhắn chat, thông tin phòng nhóm trò chuyện, danh sách thành viên, cấu hình cài đặt thông báo và quản lý hồ sơ người dùng.
+
+\subsection{Công cụ tìm kiếm Elasticsearch}
+
+Elasticsearch là một công cụ tìm kiếm và phân tích phân tán mã nguồn mở, hoạt động dựa trên thư viện Apache Lucene. Công cụ này hỗ trợ tìm kiếm toàn văn (full-text search) cực kỳ mạnh mẽ, tìm kiếm mờ (fuzzy search), phân tích cú pháp ngôn ngữ tự động và trả về kết quả gần như thời gian thực (near real-time). Bằng cách tổ chức dữ liệu dưới dạng chỉ mục ngược (inverted index), Elasticsearch cho phép tìm kiếm từ khóa trên hàng triệu bản ghi tin nhắn chỉ trong vài mili-giây, vượt trội hoàn toàn so với các truy vấn LIKE thông thường của cơ sở dữ liệu SQL.
+
+\textbf{Mục đích sử dụng:} Elasticsearch được tích hợp để đồng bộ dữ liệu tin nhắn từ MongoDB và cung cấp công cụ tìm kiếm nhanh lịch sử cuộc trò chuyện theo từ khóa cho người dùng trên giao diện.
+
+\subsection{Hệ thống lưu trữ đối tượng MinIO}
+
+MinIO là một dịch vụ lưu trữ đối tượng mã nguồn mở hiệu năng cao, tương thích hoàn toàn với API của Amazon S3. Được thiết kế tối ưu cho việc lưu trữ dữ liệu phi cấu trúc như hình ảnh, video, tệp tin nhật ký, MinIO có khả năng cung cấp tốc độ đọc ghi vượt trội, hỗ trợ bảo mật dữ liệu bằng cơ chế mã hóa đầu-cuối và tính năng phân tán dữ liệu trên nhiều ổ đĩa nhằm tăng tính chịu lỗi của phần cứng.
+
+\textbf{Mục đích sử dụng:} MinIO được triển khai làm kho lưu trữ đám mây nội bộ để lưu giữ các tệp đính kèm đa phương tiện, hình ảnh, video và tệp tài liệu do người dùng chia sẻ hoặc tải lên trong các cuộc trò chuyện.
+
+
+\section{Giới thiệu một số giao diện chính của chương trình}
+\label{sec:impl_ui}
+
+Dưới đây là một số giao diện người dùng thực tế của chương trình được phát triển để minh họa các chức năng cốt lõi của hệ thống chat nội bộ. Các màn hình này phản ánh thiết kế trực quan, bố cục phân bổ các mô-đun chức năng cũng như khả năng đáp ứng cao đối với thao tác của người dùng. Mỗi phần sẽ giới thiệu chi tiết cấu trúc giao diện và cách các phần tử đồ họa hỗ trợ tối ưu hóa quy trình làm việc và trao đổi thông tin.
+
+\subsection{Giao diện đăng nhập hệ thống}
+
+Giao diện đăng nhập là điểm chạm đầu tiên của người dùng khi truy cập vào hệ thống chat nội bộ. Trang đăng nhập được thiết kế thân thiện, bảo mật và đồng bộ với nhận diện thương hiệu của nhà trường. Dưới đây là hình ảnh minh họa giao diện đăng nhập tại Hình~\ref{fig:ui_login}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image17.png}
+	\caption{Giao diện đăng nhập}
+	\label{fig:ui_login}
+\end{figure}
+
+Hình~\ref{fig:ui_login} minh họa giao diện đăng nhập của hệ thống. Giao diện được thiết kế đơn giản, trực quan nhằm giúp người dùng dễ dàng truy cập vào hệ thống.
+
+Bố cục của trang đăng nhập được chia thành hai khu vực chính. Phần bên trái hiển thị hình ảnh nhận diện của Trường Đại học Đồng Tháp, bao gồm logo của trường cùng với nền đồ họa mang tông màu xanh, tạo cảm giác chuyên nghiệp và đồng bộ với bộ nhận diện thương hiệu của nhà trường.
+
+Phần bên phải là khu vực dành cho chức năng đăng nhập của người dùng. Khu vực này bao gồm các thành phần chính như sau:
+
+\begin{itemize}
+	\item \textbf{Tiêu đề ``Đăng nhập''}: giúp người dùng nhận biết chức năng của trang.
+	
+	\item \textbf{Trường Tài khoản}: cho phép người dùng nhập tên đăng nhập để truy cập vào hệ thống.
+	
+	\item \textbf{Trường Mật khẩu}: cho phép người dùng nhập mật khẩu. Bên cạnh đó có biểu tượng hiển thị hoặc ẩn mật khẩu nhằm hỗ trợ người dùng kiểm tra lại thông tin đã nhập.
+	
+	\item \textbf{Tùy chọn ``Ghi nhớ mật khẩu''}: cho phép hệ thống lưu lại thông tin đăng nhập của người dùng để thuận tiện cho các lần truy cập sau.
+	
+	\item \textbf{Nút ``Đăng nhập''}: được sử dụng để gửi thông tin đăng nhập đến hệ thống nhằm xác thực người dùng.
+\end{itemize}
+
+Ngoài ra, phía dưới giao diện còn hiển thị thông tin bản quyền của Trường Đại học Đồng Tháp.
+
+\subsection{Giao diện chính của hệ thống}
+
+Sau khi đăng nhập thành công, người dùng sẽ được chuyển đến màn hình chính — trung tâm điều phối mọi hoạt động trao đổi thông tin của hệ thống. Giao diện được thiết kế theo bố cục hai cột rõ ràng, giúp người dùng vừa quan sát danh sách hội thoại vừa tiếp cận nhanh các cuộc trò chuyện cần ưu tiên. Màn hình chính của hệ thống được minh họa cụ thể tại Hình~\ref{fig:ui_main}:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image18.png}
+	\caption{Giao diện chính của hệ thống}
+	\label{fig:ui_main}
+\end{figure}
+
+Hình~\ref{fig:ui_main} minh họa giao diện chính của hệ thống sau khi người dùng đăng nhập thành công. Giao diện được tổ chức theo bố cục hai cột nhằm tối ưu hóa luồng làm việc và trải nghiệm sử dụng hàng ngày của cán bộ, nhân viên trong trường.
+
+Cột bên trái đóng vai trò là thanh điều hướng chính, cung cấp các chức năng và thông tin tổng quan:
+
+\begin{itemize}
+
+	\item Hiển thị danh sách các cuộc trò chuyện ở phía bên trái giao diện, được sắp xếp theo thứ tự thời gian của tin nhắn gần nhất.
+	\item Hiển thị thông tin tóm tắt của từng cuộc trò chuyện, bao gồm
+	tên người dùng hoặc nhóm, nội dung tin nhắn gần nhất và thời gian gửi.
+	\item Hỗ trợ thao tác chuột phải để phân loại hoặc quản lý cuộc
+	trò chuyện nhằm giúp người dùng dễ dàng lọc và tổ chức các kênh liên lạc.
+\end{itemize}
+
+Mỗi cuộc trò chuyện trong danh sách đều được hiển thị kèm theo ảnh
+đại diện, tên người dùng hoặc tên nhóm và trạng thái tin nhắn,
+giúp người dùng nhanh chóng nhận diện và truy cập vào cuộc trò
+chuyện mong muốn. Các cuộc hội thoại có tin nhắn chưa đọc sẽ được
+đánh dấu nổi bật bằng số lượng tin nhắn chưa đọc để người dùng
+dễ dàng ưu tiên phản hồi.
+
+Ở khu vực trung tâm của giao diện, khi chưa có cuộc trò chuyện nào
+được mở, hệ thống sẽ hiển thị màn hình chào mừng với các thông
+điệp giới thiệu và thông tin liên quan đến Trường Đại học Đồng
+Tháp. Màn hình này đóng vai trò là trạng thái mặc định trước khi
+người dùng bắt đầu một cuộc trò chuyện trong hệ thống. Thiết kế
+này giúp tận dụng không gian màn hình hiệu quả và tạo cảm giác
+chuyên nghiệp, đồng nhất với bộ nhận diện thương hiệu của nhà trường.
+
+\subsection{Giao diện nhắn tin}
+
+Giao diện nhắn tin là nơi diễn ra toàn bộ hoạt động trao đổi thông tin theo thời gian thực giữa các thành viên trong hệ thống. Khu vực trò chuyện hiển thị lịch sử tin nhắn, hỗ trợ nhiều loại nội dung như văn bản, tệp đính kèm, biểu tượng cảm xúc và thẻ công việc tích hợp. Chi tiết giao diện nhắn tin được thể hiện tại Hình~\ref{fig:ui_chat}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image19.png}
+\caption{Giao diện nhắn tin}
+\label{fig:ui_chat}
+\end{figure}
+
+Hình~\ref{fig:ui_chat} minh họa giao diện nhắn tin của hệ thống.
+Khi người dùng chọn một cuộc trò chuyện từ danh sách hội thoại
+ở phía bên trái, khu vực trung tâm của giao diện sẽ chuyển sang
+màn hình trò chuyện nhằm hiển thị nội dung trao đổi giữa các
+người dùng.
+
+Ở phần trên cùng của khu vực trò chuyện là thanh thông tin hội thoại.
+Thanh này hiển thị tên người dùng hoặc tên nhóm trò chuyện, cùng
+với trạng thái hoạt động của người dùng. Bên cạnh đó, phía bên
+phải của thanh tiêu đề còn cung cấp một số biểu tượng chức năng
+như tìm kiếm tin nhắn trong cuộc trò chuyện và xem thông tin chi
+tiết của hội thoại.
+
+Ngay bên dưới thanh tiêu đề là khu vực hiển thị nội dung tin nhắn.
+Tại đây, các tin nhắn được sắp xếp theo thứ tự thời gian và hiển
+thị các thông tin liên quan như nội dung tin nhắn, thời điểm gửi
+và các trạng thái đặc biệt như tin nhắn đã ghim hoặc tin nhắn đã
+được thu hồi. Hệ thống hỗ trợ hiển thị nhiều loại nội dung khác
+nhau bao gồm tin nhắn văn bản, biểu tượng cảm xúc, tệp đính kèm
+hoặc các thẻ thông tin công việc được liên kết trong cuộc trò chuyện.
+
+Bên cạnh mỗi tin nhắn, người dùng có thể thực hiện một số thao tác
+tương tác nhanh như thả biểu cảm để phản hồi nội dung tin nhắn.
+
+Phía dưới cùng của giao diện là khu vực nhập tin nhắn. Tại đây,
+người dùng có thể nhập nội dung và sử dụng các công cụ hỗ trợ như:
+
+\begin{itemize}
+\item Chèn biểu tượng cảm xúc (emoji).
+\item Đính kèm hình ảnh hoặc tệp tin.
+\item Định dạng nội dung văn bản.
+\end{itemize}
+
+Sau khi nhập nội dung, người dùng có thể gửi tin nhắn để hệ thống
+truyền dữ liệu đến máy chủ. Tin nhắn sau đó được phân phối đến
+người nhận theo thời gian thực thông qua kết nối WebSocket, giúp
+đảm bảo quá trình trao đổi thông tin diễn ra nhanh chóng và liên tục.
+
+\subsection{Giao diện tìm kiếm tin nhắn}
+
+Chức năng tìm kiếm tin nhắn cho phép người dùng tra cứu lại nội dung trao đổi cũ theo từ khóa mà không cần cuộn thủ công qua toàn bộ lịch sử hội thoại. Kết quả được trả về gần như tức thì nhờ tích hợp Elasticsearch ở tầng Backend, giúp tối ưu trải nghiệm và tiết kiệm thời gian làm việc. Giao diện tìm kiếm tin nhắn được minh họa cụ thể tại Hình~\ref{fig:ui_search}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image20.png}
+\caption{Giao diện tìm kiếm tin nhắn}
+\label{fig:ui_search}
+\end{figure}
+
+Hình~\ref{fig:ui_search} minh họa giao diện tìm kiếm tin nhắn trong
+cuộc hội thoại. Chức năng này cho phép người dùng nhanh chóng
+tìm lại các nội dung đã trao đổi trước đó trong cuộc trò chuyện.
+
+Khi người dùng kích hoạt chức năng tìm kiếm, hệ thống sẽ hiển thị
+một bảng tìm kiếm ở phía bên phải của màn hình. Tại đây, người
+dùng có thể nhập từ khóa để tìm các tin nhắn có nội dung liên
+quan trong cuộc hội thoại.
+
+Kết quả tìm kiếm sẽ được hiển thị dưới dạng danh sách các tin
+nhắn phù hợp với từ khóa. Mỗi kết quả bao gồm các thông tin cơ
+bản như:
+
+\begin{itemize}
+\item Tên người gửi tin nhắn.
+\item Nội dung của tin nhắn có chứa từ khóa tìm kiếm.
+\item Thời gian gửi tin nhắn.
+\end{itemize}
+
+
+
+Người dùng có thể nhấn vào một kết quả trong danh sách để hệ
+thống tự động di chuyển đến vị trí của tin nhắn tương ứng trong
+cuộc trò chuyện. Điều này giúp người dùng nhanh chóng xem lại
+toàn bộ ngữ cảnh của đoạn hội thoại liên quan đến kết quả tìm
+kiếm.
+
+\subsection{Giao diện thông tin hội thoại}
+
+Bảng thông tin hội thoại cung cấp cho người dùng góc nhìn toàn diện về một cuộc trò chuyện mà không cần rời khỏi màn hình chat. Tại đây, người dùng có thể xem lại ảnh, video, tệp đính kèm đã chia sẻ và điều chỉnh các tùy chọn thông báo cho từng hội thoại. Giao diện thông tin hội thoại được minh họa cụ thể tại Hình~\ref{fig:ui_conversation_info}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image21.png}
+\caption{Giao diện thông tin hội thoại}
+\label{fig:ui_conversation_info}
+\end{figure}
+
+Hình~\ref{fig:ui_conversation_info} minh họa giao diện thông tin hội thoại
+của hệ thống. Khi người dùng chọn chức năng \textit{Thông tin hội thoại},
+hệ thống sẽ hiển thị một bảng thông tin ở phía bên phải màn hình nhằm
+cung cấp các chi tiết liên quan đến cuộc trò chuyện hiện tại mà không
+làm gián đoạn luồng hội thoại đang diễn ra.
+
+Ở phần trên cùng của bảng thông tin là khu vực hiển thị ảnh đại diện
+và tên của người dùng hoặc tên nhóm trong cuộc trò chuyện. Bên dưới
+là các mục chức năng và thông tin liên quan đến hội thoại, bao gồm:
+
+\begin{itemize}
+\item \textbf{Tắt thông báo}: cho phép người dùng tạm thời tắt
+thông báo từ cuộc trò chuyện này trong một khoảng thời gian
+nhất định hoặc vĩnh viễn, giúp tránh bị làm phiền khi cần
+tập trung làm việc.
+
+\item \textbf{Ảnh/Video}: hiển thị danh sách các hình ảnh hoặc
+video đã được chia sẻ trong cuộc trò chuyện, được tổ chức
+theo thứ tự thời gian giúp tra cứu nhanh.
+
+\item \textbf{File}: liệt kê các tệp tin đã được gửi trong hội
+thoại, giúp người dùng dễ dàng truy cập lại các tài liệu đã
+trao đổi mà không cần cuộn ngược toàn bộ lịch sử chat.
+
+\item \textbf{Thiết lập bảo mật}: cung cấp các thiết lập liên
+quan đến quyền riêng tư và bảo mật của cuộc trò chuyện
+(chức năng đang được phát triển).
+
+\end{itemize}
+
+Việc tổ chức thông tin hội thoại thành một bảng thu gọn bên cạnh
+khu vực chat chính giúp tối ưu hóa không gian màn hình, đồng thời
+cung cấp đầy đủ ngữ cảnh và tài nguyên cần thiết mà người dùng
+có thể cần truy cập nhanh trong quá trình trao đổi.
+
+
+\subsection{Giao diện tạo nhóm nhắn tin}
+
+Giao diện tạo nhóm nhắn tin cho phép người dùng nhanh chóng thiết lập một phòng chat đa thành viên chỉ qua vài bước thao tác đơn giản. Người dùng có thể đặt tên nhóm, chọn ảnh đại diện và tìm kiếm thành viên để mời tham gia ngay từ bước khởi tạo. Chi tiết giao diện tạo nhóm được thể hiện trong Hình~\ref{fig:ui_create_group}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image22.png}
+\caption{Giao diện tạo nhóm nhắn tin}
+\label{fig:ui_create_group}
+\end{figure}
+
+Hình~\ref{fig:ui_create_group} minh họa giao diện tạo nhóm nhắn tin
+trong hệ thống. Khi người dùng chọn chức năng \textit{Tạo nhóm},
+hệ thống sẽ hiển thị một cửa sổ hộp thoại ở trung tâm màn hình
+cho phép người dùng thiết lập các thông tin cho nhóm trò chuyện mới.
+
+Ở phần đầu của cửa sổ là tiêu đề ``Tạo nhóm'' cùng với biểu tượng
+đóng, cho phép người dùng hủy thao tác khi cần thiết. Ngay bên
+dưới là khu vực nhập thông tin cơ bản của nhóm, bao gồm:
+
+\begin{itemize}
+\item \textbf{Ảnh đại diện nhóm}: người dùng có thể chọn hoặc
+tải lên hình ảnh đại diện cho nhóm thông qua biểu tượng camera.
+
+
+\item \textbf{Tên nhóm}: ô nhập liệu cho phép người dùng nhập
+tên của nhóm trò chuyện.
+
+
+\end{itemize}
+
+Tiếp theo là thanh tìm kiếm thành viên, cho phép người dùng tìm
+kiếm nhanh các tài khoản trong hệ thống để thêm vào nhóm.
+
+Bên dưới thanh tìm kiếm là danh sách các người dùng gợi ý, thường
+bao gồm những người dùng đã từng trò chuyện gần đây hoặc các tài
+khoản phổ biến trong hệ thống. Mỗi người dùng trong danh sách được
+hiển thị với các thông tin:
+
+\begin{itemize}
+\item Ảnh đại diện.
+\item Tên người dùng.
+\item Nút chọn để thêm vào nhóm.
+\end{itemize}
+
+Người dùng có thể chọn nhiều thành viên để tạo thành một nhóm
+trò chuyện nhiều người.
+
+Ở phần cuối của cửa sổ là các nút thao tác chính:
+
+\begin{itemize}
+\item \textbf{Hủy}: đóng cửa sổ và không thực hiện việc tạo nhóm.
+\item \textbf{Tạo nhóm}: xác nhận tạo nhóm với các thành viên
+đã được chọn.
+\end{itemize}
+
+
+
+Sau khi người dùng nhấn nút \textit{Tạo nhóm}, hệ thống sẽ gửi yêu
+cầu đến máy chủ để tạo một cuộc trò chuyện nhóm mới. Nhóm vừa tạo
+sẽ được thêm vào danh sách cuộc trò chuyện và hiển thị trên giao
+diện của người dùng.
+
+\subsection{Giao diện thông tin cá nhân}
+
+Giao diện thông tin cá nhân cho phép mỗi người dùng xem và cập nhật hồ sơ của mình trong hệ thống, bao gồm ảnh đại diện, tên hiển thị và các thông tin liên lạc cơ bản. Dữ liệu sau khi lưu sẽ được đồng bộ tức thì đến danh sách hội thoại của tất cả các thành viên đã từng trò chuyện với người dùng đó. Chi tiết giao diện thông tin cá nhân được trình bày tại Hình~\ref{fig:ui_profile}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image23.png}
+\caption{Giao diện thông tin cá nhân}
+\label{fig:ui_profile}
+\end{figure}
+
+Hình~\ref{fig:ui_profile} minh họa giao diện thông tin cá nhân của
+người dùng trong hệ thống. Giao diện này được hiển thị dưới dạng
+cửa sổ hộp thoại (modal) ở trung tâm màn hình khi người dùng
+chọn chức năng xem hoặc cập nhật hồ sơ cá nhân của mình.
+
+Ở phần đầu của giao diện là khu vực hiển thị ảnh đại diện nổi bật
+cùng tên hiển thị và tên tài khoản (username). Người dùng có thể
+thay đổi ảnh đại diện bằng cách nhấn vào vùng ảnh và chọn tệp
+hình ảnh mới từ thiết bị của mình. Ảnh được tải lên sẽ tự động
+xử lý cắt khung hình tròn và lưu trữ lên hệ thống MinIO.
+
+Bên dưới là các thông tin chi tiết của người dùng bao gồm địa
+chỉ email, số điện thoại, ngày sinh và giới tính. Một số trường
+thông tin quan trọng như email và tên tài khoản được thiết lập
+ở chế độ chỉ đọc (read-only) nhằm đảm bảo tính toàn vẹn của
+dữ liệu và hạn chế việc thay đổi không cần thiết sau khi đăng
+ký tài khoản.
+
+Các thông tin còn lại như tên hiển thị, số điện thoại, ngày
+sinh và giới tính hoàn toàn có thể chỉnh sửa. Hệ thống sẽ tự
+động đồng bộ và cập nhật tên hiển thị mới trong danh sách hội
+thoại của tất cả những người đã từng trò chuyện với người dùng
+này sau khi lưu thành công.
+
+Ở phần cuối của giao diện có nút \textit{Chỉnh sửa hồ sơ}, cho
+phép người dùng chuyển sang chế độ chỉnh sửa để cập nhật và
+lưu các thông tin cá nhân khi cần thiết.
+
+\subsection{Giao diện giao việc}
+
+Giao diện giao việc là trung tâm quản lý nhiệm vụ tích hợp trực tiếp vào hệ thống chat, giúp người dùng theo dõi các công việc được giao và các công việc mình đã phân công cho người khác. Hệ thống phân loại công việc theo trạng thái xử lý và hỗ trợ tìm kiếm nhanh theo tên nhiệm vụ. Chi tiết giao diện giao việc được minh họa tại Hình~\ref{fig:ui_task}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image24.png}
+\caption{Giao diện giao việc}
+\label{fig:ui_task}
+\end{figure}
+
+Hình~\ref{fig:ui_task} minh họa giao diện quản lý và giao việc
+trong hệ thống. Giao diện này cho phép người dùng theo dõi các
+công việc được giao cũng như các công việc mà người dùng đã
+phân công cho người khác.
+
+Ở phía trên của giao diện là ô tìm kiếm công việc, cho phép
+người dùng nhanh chóng tìm kiếm các nhiệm vụ theo tên hoặc
+nội dung công việc.
+
+Hệ thống phân chia công việc thành hai nhóm chính thông qua
+hai tab:
+
+\begin{itemize}
+\item \textbf{Việc tôi làm}: hiển thị các công việc mà người
+dùng được giao thực hiện.
+\item \textbf{Việc tôi giao}: hiển thị các công việc mà người
+dùng đã tạo và phân công cho các thành viên khác.
+\end{itemize}
+
+Bên dưới là các bộ lọc trạng thái công việc nhằm hỗ trợ người
+dùng theo dõi tiến độ xử lý, bao gồm:
+
+\begin{itemize}
+\item Tất cả
+\item Chờ tiếp nhận
+\item Đã tiếp nhận
+\item Cần làm
+\item Đang làm
+\item Từ chối
+\item Đã hủy
+\item Hoàn thành
+\end{itemize}
+
+Danh sách công việc hiển thị các thông tin cơ bản của từng
+nhiệm vụ như tên công việc, mức độ ưu tiên và người nhận
+công việc, giúp người dùng dễ dàng theo dõi tiến độ và tình
+trạng xử lý.
+
+Ngoài ra, ở góc trên bên phải của giao diện có nút
+\textit{Tạo mới}, cho phép người dùng tạo thêm công việc
+mới để phân công cho các thành viên khác trong hệ thống.
+
+\subsection{Giao diện tạo công việc}
+
+Giao diện tạo công việc cho phép người dùng nhanh chóng khởi tạo và phân công nhiệm vụ cho cá nhân hoặc nhóm thành viên với đầy đủ các thông tin cần thiết. Người dùng có thể chỉ định hạn hoàn thành, mức độ ưu tiên và đính kèm tài liệu liên quan ngay trong quá trình tạo. Chi tiết giao diện tạo công việc được thể hiện tại Hình~\ref{fig:ui_create_task}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image25.png}
+\caption{Giao diện tạo công việc}
+\label{fig:ui_create_task}
+\end{figure}
+
+Hình~\ref{fig:ui_create_task} minh họa giao diện tạo công việc
+trong hệ thống. Giao diện này được hiển thị dưới dạng cửa sổ
+popup (modal) khi người dùng lựa chọn chức năng tạo công việc
+mới.
+
+Tại giao diện này, người dùng có thể lựa chọn hình thức giao
+việc, bao gồm giao cho cá nhân hoặc giao cho nhóm, giúp
+linh hoạt trong việc phân công nhiệm vụ cho các thành viên
+trong hệ thống.
+
+Người dùng cần nhập các thông tin cần thiết của công việc,
+bao gồm:
+
+\begin{itemize}
+\item Tên công việc
+\item Mô tả chi tiết
+\item Người thực hiện
+\item Thời gian bắt đầu
+\item Hạn hoàn thành
+\end{itemize}
+
+Ngoài ra, hệ thống còn cho phép lựa chọn mức độ ưu tiên của
+công việc và đính kèm tệp tin khi cần cung cấp thêm tài liệu
+liên quan cho nhiệm vụ.
+
+Các trường thông tin bắt buộc được đánh dấu bằng dấu (*)
+nhằm đảm bảo dữ liệu được nhập đầy đủ trước khi tạo công việc.
+
+\begin{itemize}
+\item \textbf{Giao việc}: xác nhận tạo công việc mới với
+các thông tin đã nhập.
+\end{itemize}
+
+\subsection{Giao diện chi tiết công việc}
+
+Giao diện chi tiết công việc hiển thị toàn bộ thông tin của một nhiệm vụ cụ thể, bao gồm mô tả, thời hạn, người thực hiện và trạng thái xử lý hiện tại. Bên cạnh đó, khu vực bình luận tích hợp cho phép các thành viên trao đổi và cập nhật tiến độ ngay trong ngữ cảnh công việc. Giao diện chi tiết công việc được trình bày cụ thể tại Hình~\ref{fig:ui_task_detail}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image26.png}
+\caption{Giao diện chi tiết công việc}
+\label{fig:ui_task_detail}
+\end{figure}
+
+Hình~\ref{fig:ui_task_detail} minh họa giao diện chi tiết
+công việc trong hệ thống. Giao diện này được hiển thị dưới
+dạng panel ở phía bên phải màn hình, cho phép người dùng
+xem đầy đủ thông tin của một công việc đã được giao mà
+không cần rời khỏi danh sách công việc.
+
+Phần đầu của giao diện hiển thị các thông tin tổng quan
+của công việc như mã công việc, trạng thái hiện tại và
+mức độ ưu tiên, giúp người dùng nhanh chóng nắm bắt
+tình trạng xử lý của nhiệm vụ.
+
+Bên dưới là các thông tin chi tiết của công việc, bao gồm:
+
+\begin{itemize}
+\item Mô tả công việc
+\item Thời gian bắt đầu
+\item Hạn hoàn thành
+\item Người thực hiện
+\end{itemize}
+
+Các thông tin này giúp người dùng theo dõi tiến độ và
+xác định trách nhiệm của từng thành viên trong quá
+trình xử lý công việc. Bên cạnh các trường thông tin
+tĩnh, hệ thống còn hỗ trợ cập nhật trạng thái công
+việc theo từng bước xử lý tương ứng với vai trò của
+người dùng trong công việc đó.
+
+Ngoài ra, giao diện còn có khu vực bình luận, cho phép
+các thành viên trao đổi, phản hồi hoặc cập nhật các
+thông tin liên quan đến công việc theo thời gian thực.
+Mỗi bình luận được hiển thị kèm theo ảnh đại diện và
+tên người bình luận giúp theo dõi luồng trao đổi dễ dàng.
+Các bình luận được sắp xếp theo thứ tự thời gian, đảm
+bảo người dùng nắm bắt được toàn bộ diễn tiến thảo luận
+về công việc một cách có hệ thống.
+
+Ở cuối giao diện có nút \textit{Đóng} để quay lại danh
+sách công việc. Thiết kế dạng panel trượt từ phía bên
+phải màn hình giúp người dùng xem chi tiết nhanh chóng
+mà không cần chuyển trang, đảm bảo tính liên tục và
+mượt mà trong trải nghiệm quản lý công việc tích hợp
+ngay bên trong giao diện chat nhóm của hệ thống.
+
+\subsection{Giao diện quản trị hệ thống}
+
+Bảng điều khiển quản trị cung cấp cho Admin cái nhìn tổng quan về tình trạng vận hành của toàn bộ hệ thống thông qua các thẻ thống kê và biểu đồ phân tích trực quan. Từ đây, quản trị viên có thể điều hướng nhanh đến các mô-đun quản lý người dùng, nhóm chat và hệ thống phân quyền. Giao diện bảng điều khiển quản trị được minh họa cụ thể tại Hình~\ref{fig:ui_admin}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image27.png}
+\caption{Giao diện quản trị hệ thống}
+\label{fig:ui_admin}
+\end{figure}
+
+Hình~\ref{fig:ui_admin} minh họa giao diện bảng điều khiển
+quản trị của hệ thống chat nội bộ. Giao diện này cung cấp
+cái nhìn tổng quan giúp quản trị viên theo dõi và giám sát
+tình trạng hoạt động của hệ thống.
+
+Giao diện được thiết kế theo mô hình thanh điều hướng
+(sidebar) ở bên trái và khu vực nội dung chính ở trung
+tâm màn hình. Cách bố trí này giúp quản trị viên dễ dàng
+truy cập và quản lý các chức năng khác nhau của hệ thống.
+
+Thanh điều hướng bên trái bao gồm các chức năng quản
+trị chính như:
+
+\begin{itemize}
+\item Tổng quan
+\item Thống kê hệ thống
+\item Quản lý người dùng
+\item Quản lý nhóm
+\item Phân quyền
+\item Quản lý vai trò
+\item Quản lý quyền hạn
+\item Quản lý nhóm quyền
+\item Ma trận phân quyền
+\end{itemize}
+
+Các chức năng này cho phép quản trị viên thực hiện việc
+quản lý người dùng, nhóm chat và hệ thống phân quyền
+một cách hiệu quả.
+
+Ở phần đầu của khu vực nội dung chính là các thẻ thống
+kê nhanh cung cấp những thông tin quan trọng của hệ
+thống, bao gồm:
+
+\begin{itemize}
+\item Tổng số người dùng: hiển thị tổng số tài khoản
+đang tồn tại trong hệ thống.
+
+\item Tin nhắn hôm nay: hiển thị số lượng tin nhắn
+được gửi trong ngày.
+
+\item Người dùng hoạt động: số lượng người dùng
+đang truy cập và sử dụng hệ thống.
+
+\item Nhóm đang hoạt động: số lượng nhóm chat
+hiện đang hoạt động.
+
+\end{itemize}
+
+Các thẻ thống kê này giúp quản trị viên nhanh chóng
+nắm bắt tình hình hoạt động tổng thể của hệ thống.
+
+Bên dưới phần thống kê là các biểu đồ phân tích dữ
+liệu nhằm trực quan hóa thông tin hệ thống, bao gồm:
+
+\begin{itemize}
+\item Biểu đồ tần suất người dùng mới trong tháng:
+thể hiện số lượng người dùng đăng ký mới theo
+từng tháng trong năm.
+
+
+\item Biểu đồ tần suất tin nhắn trong tuần: hiển
+thị số lượng tin nhắn được gửi theo từng ngày
+trong tuần, bao gồm tin nhắn cá nhân và tin
+nhắn nhóm.
+
+
+\end{itemize}
+
+Ngoài ra, ở góc trên bên phải của giao diện còn có
+nút \textit{Xuất báo cáo}, cho phép quản trị viên tải
+về các dữ liệu thống kê của hệ thống dưới dạng
+báo cáo để phục vụ cho việc theo dõi và phân
+tích.
+
+\subsection{Giao diện quản lý người dùng}
+
+Giao diện quản lý người dùng cho phép Admin theo dõi, tìm kiếm và thực hiện các thao tác quản lý vòng đời tài khoản trong hệ thống một cách tập trung. Các bộ lọc đa chiều theo trạng thái, giới tính và thời gian đăng nhập giúp quản trị viên nhanh chóng khoanh vùng và xử lý đúng đối tượng cần quản lý. Chi tiết giao diện quản lý người dùng được trình bày tại Hình~\ref{fig:ui_user_management}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image28.png}
+\caption{Giao diện quản lý người dùng}
+\label{fig:ui_user_management}
+\end{figure}
+
+Hình~\ref{fig:ui_user_management} minh họa giao diện quản lý
+người dùng của hệ thống. Trang này cho phép quản trị viên
+theo dõi và quản lý các tài khoản đang tồn tại trong hệ
+thống chat nội bộ.
+
+Giao diện được thiết kế dưới dạng bảng danh sách người
+dùng, giúp quản trị viên dễ dàng tìm kiếm, xem thông
+tin và thực hiện các thao tác quản lý đối với từng
+tài khoản.
+
+Ở phía trên danh sách người dùng là khu vực tìm kiếm
+và bộ lọc, hỗ trợ quản trị viên nhanh chóng tìm kiếm
+và phân loại người dùng trong hệ thống. Các chức năng
+chính bao gồm:
+
+\begin{itemize}
+\item Thanh tìm kiếm: cho phép tìm kiếm người dùng
+theo tên, email hoặc username.
+
+\item Bộ lọc trạng thái: lọc người dùng theo trạng
+thái hoạt động.
+
+\item Bộ lọc giới tính: hỗ trợ lọc người dùng theo
+giới tính.
+
+\item Bộ lọc thời gian đăng nhập: cho phép xem
+người dùng dựa trên thời gian đăng nhập gần nhất.
+
+
+\end{itemize}
+
+Ngoài ra, ở phía bên phải của khu vực này có nút
+\textit{Tạo người dùng}, cho phép quản trị viên thêm
+tài khoản mới vào hệ thống.
+
+Bên dưới khu vực tìm kiếm là bảng danh sách người
+dùng, hiển thị các thông tin chi tiết của từng tài
+khoản. Mỗi dòng trong bảng bao gồm các thông tin sau:
+
+\begin{itemize}
+\item Ảnh đại diện và tên người dùng
+\item Email và số điện thoại
+\item Thời gian đăng nhập gần nhất
+\item Vai trò của người dùng
+\item Trạng thái hoạt động (trực tuyến hoặc ngoại tuyến)
+\end{itemize}
+
+Các thông tin này giúp quản trị viên theo dõi tình
+trạng hoạt động của từng người dùng trong hệ thống.
+
+Ở cột \textit{Thao tác}, quản trị viên có thể thực hiện
+các hành động quản lý đối với từng tài khoản thông
+qua menu tùy chọn, bao gồm:
+
+\begin{itemize}
+\item Chỉnh sửa thông tin người dùng
+\item Đổi mật khẩu
+\item Xóa tài khoản người dùng
+\end{itemize}
+
+Các thao tác này cho phép quản trị viên cập nhật
+hoặc quản lý vòng đời của tài khoản người dùng
+trong hệ thống.
+
+Ở cuối bảng danh sách là khu vực phân trang,
+cho phép hiển thị số lượng người dùng trên mỗi
+trang và điều hướng giữa các trang dữ liệu.
+
+
+\subsection{Giao diện quản lý vai trò}
+
+Giao diện quản lý vai trò cho phép Admin định nghĩa và duy trì các nhóm quyền hạn trong hệ thống, đảm bảo mỗi tài khoản chỉ được truy cập vào đúng các chức năng phù hợp với trách nhiệm công việc. Quản trị viên có thể tạo mới, chỉnh sửa hoặc xóa vai trò và tìm kiếm nhanh theo tên. Chi tiết giao diện quản lý vai trò được thể hiện tại Hình~\ref{fig:ui_role_management}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image29.png}
+\caption{Giao diện quản lý vai trò}
+\label{fig:ui_role_management}
+\end{figure}
+
+Hình~\ref{fig:ui_role_management} minh họa giao diện quản
+lý vai trò trong hệ thống. Giao diện này nằm trong trang
+\textit{Admin Panel}, cho phép quản trị viên quản lý các
+vai trò được sử dụng để phân quyền trong hệ thống.
+
+Bên trái của giao diện là thanh điều hướng (sidebar),
+bao gồm các chức năng quản trị như:
+
+\begin{itemize}
+\item Thống kê hệ thống
+\item Quản lý người dùng
+\item Quản lý nhóm
+\item Các chức năng phân quyền
+\end{itemize}
+
+Thanh điều hướng này giúp quản trị viên dễ dàng chuyển
+đổi giữa các chức năng quản trị khác nhau trong hệ
+thống.
+
+Phần nội dung chính hiển thị danh sách các vai trò
+dưới dạng bảng. Mỗi vai trò bao gồm các thông tin
+cơ bản như:
+
+\begin{itemize}
+\item Tên vai trò
+\item Mô tả vai trò
+\item Ngày tạo
+\end{itemize}
+
+Ở cột thao tác của mỗi dòng, quản trị viên có thể
+thực hiện các hành động quản lý đối với vai trò,
+bao gồm chỉnh sửa hoặc xóa vai trò khỏi hệ thống.
+
+Phía trên bảng dữ liệu có ô tìm kiếm vai trò,
+cho phép quản trị viên nhanh chóng lọc và tìm
+kiếm các vai trò theo tên.
+
+Ngoài ra còn có nút \textit{Tạo vai trò}, cho
+phép thêm vai trò mới vào hệ thống.
+
+Ở cuối bảng là khu vực phân trang và lựa chọn
+số lượng bản ghi hiển thị trên mỗi trang,
+giúp hệ thống quản lý và hiển thị dữ liệu
+hiệu quả khi số lượng vai trò lớn.
+
+\subsection{Giao diện ma trận phân quyền}
+
+Giao diện ma trận phân quyền trực quan hóa toàn bộ cấu hình quyền truy cập của hệ thống dưới dạng bảng hai chiều, trong đó mỗi hàng là một quyền hạn và mỗi cột là một vai trò. Admin có thể bật hoặc tắt từng quyền cho từng vai trò trực tiếp qua các ô checkbox và lưu toàn bộ thay đổi chỉ bằng một thao tác. Chi tiết giao diện ma trận phân quyền được trình bày tại Hình~\ref{fig:ui_permission_matrix}:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/media/image30.png}
+\caption{Giao diện ma trận phân quyền}
+\label{fig:ui_permission_matrix}
+\end{figure}
+
+Hình~\ref{fig:ui_permission_matrix} minh họa giao diện
+ma trận phân quyền của hệ thống. Giao diện này cho
+phép quản trị viên thiết lập và quản lý quyền truy
+cập của các vai trò đối với từng chức năng trong
+hệ thống.
+
+Dữ liệu được hiển thị dưới dạng bảng ma trận,
+trong đó mỗi hàng tương ứng với một quyền hạn
+(permission) và mỗi cột tương ứng với một vai
+trò (role). Cách hiển thị này giúp quản trị viên
+có thể quan sát toàn bộ cấu hình phân quyền của
+hệ thống trong cùng một giao diện.
+
+Quản trị viên có thể bật hoặc tắt quyền cho
+từng vai trò bằng cách đánh dấu vào các ô
+\textit{checkbox} tương ứng trong bảng.
+
+Các quyền được phân nhóm theo từng chức
+năng của hệ thống, ví dụ:
+
+\begin{itemize}
+\item Quản lý quản trị viên
+\item Quản lý người dùng
+\item Quản lý nhóm
+\item Các chức năng quản trị khác
+\end{itemize}
+
+Việc phân nhóm này giúp quá trình theo dõi
+và cấu hình quyền hạn trở nên rõ ràng và
+dễ quản lý hơn.
+
+Phía trên bảng có ô tìm kiếm quyền hạn,
+cho phép quản trị viên nhanh chóng lọc
+các quyền cần chỉnh sửa.
+
+Sau khi thực hiện các thay đổi, quản trị
+viên có thể nhấn nút \textit{Lưu thay đổi}
+để cập nhật cấu hình phân quyền của hệ
+thống.
+

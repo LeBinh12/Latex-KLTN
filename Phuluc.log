@@ -1,0 +1,3521 @@
+This is pdfTeX, Version 3.1415926-2.5-1.40.14 (MiKTeX 2.9) (preloaded format=pdflatex 2016.10.6)  29 JUL 2017 01:45
+entering extended mode
+**Phuluc.tex
+(D:\PHD\Khoaluan\Phuluc.tex
+LaTeX2e <2011/06/27>
+Babel <v3.8m> and hyphenation patterns for english, afrikaans, ancientgreek, ar
+abic, armenian, assamese, basque, bengali, bokmal, bulgarian, catalan, coptic, 
+croatian, czech, danish, dutch, esperanto, estonian, farsi, finnish, french, ga
+lician, german, german-x-2013-05-26, greek, gujarati, hindi, hungarian, iceland
+ic, indonesian, interlingua, irish, italian, kannada, kurmanji, latin, latvian,
+ lithuanian, malayalam, marathi, mongolian, mongolianlmc, monogreek, ngerman, n
+german-x-2013-05-26, nynorsk, oriya, panjabi, pinyin, polish, portuguese, roman
+ian, russian, sanskrit, serbian, slovak, slovenian, spanish, swedish, swissgerm
+an, tamil, telugu, turkish, turkmen, ukenglish, ukrainian, uppersorbian, usengl
+ishmax, welsh, loaded.
+! Undefined control sequence.
+<argument> \bf 
+               \Large \MakeUppercase {PH·ª§ L·ª§C}
+l.4 ...line{\bf \Large\MakeUppercase{PH·ª§ L·ª§C}}
+                                                  
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<argument> \bf \Large 
+                      \MakeUppercase {PH·ª§ L·ª§C}
+l.4 ...line{\bf \Large\MakeUppercase{PH·ª§ L·ª§C}}
+                                                  
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no P in font nullfont!
+Missing character: There is no H in font nullfont!
+Missing character: There is no ¡ in font nullfont!
+Missing character: There is no õ in font nullfont!
+Missing character: There is no Ñ in font nullfont!
+Missing character: There is no L in font nullfont!
+Missing character: There is no ¡ in font nullfont!
+Missing character: There is no õ in font nullfont!
+Missing character: There is no Ñ in font nullfont!
+Missing character: There is no C in font nullfont!
+! Undefined control sequence.
+l.6 \section
+            *{1. S·ªë li·ªáu k·∫øt qu·∫£ m√¥ ph·ªèng}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.6 \section*
+             {1. S·ªë li·ªáu k·∫øt qu·∫£ m√¥ ph·ªèng}
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+Missing character: There is no * in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no S in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no ë in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no á in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ∫ in font nullfont!
+Missing character: There is no ø in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ∫ in font nullfont!
+Missing character: There is no £ in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no ¥ in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no è in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no g in font nullfont!
+
+! LaTeX Error: Environment figure undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.7 \begin{figure}
+                  [hb]
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no ] in font nullfont!
+! Undefined control sequence.
+l.9   \includegraphics
+                      [width=5.9 in]{data_1.jpg}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no w in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no = in font nullfont!
+Missing character: There is no 5 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no 9 in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no ] in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no a in font nullfont!
+! Missing $ inserted.
+<inserted text> 
+                $
+l.9   \includegraphics[width=5.9 in]{data_
+                                          1.jpg}
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 9.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 9.
+! Extra }, or forgotten $.
+l.9   \includegraphics[width=5.9 in]{data_1.jpg}
+                                                
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+! LaTeX Error: \begin{document} ended by \end{figure}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.10 \end{figure}
+                 
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Missing $ inserted.
+<inserted text> 
+                $
+l.10 \end{figure}
+                 
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+! Missing } inserted.
+<inserted text> 
+                }
+l.10 \end{figure}
+                 
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 6--11
+[]
+ []
+
+
+Overfull \hbox (22.11412pt too wide) in paragraph at lines 6--11
+$[]\OML/cmm/m/it/10 :jpg$ 
+ []
+
+! Undefined control sequence.
+l.12 \section
+             *{2. M√£ l·ªánh TCL m√¥ ph·ªèng}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.12 \section*
+              {2. M√£ l·ªánh TCL m√¥ ph·ªèng}
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+Missing character: There is no * in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no M in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no £ in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no á in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no T in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no L in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no ¥ in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no è in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no g in font nullfont!
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 12--13
+[]
+ []
+
+! Undefined control sequence.
+\verbatim ->\scriptsize 
+                        \@verbatim \frenchspacing \@vobeyspaces \@xverbatim 
+l.18 \begin{verbatim}
+                     
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.18 \begin{verbatim}
+                     
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 18--18
+[] 
+ []
+
+
+Overfull \hbox (83.99927pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Define options[] 
+ []
+
+
+Overfull \hbox (414.74638pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(chan)           Channel/WirelessChannel             
+     ;#Channel Type[] 
+ []
+
+
+Overfull \hbox (477.74583pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(prop)           Propagation/TwoRayGround            
+     ;# radio-propagation model[] 
+ []
+
+
+Overfull \hbox (472.49588pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(netif)          Phy/WirelessPhy                     
+     ;# network interface type[] 
+ []
+
+
+Overfull \hbox (398.99652pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(mac)            Mac/802_11                          
+     ;# MAC type[] 
+ []
+
+
+Overfull \hbox (461.99597pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(ifq)            Queue/DropTail/PriQueue             
+     ;# interface queue type[] 
+ []
+
+
+Overfull \hbox (435.7462pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(ll)             LL                                  
+     ;# link layer type[] 
+ []
+
+
+Overfull \hbox (425.24629pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(ant)            Antenna/OmniAntenna                 
+     ;# antenna model[] 
+ []
+
+
+Overfull \hbox (446.24611pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(ifqlen)         150                                 
+     ;# max packet in ifq[] 
+ []
+
+
+Overfull \hbox (498.74565pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(nn)             50                                  
+     ;# total number of mobilenodes[] 
+ []
+
+
+Overfull \hbox (493.4957pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(nnaodv)         49                                  
+     ;# number of AODV mobilenodes[] 
+ []
+
+
+Overfull \hbox (440.99615pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(rp)             DPRAODV                             
+     ;# routing protocol[] 
+ []
+
+
+Overfull \hbox (488.24574pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(x)              900                                 
+     ;# X dimension of topography[] 
+ []
+
+
+Overfull \hbox (488.24574pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(y)              900                                 
+     ;# Y dimension of topography[] 
+ []
+
+
+Overfull \hbox (477.74583pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(cstop)          999.99                              
+     ;# time of connections end[] 
+ []
+
+
+Overfull \hbox (472.49588pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(stop)           1000                                
+     ;# time of simulation end[] 
+ []
+
+
+Overfull \hbox (430.49625pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(speed)          2                                   
+     ;# speed of nodes[] 
+ []
+
+
+Overfull \hbox (446.24611pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(cp)             "scen-50-10-$val(speed)-1000-900-900
+"    ;#Connection Pattern[] 
+ []
+
+
+Overfull \hbox (409.49643pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(cb)             "cbr-50-20-4-512"                   
+     ;#CBR Pattern[] 
+ []
+
+
+Overfull \hbox (446.24611pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set val(connect)        20                                  
+     ;# connect count UDP[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Initialize Global Variables[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set ns_           [new Simulator][] 
+ []
+
+
+Overfull \hbox (89.24922pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ use-newtrace[] 
+ []
+
+
+Overfull \hbox (377.9967pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set tracefd       [open $val(speed)_$val(nn)_$val(rp)_$val(n
+naodv).tr w][] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ trace-all $tracefd[] 
+ []
+
+
+Overfull \hbox (414.74638pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set namtrace            [open $val(speed)_$val(nn)_$val(rp)_
+$val(nnaodv).nam w][] 
+ []
+
+
+Overfull \hbox (272.99762pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ namtrace-all-wireless $namtrace $val(x) $val(y)[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # set up topography object[] 
+ []
+
+
+Overfull \hbox (178.49844pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set topo          [new Topography][] 
+ []
+
+
+Overfull \hbox (183.7484pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $topo load_flatgrid $val(x) $val(y)[] 
+ []
+
+
+Overfull \hbox (62.99945pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Create God[] 
+ []
+
+
+Overfull \hbox (99.74913pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 create-god $val(nn)[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Create channel #1 and #2[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set chan_1_ [new $val(chan)][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set chan_2_ [new $val(chan)][] 
+ []
+
+
+Overfull \hbox (246.74785pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # configure node, please note the change below.[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ node-config        -adhocRouting $val(rp) \[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -llType $val(ll) \[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -macType $val(mac) \[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -ifqType $val(ifq) \[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -ifqLen $val(ifqlen) \[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -antType $val(ant) \[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -propType $val(prop) \[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -phyType $val(netif) \[] 
+ []
+
+
+Overfull \hbox (236.24794pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -topoInstance $topo \[] 
+ []
+
+
+Overfull \hbox (209.99817pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -agentTrace ON \[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -routerTrace ON \[] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -macTrace ON \[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -movementTrace ON \[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 120--120
+[]                        \OT1/cmtt/m/n/10 -channel $chan_1_[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Creating mobile AODV nodes for simulation[] 
+ []
+
+
+Overfull \hbox (125.9989pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 puts "Creating nodes..."[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 for {set i 0} {$i < $val(nnaodv)} {incr i} {[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 set node_($i) [$ns_ node][] 
+ []
+
+
+Overfull \hbox (309.7473pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 $node_($i) random-motion 0    ;#disable random motion[
+] 
+ []
+
+
+Overfull \hbox (36.74968pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Creating Black Hole nodes for simulation[] 
+ []
+
+
+Overfull \hbox (267.74767pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ node-config        -adhocRouting blackholeAODV[] 
+ []
+
+
+Overfull \hbox (267.74767pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 for {set i $val(nnaodv)} {$i < $val(nn)} {incr i} {[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 set node_($i) [$ns_ node][] 
+ []
+
+
+Overfull \hbox (309.7473pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 $node_($i) random-motion 0    ;#disable random motion[
+] 
+ []
+
+
+Overfull \hbox (267.74767pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 $ns_ at 0.01 "$node_($i) label \"blackhole\""[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (430.49625pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Adding connection pattern which is created using setdest, 
+parameters shown below[] 
+ []
+
+
+Overfull \hbox (456.74602pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # ./setdest -n 20 -p 1.0 -M 20.0 -t 500 -x 750 -y 750 > scen
+1forAODV-n20-t500-x750-y750[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 puts "Loading random connection pattern..."[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 set god_ [God instance][] 
+ []
+
+
+Overfull \hbox (78.74931pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 source $val(cp)[] 
+ []
+
+
+Overfull \hbox (404.24648pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # ################### CBRGEN GENERATE SAME CODE ############
+#################[] 
+ []
+
+
+Overfull \hbox (110.24904pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 puts "Loading CBR..."[] 
+ []
+
+
+Overfull \hbox (78.74931pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 source $val(cb)[] 
+ []
+
+
+Overfull \hbox (409.49643pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # ##########################################################
+##################[] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # CBR Connections generated by cbrgen[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Define initial node position[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 for {set i 0} {$i < $val(nn) } {incr i} {[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 $ns_ initial_node_pos $node_($i) 30[] 
+ []
+
+
+Overfull \hbox (36.74968pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # CBR connections stops[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 for {set i 0} {$i <$val(connect)} {incr i} {[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 $ns_ at $val(cstop) "$cbr_($i) stop"[] 
+ []
+
+
+Overfull \hbox (36.74968pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Tell all nodes when the simulation ends[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 for {set i 0} {$i < $val(nn) } {incr i} {[] 
+ []
+
+
+Overfull \hbox (283.49753pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 $ns_ at $val(stop).000000001 "$node_($i) reset";[] 
+ []
+
+
+Overfull \hbox (36.74968pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 # Ending nam and simulation[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ at $val(stop) "finish"[] 
+ []
+
+
+Overfull \hbox (351.74693pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ at $val(stop).0 "$ns_ trace-annotate \"Simulation has e
+nded\""[] 
+ []
+
+
+Overfull \hbox (335.99707pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ at $val(stop).00000001 "puts \"NS EXITING...\" ; $ns_ h
+alt"[] 
+ []
+
+
+Overfull \hbox (83.99927pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 proc finish {} {[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 global ns_ tracefd namtrace[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 $ns_ flush-trace[] 
+ []
+
+
+Overfull \hbox (104.99908pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 close $tracefd[] 
+ []
+
+
+Overfull \hbox (110.24904pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 close $namtrace[] 
+ []
+
+
+Overfull \hbox (62.99945pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 exit 0[] 
+ []
+
+
+Overfull \hbox (36.74968pt too wide) in paragraph at lines 120--120
+[]      \OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 puts "Starting Simulation..."[] 
+ []
+
+
+! LaTeX Error: The font size command \normalsize is not defined:
+               there is probably something wrong with the class file.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.120 \end{verbatim}
+                    
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+[1{C:/ProgramData/MiKTeX/2.9/pdftex/config/pdftex.map}]
+Overfull \hbox (41.99963pt too wide) in paragraph at lines 120--120
+[]\OT1/cmtt/m/n/10 $ns_ run[] 
+ []
+
+! Undefined control sequence.
+l.122 \section
+              *{3. T·∫≠p tin th·ªëng k√™ k·∫øt qu·∫£ (test.awk)}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no * in font nullfont!
+Missing character: There is no 3 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no T in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ∫ in font nullfont!
+Missing character: There is no ≠ in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no ë in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no ™ in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ∫ in font nullfont!
+Missing character: There is no ø in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ∫ in font nullfont!
+Missing character: There is no £ in font nullfont!
+Missing character: There is no ( in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no w in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no ) in font nullfont!
+! Undefined control sequence.
+\verbatim ->\scriptsize 
+                        \@verbatim \frenchspacing \@vobeyspaces \@xverbatim 
+l.123 \begin{verbatim}
+                      
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 122--123
+[]
+ []
+
+
+Overfull \hbox (36.74968pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 BEGIN {[] 
+ []
+
+
+Overfull \hbox (41.99963pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 sends=0;[] 
+ []
+
+
+Overfull \hbox (41.99963pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 recvs=0;[] 
+ []
+
+
+Overfull \hbox (89.24922pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 droppedPackets=0;[] 
+ []
+
+
+Overfull \hbox (110.24904pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 highest_packet_id =0;[] 
+ []
+
+
+Overfull \hbox (31.49973pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 sum=0;[] 
+ []
+
+
+Overfull \hbox (52.49954pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 recvnum=0;[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 {[] 
+ []
+
+
+Overfull \hbox (52.49954pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 time = $3;[] 
+ []
+
+
+Overfull \hbox (83.99927pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 packet_id = $41;[] 
+ []
+
+
+Overfull \hbox (372.74675pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 #============= TINH TY LE PHAN PHOI GOI TIN THANH CONG =====
+===========[] 
+ []
+
+
+Overfull \hbox (377.9967pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 if (( $1 == "s") &&  ( $35 == "cbr" ) && ( $19=="AGT" ))   {
+  sends++; }[] 
+ []
+
+
+Overfull \hbox (377.9967pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 if (( $1 == "r") &&  ( $35 == "cbr" ) && ( $19=="AGT" ))   {
+  recvs++; }[] 
+ []
+
+
+Overfull \hbox (388.49661pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 #============= TINH DO TRE TRUNG BINH     ==================
+==============[] 
+ []
+
+
+Overfull \hbox (335.99707pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 if ( start_time[packet_id] == 0 )  start_time[packet_id] = t
+ime;[] 
+ []
+
+
+Overfull \hbox (446.24611pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 if (($1 == "r") &&  ($35 == "cbr") && ($19=="AGT")) {  end_t
+ime[packet_id] = time;  }[] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 else {  end_time[packet_id] = -1;  }[] 
+ []
+
+
+Overfull \hbox (341.24702pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 #============= SO GOI TIN BI MAT ===========================
+=====[] 
+ []
+
+
+Overfull \hbox (362.24684pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 if (( $1 == "d" ) && ( $35 == "cbr" ) && ($19=="RTR") && ( $
+3 > 0 )){[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 droppedPackets=droppedPackets+1;[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (257.24776pt too wide) in paragraph at lines 170--170
+[]    \OT1/cmtt/m/n/10 #find the number of packets in the simulation[] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 170--170
+[]    \OT1/cmtt/m/n/10 if (packet_id > highest_packet_id)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 highest_packet_id = packet_id;[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (15.74986pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 END[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 {[] 
+ []
+
+
+Overfull \hbox (110.24904pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 for ( i in end_time )[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 {[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 start = start_time[i];[] 
+ []
+
+
+Overfull \hbox (94.49918pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 end = end_time[i];[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 packet_duration = end - start;[] 
+ []
+
+
+Overfull \hbox (346.49698pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 if ( packet_duration > 0 )  { sum += packet_duration; recvnu
+m++; }[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (104.99908pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 delay = sum/recvnum;[] 
+ []
+
+
+Overfull \hbox (125.9989pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 PDR = (recvs/sends)*100;[] 
+ []
+
+
+Overfull \hbox (178.49844pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 drop = (droppedPackets/sends)*100;[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 printf("So goi tin phat = %.2f\n",sends);[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 printf("So goi tin nhan = %.2f\n",recvs);[] 
+ []
+
+
+Overfull \hbox (314.99725pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 printf("So goi tin bi huy (packets) = %d\n",droppedPackets);
+[] 
+ []
+
+
+Overfull \hbox (262.49771pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 printf("Ti le phan phat thanh cong = %.2f\n",PDR);[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 printf("Ti le goi bi huy = %.2f\n",drop);[] 
+ []
+
+
+Overfull \hbox (272.99762pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 printf("Do tre trung binh (ms)= %.2f\n",delay*1000);[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 170--170
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+! Undefined control sequence.
+l.172 \section
+              *{4. Ngu·ªìn sinh l∆∞u l∆∞·ª£ng (cbr-50-20-4-512)}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no * in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no N in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no ì in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no ∆ in font nullfont!
+Missing character: There is no ∞ in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no ∆ in font nullfont!
+Missing character: There is no ∞ in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no £ in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no ( in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 5 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no - in font nullfont!
+Missing character: There is no 5 in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no ) in font nullfont!
+
+! LaTeX Error: Environment multicols undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.173 \begin{multicols}
+                       {2}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no 2 in font nullfont!
+! Undefined control sequence.
+\verbatim ->\scriptsize 
+                        \@verbatim \frenchspacing \@vobeyspaces \@xverbatim 
+l.174 \begin{verbatim}
+                      
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 172--174
+[]
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # nodes: 50, max conn: 20, send rate: 4.0[] 
+ []
+
+
+Overfull \hbox (104.99908pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # seed: 95813843.243[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 1 connecting to 2 at time 176.70898653413587[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(0) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(1) $udp_(0)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(0) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(2) $null_(0)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(0) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(0) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(0) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(0) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(0) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(0) attach-agent $udp_(0)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(0) $null_(0)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 176.70898653413587 "$cbr_(0) start"[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 1 connecting to 3 at time 127.93667922166023[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(1) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(1) $udp_(1)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(1) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(3) $null_(1)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(1) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(1) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(1) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(1) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(1) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(1) attach-agent $udp_(1)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(1) $null_(1)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 127.93667922166023 "$cbr_(1) start"[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 2 connecting to 3 at time 79.371595438277154[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(2) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(2) $udp_(2)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(2) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(3) $null_(2)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(2) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(2) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(2) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(2) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(2) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(2) attach-agent $udp_(2)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(2) $null_(2)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 79.371595438277154 "$cbr_(2) start"[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 8 connecting to 9 at time 130.49074511532243[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(3) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(8) $udp_(3)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(3) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(9) $null_(3)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(3) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(3) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(3) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(3) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(3) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(3) attach-agent $udp_(3)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(3) $null_(3)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 130.49074511532243 "$cbr_(3) start"[] 
+ []
+
+
+Overfull \hbox (241.4979pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 8 connecting to 10 at time 37.95315322370881[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(4) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(8) $udp_(4)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(4) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(10) $null_(4)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(4) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(4) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(4) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(4) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(4) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(4) attach-agent $udp_(4)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(4) $null_(4)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 37.95315322370881 "$cbr_(4) start"[] 
+ []
+
+
+Overfull \hbox (246.74785pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 9 connecting to 10 at time 127.20229852348672[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(5) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(9) $udp_(5)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(5) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(10) $null_(5)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(5) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(5) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(5) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(5) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(5) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(5) attach-agent $udp_(5)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(5) $null_(5)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 127.20229852348672 "$cbr_(5) start"[] 
+ []
+
+
+Overfull \hbox (246.74785pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 9 connecting to 11 at time 29.031284241486009[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(6) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(9) $udp_(6)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(6) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(11) $null_(6)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(6) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(6) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(6) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(6) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(6) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(6) attach-agent $udp_(6)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(6) $null_(6)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 29.031284241486009 "$cbr_(6) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 10 connecting to 11 at time 144.90353608732275[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(7) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(10) $udp_(7)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(7) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(11) $null_(7)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(7) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(7) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(7) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(7) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(7) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(7) attach-agent $udp_(7)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(7) $null_(7)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 144.90353608732275 "$cbr_(7) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 11 connecting to 12 at time 117.24698354361905[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(8) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(11) $udp_(8)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(8) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(12) $null_(8)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(8) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(8) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(8) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(8) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(8) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(8) attach-agent $udp_(8)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(8) $null_(8)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 117.24698354361905 "$cbr_(8) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 # 11 connecting to 13 at time 110.05241760520842[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set udp_(9) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (194.2483pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(11) $udp_(9)[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set null_(9) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(13) $null_(9)[] 
+ []
+
+
+Overfull \hbox (215.24812pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 set cbr_(9) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(9) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(9) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(9) set random_ 1[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(9) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $cbr_(9) attach-agent $udp_(9)[] 
+ []
+
+
+Overfull \hbox (162.74858pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(9) $null_(9)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 307--307
+[]\OT1/cmtt/m/n/10 $ns_ at 110.05241760520842 "$cbr_(9) start"[] 
+ []
+
+! Undefined control sequence.
+\verbatim ->\scriptsize 
+                        \@verbatim \frenchspacing \@vobeyspaces \@xverbatim 
+l.309 \begin{verbatim}
+                      
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 309--309
+[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 12 connecting to 13 at time 106.08323424406501[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(10) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(12) $udp_(10)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(10) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(13) $null_(10)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(10) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(10) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(10) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(10) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(10) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(10) attach-agent $udp_(10)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(10) $null_(10)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 106.08323424406501 "$cbr_(10) start"[] 
+ []
+
+
+Overfull \hbox (246.74785pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 12 connecting to 14 at time 40.91794000049957[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(11) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(12) $udp_(11)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(11) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(14) $null_(11)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(11) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(11) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(11) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(11) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(11) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(11) attach-agent $udp_(11)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(11) $null_(11)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 40.91794000049957 "$cbr_(11) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 13 connecting to 14 at time 30.208176369875751[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(12) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(13) $udp_(12)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(12) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(14) $null_(12)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(12) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(12) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(12) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(12) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(12) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(12) attach-agent $udp_(12)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(12) $null_(12)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 30.208176369875751 "$cbr_(12) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 14 connecting to 15 at time 141.91656903453011[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(13) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(14) $udp_(13)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(13) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(15) $null_(13)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(13) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(13) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(13) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(13) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(13) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(13) attach-agent $udp_(13)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(13) $null_(13)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 141.91656903453011 "$cbr_(13) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 16 connecting to 17 at time 23.789830405167226[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(14) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(16) $udp_(14)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(14) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(17) $null_(14)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(14) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(14) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(14) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(14) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(14) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(14) attach-agent $udp_(14)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(14) $null_(14)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 23.789830405167226 "$cbr_(14) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 18 connecting to 19 at time 83.602217232623246[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(15) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(18) $udp_(15)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(15) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(19) $null_(15)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(15) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(15) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(15) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(15) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(15) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(15) attach-agent $udp_(15)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(15) $null_(15)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 83.602217232623246 "$cbr_(15) start"[] 
+ []
+
+
+Overfull \hbox (246.74785pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 18 connecting to 20 at time 22.46502869877267[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(16) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(18) $udp_(16)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(16) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(20) $null_(16)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(16) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(16) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(16) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(16) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(16) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(16) attach-agent $udp_(16)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(16) $null_(16)[] 
+ []
+
+
+Overfull \hbox (225.74803pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 22.46502869877267 "$cbr_(16) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 19 connecting to 20 at time 75.477956242616273[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(17) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(19) $udp_(17)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(17) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(20) $null_(17)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(17) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(17) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(17) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(17) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(17) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(17) attach-agent $udp_(17)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(17) $null_(17)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 75.477956242616273 "$cbr_(17) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 20 connecting to 21 at time 83.644134711308467[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(18) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(20) $udp_(18)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(18) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(21) $null_(18)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(18) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(18) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(18) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(18) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(18) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(18) attach-agent $udp_(18)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(18) $null_(18)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 83.644134711308467 "$cbr_(18) start"[] 
+ []
+
+
+Overfull \hbox (251.9978pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 # 22 connecting to 23 at time 155.32651876813105[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set udp_(19) [new Agent/UDP][] 
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(22) $udp_(19)[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set null_(19) [new Agent/Null][] 
+ []
+
+
+Overfull \hbox (204.74821pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ attach-agent $node_(23) $null_(19)[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 set cbr_(19) [new Application/Traffic/CBR][] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(19) set packetSize_ 512[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(19) set interval_ 4.0[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(19) set random_ 1[] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(19) set maxpkts_ 10000[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $cbr_(19) attach-agent $udp_(19)[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ connect $udp_(19) $null_(19)[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 $ns_ at 155.32651876813105 "$cbr_(19) start"[] 
+ []
+
+
+Overfull \hbox (173.24849pt too wide) in paragraph at lines 441--441
+[]\OT1/cmtt/m/n/10 #Total sources/connections: 14/20[] 
+ []
+
+
+! LaTeX Error: \begin{document} ended by \end{multicols}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.442 \end{multicols}
+                     
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Undefined control sequence.
+l.444 \section
+              *{5. Giao di·ªán ki·ªÉm tra}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no * in font nullfont!
+Missing character: There is no 5 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no G in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no á in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no É in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+
+! LaTeX Error: Environment figure undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.445 \begin{figure}
+                    [h]
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no ] in font nullfont!
+! Undefined control sequence.
+l.447 \includegraphics
+                      [width=4.7 in]{aodvsctest.jpg}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no w in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no = in font nullfont!
+Missing character: There is no 4 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no 7 in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no ] in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no j in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no g in font nullfont!
+
+! LaTeX Error: \caption outside float.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.451 \caption
+              *{Giao di·ªán ki·ªÉm tra hi·ªáu qu·∫£ c·ªßa giao th·ª©c AODVSC...
+
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+Missing character: There is no * in font nullfont!
+Missing character: There is no G in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no á in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no É in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no á in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no q in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ∫ in font nullfont!
+Missing character: There is no £ in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no ß in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no © in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no A in font nullfont!
+Missing character: There is no O in font nullfont!
+Missing character: There is no D in font nullfont!
+Missing character: There is no V in font nullfont!
+Missing character: There is no S in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no † in font nullfont!
+Missing character: There is no D in font nullfont!
+Missing character: There is no I in font nullfont!
+Missing character: There is no A in font nullfont!
+Missing character: There is no O in font nullfont!
+Missing character: There is no D in font nullfont!
+Missing character: There is no V in font nullfont!
+
+! LaTeX Error: \begin{document} ended by \end{figure}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.453 \end{figure}
+                  
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 444--454
+[]
+ []
+
+! Undefined control sequence.
+l.455 \section
+              *{6. C√†i ƒë·∫∑t giao th·ª©c blackholeAODV v√†o h·ªá m√¥ ph·ªè...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no * in font nullfont!
+Missing character: There is no 6 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no C in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no † in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no ƒ in font nullfont!
+Missing character: There is no ë in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ∫ in font nullfont!
+Missing character: There is no ∑ in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no © in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no k in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no A in font nullfont!
+Missing character: There is no O in font nullfont!
+Missing character: There is no D in font nullfont!
+Missing character: There is no V in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no † in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no á in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no √ in font nullfont!
+Missing character: There is no ¥ in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no · in font nullfont!
+Missing character: There is no ª in font nullfont!
+Missing character: There is no è in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no N in font nullfont!
+Missing character: There is no S in font nullfont!
+Missing character: There is no 2 in font nullfont!
+! Undefined control sequence.
+\verbatim ->\scriptsize 
+                        \@verbatim \frenchspacing \@vobeyspaces \@xverbatim 
+l.456 \begin{verbatim}
+                      
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 455--456
+[]
+ []
+
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no ê in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no É in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ¥ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no è in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≥ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no É in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ¥ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no è in font cmtt10!
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no ë in font cmtt10!
+Missing character: There is no ∆ in font cmtt10!
+Missing character: There is no ∞ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no £ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no © in font cmtt10!
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no ë in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ã in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ø in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ß in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+
+Overfull \hbox (419.99634pt too wide) in paragraph at lines 527--527
+[] \OT1/cmtt/m/n/10 h m phng NS2 c th m phng c giao thc nh tuyn blackholeAODV, 
+chng ta cn cp nht cc[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no ë in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ¢ in font cmtt10!
+
+Overfull \hbox (68.2494pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 tp tin sau y:[] 
+ []
+
+
+Overfull \hbox (89.24922pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/Makefile[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/queue/priqueue.cc[] 
+ []
+
+
+Overfull \hbox (125.9989pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/common/packet.h[] 
+ []
+
+
+Overfull \hbox (136.49881pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/trace/cmu-trace.h[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/trace/cmu-trace.cc[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/tcl/lib/ns-packet.tcl[] 
+ []
+
+
+Overfull \hbox (141.74876pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/tcl/lib/ns-lib.tcl[] 
+ []
+
+
+Overfull \hbox (152.24867pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/tcl/lib/ns-agent.tcl[] 
+ []
+
+
+Overfull \hbox (178.49844pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $NS_ROOT/tcl/lib/ns-mobilenode.tcl[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ø in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no â in font cmtt10!
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Tin hnh hiu chnh NS2.35[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ï in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+
+Overfull \hbox (299.24739pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - B sung vo tp tin ../ns-2.35/Makefile.in ti dng lnh 278.[] 
+
+ []
+
+
+Overfull \hbox (346.49698pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 blackholeaodv/blackholeaodv_logs.o blackholeaodv/blackholeao
+dv.o \[] 
+ []
+
+
+Overfull \hbox (393.74657pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 blackholeaodv/blackholeaodv_rtable.o blackholeaodv/blackhole
+aodv_rqueue.o \[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ï in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+
+Overfull \hbox (325.49716pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - B sung vo tp tin ../ns-2.35/queue/priqueue.cc ti dng lnh 9
+5.[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 // blackholeAODV patch[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 case PT_blackholeAODV:[] 
+ []
+
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no ê in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ã in font cmtt10!
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no © in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no õ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no © in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ß in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ï in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ™ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+
+Overfull \hbox (451.49606pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - nh ngha packet mi cho giao thc blackholeAODV ta cn b xung 
+thm lnh vo tp tin packet.h[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ¥ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ë in font cmtt10!
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no É in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ™ in font cmtt10!
+Missing character: There is no ∆ in font cmtt10!
+Missing character: There is no ∞ in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no Ω in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ¥ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ë in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no £ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ± in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no π in font cmtt10!
+
+Overfull \hbox (430.49625pt too wide) in paragraph at lines 527--527
+[]  \OT1/cmtt/m/n/10 ti dng lnh 206. Cp nht thng s  PT_NTYPE tng thm 1, lu  thn
+g s ny phi nm sau cng.[] 
+ []
+
+
+Overfull \hbox (120.74895pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 // blackholeAODV packet[] 
+ []
+
+
+Overfull \hbox (230.99799pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 static const packet_t PT_blackholeAODV = 74;[] 
+ []
+
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 static packet_t PT_NTYPE = 75;[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no â in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Ti dng lnh 280, hiu chnh thnh:[] 
+ []
+
+
+Overfull \hbox (94.49918pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 type == PT_AODV ||[] 
+ []
+
+
+Overfull \hbox (131.24886pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 type == PT_blackholeAODV)[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no â in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Ti dng lnh 418, hiu chnh thnh:[] 
+ []
+
+
+Overfull \hbox (115.499pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 // blackholeAODV patch[] 
+ []
+
+
+Overfull \hbox (220.49808pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 name_[PT_blackholeAODV] = "blackholeAODV";[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ï in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+
+Overfull \hbox (351.74693pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - B sung vo tp tin ../ns-2.35/tcl/lib/ns-packet.tcl ti dng l
+nh 174.[] 
+ []
+
+
+Overfull \hbox (110.24904pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 # blackholeAODV patch[] 
+ []
+
+
+Overfull \hbox (68.2494pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 blackholeAODV[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ø in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no © in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ± in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no â in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+
+Overfull \hbox (404.24648pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - Thit lp agent cho giao thc bng cch chnh sa ns-lib.tcl ti d
+ng lnh 633 v 879.[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ß in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ™ in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+
+Overfull \hbox (157.49863pt too wide) in paragraph at lines 527--527
+[]  \OT1/cmtt/m/n/10 Ti dng lnh 633 bn cn thm vo:[] 
+ []
+
+
+Overfull \hbox (73.49936pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 blackholeAODV{[] 
+ []
+
+
+Overfull \hbox (262.49771pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 set ragent [$self create-blackholeaodv-agent$node][] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ß in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ™ in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Ti dng lnh 879 bn cn thm vo:[] 
+ []
+
+
+Overfull \hbox (278.24757pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Simulator instproc create-blackholeaodv-agent {node}{[] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 # Create blackholeAODV routing agent[] 
+ []
+
+
+Overfull \hbox (283.49753pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 set ragent [new Agent/blackholeAODV [$node node-addr]][] 
+ []
+
+
+Overfull \hbox (146.99872pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $self at 0.0 "$ragent start"[] 
+ []
+
+
+Overfull \hbox (125.9989pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $node set ragent_$ragent[] 
+ []
+
+
+Overfull \hbox (73.49936pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 return $ragent[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no â in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ï in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ì in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no ë in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ± in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+
+Overfull \hbox (446.24611pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - Hiu chnh cng ngun v ch cho agent bng cch cp nht tp tin ns-
+agent.tcl ti dng lnh 204.[] 
+ []
+
+
+Overfull \hbox (209.99817pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Agent/blackholeAODV instproc init args {[] 
+ []
+
+
+Overfull \hbox (78.74931pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $self next$args[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Agent/blackholeAODV set sport_ 0[] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 Agent/blackholeAODV set dport_ 0[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ï in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ™ in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ≠ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ≤ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+
+Overfull \hbox (299.24739pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - B sung thm vo tp tin  ns-mobilenode.tcl ti dng lnh 201.[] 
+
+ []
+
+
+Overfull \hbox (199.49826pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 # Special processing for blackholeAODV[] 
+ []
+
+
+Overfull \hbox (377.9967pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 set blackholeaodvonly [string first "blackholeAODV" [$agent 
+info class]][] 
+ []
+
+
+Overfull \hbox (167.99854pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 if {$blackholeaodvonly != -1 } {[] 
+ []
+
+
+Overfull \hbox (188.99835pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 $agent if-queue [$self set ifq_(0)];[] 
+ []
+
+
+Overfull \hbox (5.24995pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 }[] 
+ []
+
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no É in font cmtt10!
+Missing character: There is no ƒ in font cmtt10!
+Missing character: There is no ë in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ø in font cmtt10!
+Missing character: There is no ∆ in font cmtt10!
+Missing character: There is no ∞ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no • in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no † in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ™ in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ã in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ∫ in font cmtt10!
+Missing character: There is no ± in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no ± in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+Missing character: There is no √ in font cmtt10!
+Missing character: There is no ° in font cmtt10!
+Missing character: There is no · in font cmtt10!
+Missing character: There is no ª in font cmtt10!
+Missing character: There is no á in font cmtt10!
+
+Overfull \hbox (362.24684pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 - Chuyn n th mc /ns-2.35 v bin dch li NS2 bng cch thc hin cc
+ lnh sau:[] 
+ []
+
+
+Overfull \hbox (52.49954pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 make clean[] 
+ []
+
+
+Overfull \hbox (20.99982pt too wide) in paragraph at lines 527--527
+[]\OT1/cmtt/m/n/10 make[] 
+ []
+
+)
+! Emergency stop.
+<*> Phuluc.tex
+              
+*** (job aborted, no legal \end found)
+
+ 
+Here is how much of TeX's memory you used:
+ 21 strings out of 493921
+ 256 string characters out of 3147258
+ 92833 words of memory out of 3000000
+ 3411 multiletter control sequences out of 15000+200000
+ 3808 words of font info for 15 fonts, out of 3000000 for 9000
+ 841 hyphenation exceptions out of 8191
+ 18i,4n,12p,149b,225s stack positions out of 5000i,500n,10000p,200000b,50000s
+!  ==> Fatal error occurred, no output PDF file produced!

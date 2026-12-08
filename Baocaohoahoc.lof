@@ -1,0 +1,44 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Mô hình giao tiếp hai chiều giữa Client và Server sử dụng WebSocket}}{8}{figure.caption.5}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Mô phỏng luồng hoạt động publish/subscribe}}{9}{figure.caption.6}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Mô hình cấu trúc Kafka chi tiết}}{10}{figure.caption.7}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Kiến trúc phân tán của Elasticsearch Cluster với các Node, Shard và Replica}}{12}{figure.caption.8}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Sơ đồ toàn hệ thống}}{30}{figure.caption.25}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Sơ đồ Use Case đăng nhập người dùng}}{32}{figure.caption.26}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Sơ đồ Use Case các chức năng nhắn tin}}{36}{figure.caption.27}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Sơ đồ Use Case hệ thống quản trị}}{38}{figure.caption.28}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Sơ đồ Class Diagram tổng quát}}{40}{figure.caption.29}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Sơ đồ tuần tự nhắn tin}}{41}{figure.caption.30}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Sơ đồ tuần tự trạng thái tin nhắn}}{44}{figure.caption.31}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Sơ đồ tuần tự tìm kiếm tin nhắn}}{46}{figure.caption.32}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Sơ đồ quy trình gửi tin nhắn}}{49}{figure.caption.33}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Sơ đồ tải lịch sử tin nhắn}}{51}{figure.caption.34}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Sơ đồ tìm kiếm tin nhắn trong cuộc trò chuyện}}{52}{figure.caption.35}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Sơ đồ hoạt động quy trình tìm kiếm tin nhắn}}{54}{figure.caption.36}%
+\contentsline {figure}{\numberline {2.13}{\ignorespaces Sơ đồ hoạt động quy trình tạo nhóm nhắn tin}}{56}{figure.caption.37}%
+\contentsline {figure}{\numberline {2.14}{\ignorespaces Sơ đồ hoạt động quy trình quản lý nhóm}}{58}{figure.caption.38}%
+\contentsline {figure}{\numberline {2.15}{\ignorespaces Giao diện đăng nhập}}{62}{figure.caption.39}%
+\contentsline {figure}{\numberline {2.16}{\ignorespaces Giao diện chính của hệ thống}}{63}{figure.caption.40}%
+\contentsline {figure}{\numberline {2.17}{\ignorespaces Giao diện nhắn tin}}{64}{figure.caption.41}%
+\contentsline {figure}{\numberline {2.18}{\ignorespaces Giao diện tìm kiếm tin nhắn}}{66}{figure.caption.42}%
+\contentsline {figure}{\numberline {2.19}{\ignorespaces Giao diện thông tin hội thoại}}{67}{figure.caption.43}%
+\contentsline {figure}{\numberline {2.20}{\ignorespaces Giao diện tạo nhóm nhắn tin}}{68}{figure.caption.44}%
+\contentsline {figure}{\numberline {2.21}{\ignorespaces Giao diện thông tin cá nhân}}{69}{figure.caption.45}%
+\contentsline {figure}{\numberline {2.22}{\ignorespaces Giao diện giao việc}}{70}{figure.caption.46}%
+\contentsline {figure}{\numberline {2.23}{\ignorespaces Giao diện tạo công việc}}{72}{figure.caption.47}%
+\contentsline {figure}{\numberline {2.24}{\ignorespaces Giao diện chi tiết công việc}}{73}{figure.caption.48}%
+\contentsline {figure}{\numberline {2.25}{\ignorespaces Giao diện quản trị hệ thống}}{74}{figure.caption.49}%
+\contentsline {figure}{\numberline {2.26}{\ignorespaces Giao diện quản lý người dùng}}{76}{figure.caption.50}%
+\contentsline {figure}{\numberline {2.27}{\ignorespaces Giao diện quản lý vai trò}}{78}{figure.caption.51}%
+\contentsline {figure}{\numberline {2.28}{\ignorespaces Giao diện ma trận phân quyền}}{79}{figure.caption.52}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Giao diện công cụ kiểm thử}}{84}{figure.caption.55}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Kết quả kiểm thử tải với 5.000 kết nối WebSocket đồng thời trong 6.000 giây}}{87}{figure.caption.56}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Kết quả kiểm thử tải với 7.000 kết nối WebSocket đồng thời trong 6.000 giây}}{88}{figure.caption.57}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Kết quả kiểm thử tải với 8.000 kết nối WebSocket đồng thời trong 6.000 giây}}{89}{figure.caption.58}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Kết quả kiểm thử tải với 10.000 kết nối WebSocket đồng thời trong 6.000 giây}}{90}{figure.caption.59}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Kết quả kiểm thử số lượng kết nối WebSocket theo thời gian với các mức tải người dùng khác nhau.}}{91}{figure.caption.60}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Biểu đồ mức sử dụng CPU theo thời gian dưới các mức tải người dùng khác nhau.}}{92}{figure.caption.61}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Biểu đồ mức sử dụng bộ nhớ (RAM) theo thời gian dưới các mức tải người dùng khác nhau.}}{93}{figure.caption.62}%
+\contentsfinish 

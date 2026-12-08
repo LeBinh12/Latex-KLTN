@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "data": {
+    "productInfo": {
+      "productName": "Sample Product Option TRIM PPP-249-5",
+      "productCode": "SPN-Option-Trim-249-5",
+      "supplierName": "Urban Solutions",
+      "countryOfOrigin": "",
+      "tariffCode": "TariffCode1",
+      "purchaseOrderType": "Unit Stock",
+      "foreignCurrency": {
+        "baseCountryDTO": {
+          "code": "AUS",
+          "name": "Australia",
+          "currency": "AUD"
+        },
+        "targetCurrency": "AUD",
+        "exchangeRateValue": 1
+      },
+      "isProduct": "NO"
+    },
+    "pricingDetail": {
+      "effectiveFromDate": "15 May 2026",
+      "listPrice": {
+        "currentValue": "100",
+        "percentageChange": "0.00",
+        "currency": "AUD",
+        "targetCurrency": null,
+        "conversionValue": null
+      },
+      "buyingPrice": {
+        "currentValue": "90",
+        "percentageChange": "0.00",
+        "currency": "AUD",
+        "targetCurrency": null,
+        "conversionValue": null
+      },
+      "discount": {
+        "discountCode": "P02",
+        "discountPercentage": "10",
+        "discountAmount": "19.9982"
+      },
+      "standardCostMarkup": {
+        "markupPercentage": "100.00",
+        "markupPercentageChange": "0.00",
+        "markupAmount": 0
+      },
+      "standardCost": {
+        "standardCostValue": "90.00",
+        "percentageChange": "0.00",
+        "costType": {
+          "supplier": {
+            "value": "23.00",
+            "percentageChange": "0.00",
+            "groups": {
+              "supplier": {
+                "description": "FOB Buying Price",
+                "value": "1.00",
+                "percentageChange": "0.00"
+              },
+              "insurance": {
+                "description": "Marine Insurance",
+                "value": "22.00",
+                "percentageChange": "0.00"
+              }
+            }
+          },
+          "local": {
+            "value": "1.00",
+            "percentageChange": "0.00",
+            "groups": {
+              "freight": {
+                "description": "Agency Charges",
+                "value": "1.00",
+                "percentageChange": "0.00"
+              }
+            }
+          }
+        }
+      }
+    },
+    "additionalDetails": {
+      "supplierUOM": "EA",
+      "stockUOM": null,
+      "stockingConversionFactor": null,
+      "stockingStandardCost": null
+    }
+  }
+}

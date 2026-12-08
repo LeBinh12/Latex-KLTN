@@ -1,0 +1,237 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%+ Revised: 3/09/2014
+%+ Last revised: / /2014
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{chapter}{0}
+\chapter{Cơ sở lý thuyết}
+
+
+Trong chương này, khoá luận trình bày các cơ sở lý thuyết và nền tảng công nghệ được sử dụng trong quá trình xây dựng hệ thống nhắn tin và thông báo thời gian thực. Nội dung tập trung vào việc phân tích các thành phần cốt lõi của hệ thống realtime hiện đại, bao gồm cơ chế giao tiếp hai chiều giữa client và server thông qua WebSocket, mô hình xử lý luồng dữ liệu theo kiến trúc message streaming với Apache Kafka, cùng các nguyên lý của hệ thống phân tán trong việc đảm bảo khả năng mở rộng, độ tin cậy và hiệu năng.
+
+\section{Các công trình liên quan}
+
+Trong quá trình nghiên cứu và xây dựng nền tảng nhắn tin thời gian thực, nhiều công
+trình và hệ thống thực tế đã được phát triển nhằm giải quyết các bài toán về giao tiếp
+realtime, xử lý dữ liệu lớn và kiến trúc hệ thống phân tán. Những công trình này đóng
+vai trò quan trọng trong việc định hướng thiết kế và lựa chọn công nghệ cho đề tài.
+
+\begin{itemize}
+	
+	\item \textit{Các nghiên cứu về hệ thống phân tán và xử lý dữ liệu streaming:}
+	
+	Apache Kafka là một trong những nền tảng message streaming phân tán tiêu biểu,
+	được phát triển ban đầu bởi LinkedIn. Các tài liệu kỹ thuật của Apache Kafka mô tả
+	kiến trúc publish/subscribe với khả năng mở rộng cao, đảm bảo tính chịu lỗi và xử lý
+	dữ liệu theo thời gian thực. Kafka cho phép truyền tải lượng lớn sự kiện với độ trễ thấp,
+	phù hợp với các hệ thống yêu cầu xử lý message liên tục như nền tảng nhắn tin.
+	
+	Những nghiên cứu và ứng dụng thực tế của Kafka tại LinkedIn đã chứng minh hiệu quả
+	trong việc xây dựng các hệ thống xử lý dữ liệu quy mô lớn, từ đó trở thành nền tảng quan
+	trọng để đề tài lựa chọn làm message broker trung gian.
+	
+	\item \textit{Các hệ thống nhắn tin thời gian thực phổ biến:}
+	
+	Nhiều nền tảng nhắn tin lớn trên thế giới đã triển khai thành công kiến trúc realtime
+	ở quy mô lớn, cung cấp những bài học thực tiễn quan trọng:
+	
+	\begin{itemize}
+		
+		\item WhatsApp sử dụng kiến trúc server tối ưu hóa cho giao tiếp thời gian thực,
+		kết hợp giao thức truyền tin nhẹ nhằm giảm độ trễ và đảm bảo khả năng phục vụ
+		hàng tỷ người dùng.
+		
+		\item Facebook Messenger tận dụng hạ tầng phân tán của Meta, kết hợp giữa hệ
+		thống message queue và các dịch vụ backend để đảm bảo tính nhất quán và độ tin cậy.
+		
+		\item Slack sử dụng WebSocket để duy trì kết nối liên tục giữa client và server,
+		giúp cập nhật dữ liệu theo thời gian thực trong môi trường làm việc nhóm.
+		
+		\item Discord áp dụng kiến trúc phân tán kết hợp message bus, tối ưu thông lượng
+		sự kiện và khả năng mở rộng cho các hệ thống có lượng kết nối đồng thời lớn.
+		
+		\item Zalo, một nền tảng nhắn tin phổ biến tại Việt Nam do VNG phát triển, được
+		xây dựng trên kiến trúc microservices và hệ thống phân tán, hỗ trợ hàng chục triệu
+		người dùng đồng thời. Zalo tập trung vào tối ưu hóa hiệu năng, độ trễ thấp và khả năng
+		mở rộng, đồng thời tích hợp nhiều dịch vụ như chat, gọi điện và thông báo realtime.
+	\end{itemize}
+	
+	Những hệ thống này cung cấp cái nhìn tổng quan về cách các nền tảng lớn xử lý tin
+	nhắn, quản lý kết nối và phân phối sự kiện trong môi trường realtime.
+	
+	\item \textit{Các nghiên cứu về Golang trong hệ thống hiệu năng cao:}
+	
+	Ngôn ngữ lập trình Golang, được phát triển bởi Google, đã được ứng dụng rộng rãi
+	trong các hệ thống yêu cầu hiệu năng cao và xử lý đồng thời. Các nghiên cứu và tài liệu
+	kỹ thuật cho thấy goroutine và channel là những cơ chế hiệu quả giúp xử lý hàng nghìn
+	kết nối đồng thời với chi phí tài nguyên thấp.
+	
+	Nhờ những đặc điểm này, Golang trở thành lựa chọn phù hợp để triển khai WebSocket
+	server và các dịch vụ backend trong hệ thống nhắn tin thời gian thực của đề tài.
+	
+\end{itemize}
+
+\section{Cơ sở lý thuyết và kiến trúc hệ thống}
+\subsection{Lý thuyết về lập trình bất đồng bộ và goroutine trong Golang}
+\label{subsec:background_go}
+
+Go (hay Golang) là ngôn ngữ lập trình mã nguồn mở giúp xây dựng phần mềm dễ dàng, tin cậy và hiệu quả do các kỹ sư hàng đầu Google phát triển \cite{go_programming_language}.
+
+Một trong những ưu điểm nổi bật nhất của Go là khả năng xử lý đồng thời mạnh mẽ và dễ dàng. Go sử dụng Goroutines -- các hàm hoặc phương thức chạy độc lập và song song với các Goroutine khác, chúng rất nhẹ, chỉ tốn vài kilobyte bộ nhớ, cho phép hàng triệu Goroutine chạy cùng lúc \cite{effective_go}.
+
+Goroutine là đơn vị thực thi đồng thời nhẹ do runtime của ngôn ngữ Go quản lý, thay vì dựa trực tiếp vào thread của hệ điều hành. Mỗi goroutine chỉ tiêu tốn khoảng 2--4 KB bộ nhớ ban đầu \cite{goroutine_medium} (so với 1--8 MB của một OS thread), có thể được tạo ra chỉ trong vài trăm nanosecond và một process Go có thể chạy đồng thời hàng trăm nghìn đến hàng triệu goroutine mà không làm cạn kiệt tài nguyên. Nhờ cơ chế scheduler M:N tiên tiến (nhiều goroutine được ánh xạ lên ít OS thread hơn), cùng khả năng tự động nhường CPU khi goroutine bị block bởi I/O mạng hoặc channel, Go đạt được hiệu năng xử lý đồng thời cực cao với độ trễ rất thấp. Chính đặc tính này khiến Goroutine trở thành lựa chọn lý tưởng để xây dựng các hệ thống nhắn tin và thông báo thời gian thực quy mô lớn.
+
+
+
+Để giao tiếp giữa các Goroutine, Go cung cấp Channels -- các kênh truyền dữ liệu an toàn và đồng bộ giúp lập trình viên dễ dàng xây dựng các ứng dụng đa luồng mà không gặp phải các vấn đề phức tạp như deadlock hay race condition.
+
+\subsection{Lý thuyết về WebSocket}
+\label{subsec:background_websocket}
+
+WebSocket là một giao thức giúp thiết lập kết nối hai chiều giữa client và server thông qua một kết nối TCP duy nhất. Không giống mô hình request/response của HTTP, WebSocket cho phép server chủ động gửi dữ liệu cho client bất kỳ lúc nào mà không cần yêu cầu từ phía client \cite{rfc6455}. Điều này làm giảm độ trễ và cho phép truyền dữ liệu thời gian thực hiệu quả hơn. Theo mô tả trong chuẩn WebSocket của IETF (RFC 6455), giao thức này được thiết kế để phục vụ các ứng dụng yêu cầu liên lạc liên tục như chat, game realtime hoặc hệ thống giám sát dữ liệu trực tuyến \cite{mdn_websocket}. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image72.png}
+	\caption{Mô hình giao tiếp hai chiều giữa Client và Server sử dụng WebSocket}
+	\label{fig:websocket_bidirectional}
+\end{figure}
+
+Hình~\ref{fig:websocket_bidirectional} minh họa cơ chế giao tiếp hai chiều của WebSocket. Sau khi kết nối được thiết lập, cả client và server đều có thể chủ động gửi và nhận dữ liệu thông qua cùng một kênh kết nối, giúp việc truyền tải thông tin diễn ra liên tục và hiệu quả hơn so với mô hình HTTP truyền thống.
+
+\subsection{Lý thuyết về hệ thống phân tán và mô hình Publish/Subscribe}
+\label{subsec:background_pubsub}
+
+Mô hình publish/subscribe cho phép một thành phần gửi dữ liệu (publisher) mà không cần biết cụ thể ai sẽ nhận, và các thành phần khác đăng ký nhận dữ liệu (subscriber). Đây là nền tảng của các hệ thống phân tán quy mô lớn.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image5.png}
+	\caption{Mô phỏng luồng hoạt động publish/subscribe}
+	\label{fig:background_pubsub}
+\end{figure}
+
+Trong mô hình~\ref{fig:background_pubsub}, \textit{publisher} là thành phần tạo và phát ra các thông điệp, sự kiện hoặc dữ liệu. 
+\textit{Subscriber} là thành phần đăng ký nhận các thông điệp hoặc sự kiện mà chúng quan tâm. 
+\textit{Topic} đóng vai trò là thành phần trung gian kết nối giữa publisher và subscriber. 
+Các thông điệp được publisher gửi đến topic, sau đó topic sẽ phân phối các thông điệp này đến tất cả các subscriber đã đăng ký nhận dữ liệu tương ứng.
+
+\subsection{Lý thuyết về Apache Kafka và Message Streaming}
+\label{subsec:background_kafka}
+
+\textit{Message Streaming}: Là mô hình truyền dữ liệu dưới dạng chuỗi các bản ghi liên tục theo thời gian thực, thay vì xử lý theo lô. Mỗi bản ghi được sinh ra ngay khi sự kiện xảy ra và được tiêu thụ gần như tức thì.
+
+\textit{Stream Processing}: Là quá trình xử lý dữ liệu ngay trên luồng khi dữ liệu đang di chuyển, không cần lưu trữ trung gian trước khi xử lý.
+
+\textit{Apache Kafka}: Kafka là nền tảng phân tán cho việc xử lý dữ liệu streaming tốc độ cao, có khả năng chịu lỗi và mở rộng theo chiều ngang \cite{kafka_confluent}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{figures/media/image6.png}
+	\caption{Mô hình cấu trúc Kafka chi tiết}
+	\label{fig:background_kafka}
+\end{figure}
+
+Hình~\ref{fig:background_kafka} minh họa mô hình kiến trúc chi tiết của Apache Kafka và cách các thành phần trong hệ thống tương tác với nhau. 
+Các khái niệm quan trọng trong Kafka bao gồm:
+
+\begin{itemize}
+	\item \textit{Producer}: Là ứng dụng có chức năng \textit{publish} message vào một \textit{topic}.
+	
+	\item \textit{Messages}: Message trong Kafka thực chất là một \textit{byte array}. 
+	Nhà phát triển có thể sử dụng để lưu trữ bất kỳ kiểu dữ liệu nào với nhiều định dạng khác nhau như \textit{String}, \textit{JSON} hoặc \textit{Avro}.
+	
+	\item \textit{Topic}: Là một \textit{category} hoặc \textit{feed name} nơi các record được publish.
+	
+	\item \textit{Partitions}: Một topic được chia thành nhiều phần nhỏ gọi là \textit{partition}. 
+	Việc chia partition giúp Kafka có thể xử lý dữ liệu song song và tăng khả năng mở rộng.
+	
+	\begin{itemize}
+		\item \textit{Cơ chế lưu trữ}: 
+		Mỗi partition hoạt động như một \textit{append-only log}, trong đó các message được ghi tuần tự 
+		và được gán một \textit{offset} tăng dần. Kafka đảm bảo thứ tự của message 
+		\textbf{trong cùng một partition}.
+		
+		\item \textit{Chiến lược phân vùng (Partitioning Strategy)}: 
+		Để đảm bảo thứ tự tin nhắn khi hệ thống mở rộng, Kafka cho phép producer xác định 
+		\textit{partition key} khi gửi message. Các message có cùng key sẽ được đưa vào cùng 
+		một partition thông qua thuật toán \textit{hashing}. Nhờ đó, thứ tự của các message 
+		liên quan đến cùng một thực thể vẫn được giữ nguyên ngay cả khi topic có nhiều partition 
+		và được xử lý song song.
+		
+		\item \textit{Áp dụng trong hệ thống chat}: 
+		Trong hệ thống chat, \textit{conversationId} hoặc \textit{chatRoomId} có thể được sử dụng 
+		làm \textit{partition key}. Điều này đảm bảo tất cả tin nhắn trong cùng một cuộc hội thoại 
+		được ghi vào cùng một partition và được tiêu thụ theo đúng thứ tự đã gửi.
+	\end{itemize}
+	
+	\item \textit{Consumer}: Là ứng dụng có chức năng \textit{subscribe} vào một topic để tiêu thụ các message.
+	
+	\item \textit{Broker}: Một Kafka cluster bao gồm nhiều server, mỗi server được gọi là một broker.
+	
+	\item \textit{Zookeeper}: Được sử dụng để quản lý và điều phối các broker trong Kafka cluster.
+\end{itemize}
+
+Trong đề tài này, Kafka được sử dụng để:
+\begin{itemize}
+	\item Lưu trữ luồng tin nhắn trong hệ thống.
+	\item Bảo đảm tin nhắn không bị mất khi xảy ra lỗi.
+	\item Tăng khả năng mở rộng khi số lượng người dùng tăng lớn.
+\end{itemize}
+\subsection{Lý thuyết về cơ sở dữ liệu NoSQL -- MongoDB}
+\label{subsec:background_mongodb}
+
+MongoDB là hệ quản trị cơ sở dữ liệu NoSQL dạng document, lưu trữ dữ liệu dưới dạng BSON \cite{nosql_mongodb}. 
+Thay vì sử dụng các \textit{tables} và \textit{rows} như trong cơ sở dữ liệu quan hệ (\textit{relational database}) truyền thống, MongoDB sử dụng \textit{collections} và \textit{documents}. 
+Trong đó, \textit{documents} bao gồm các cặp \textit{key--value} và là đơn vị dữ liệu cơ bản của MongoDB. 
+Các \textit{collections} chứa nhiều \textit{document} và có chức năng tương đương với các \textit{table} trong cơ sở dữ liệu quan hệ \cite{nosql_mongodb}.
+
+Các đặc điểm quan trọng của MongoDB:
+\begin{itemize}
+	\item Không có schema cố định (\textit{schemaless}), cho phép cấu trúc dữ liệu linh hoạt.
+	\item Tốc độ đọc/ghi nhanh nhờ cơ chế truy vấn theo \textit{document}.
+	\item Hỗ trợ \textit{sharding} để mở rộng hệ thống theo chiều ngang.
+\end{itemize}
+
+Ứng dụng trong đề tài:
+\begin{itemize}
+	\item Lưu trữ tin nhắn dưới dạng \textit{document} giúp truy vấn nhanh theo \textit{user} hoặc \textit{conversation}.
+	\item Dễ dàng mở rộng hệ thống khi số lượng \textit{message} tăng lớn.
+\end{itemize}
+
+\subsection{Lý thuyết về hệ thống tìm kiếm -- Elasticsearch}
+\label{subsec:background_elasticsearch}
+
+Elasticsearch là công cụ tìm kiếm và phân tích dữ liệu thời gian thực dựa trên Apache Lucene. 
+Đây là hệ thống tìm kiếm \textit{full-text} mạnh mẽ, được tối ưu cho việc truy vấn nhanh trên tập dữ liệu lớn.
+
+Các đặc điểm chính của Elasticsearch bao gồm:
+\begin{itemize}
+	\item Chỉ mục hóa dữ liệu giúp tìm kiếm theo từ khóa với tốc độ rất nhanh.
+	\item Hoạt động theo mô hình phân tán, dễ dàng mở rộng khi dữ liệu tăng.
+	\item Hỗ trợ tìm kiếm theo thời gian thực, cho phép truy vấn dữ liệu gần như ngay lập tức sau khi được ghi vào hệ thống.
+	\item Tích hợp tốt với dữ liệu log, dữ liệu sự kiện và các hệ thống nhắn tin.
+\end{itemize}
+
+Trong kiến trúc của Elasticsearch, dữ liệu được tổ chức theo mô hình phân tán gồm nhiều thành phần quan trọng như \textit{cluster}, \textit{node} và \textit{shard}. 
+Một \textit{cluster} là tập hợp nhiều node Elasticsearch hoạt động cùng nhau để lưu trữ và xử lý dữ liệu. 
+Mỗi \textit{node} là một máy chủ độc lập tham gia vào cluster và chịu trách nhiệm lưu trữ một phần dữ liệu cũng như xử lý các truy vấn tìm kiếm.
+
+Để tăng khả năng mở rộng và đảm bảo tính sẵn sàng của hệ thống, dữ liệu trong Elasticsearch được chia thành nhiều \textit{shard}. 
+Mỗi shard là một đơn vị lưu trữ nhỏ của chỉ mục (\textit{index}) và có thể được phân phối trên nhiều node khác nhau trong cluster. 
+Ngoài ra, Elasticsearch còn hỗ trợ \textit{replica shard} nhằm sao chép dữ liệu từ shard chính sang các node khác để tăng khả năng chịu lỗi và cải thiện hiệu năng truy vấn.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{figures/media/image74.png}
+	\caption{Kiến trúc phân tán của Elasticsearch Cluster với các Node, Shard và Replica}
+	\label{fig:elasticsearch_cluster}
+\end{figure}
+
+Hình~\ref{fig:elasticsearch_cluster} minh họa cấu trúc của một Elasticsearch cluster gồm nhiều node. 
+Trong mỗi node, dữ liệu của một index được chia thành nhiều shard khác nhau và có thể được sao chép thành các replica shard. 
+Cơ chế phân phối shard trên nhiều node giúp hệ thống có khả năng mở rộng ngang (horizontal scaling), đồng thời đảm bảo dữ liệu vẫn sẵn sàng ngay cả khi một node gặp sự cố.
+
+Trong đề tài này, Elasticsearch được sử dụng để lưu trữ và hỗ trợ tìm kiếm lịch sử tin nhắn theo từ khóa một cách nhanh chóng và hiệu quả \cite{elasticsearch_hcm}.
+
+
+ 

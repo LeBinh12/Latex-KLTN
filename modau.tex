@@ -1,0 +1,200 @@
+\vspace*{2cm}
+
+\centerline{\bf \large\MakeUppercase{MỞ ĐẦU}}
+\vspace{20pt}
+
+Trong kỷ nguyên số hiện nay, giao tiếp thời gian thực đã trở thành ``huyết mạch'' của
+hầu hết các ứng dụng hiện đại. Từ những cuộc trò chuyện cá nhân, nhóm chat doanh
+nghiệp, thông báo giao dịch ngân hàng, cập nhật đơn hàng tức thì, đến cảnh báo khẩn
+cấp trong y tế hay livestream tương tác -- tất cả đều đòi hỏi hệ thống phải truyền tải dữ
+liệu chỉ trong vài chục đến vài trăm mili giây, ngay cả khi có hàng nghìn hoặc hàng triệu
+người dùng truy cập đồng thời.
+
+Đề tài ``Xây dựng nền tảng nhắn tin và thông báo thời gian thực'' được thực hiện với
+mục tiêu thiết kế và phát triển một hệ thống nhắn tin hoàn chỉnh, đáp ứng các yêu cầu về
+tốc độ xử lý, khả năng mở rộng và tính ổn định trong môi trường nhiều người dùng.
+
+Báo cáo này trình bày chi tiết toàn bộ quá trình từ nghiên cứu yêu cầu, phân tích và lựa
+chọn công nghệ, triển khai các tính năng cốt lõi (online/offline status, tin nhắn văn bản --
+media -- reaction, trạng thái đã gửi/đã nhận/đã đọc, lưu trữ lịch sử tin nhắn offline), đến
+việc đo lường và đánh giá hiệu năng thực tế của hệ thống.
+
+Đề tài không chỉ là một bài khóa luận tốt nghiệp mà còn có thể trở thành nền tảng mở để
+tiếp tục phát triển thành một hệ thống nhắn tin phục vụ cho Trường Đại học Đồng Tháp
+trong tương lai gần.
+
+
+\section*{1. Tính cấp thiết của khóa luận}
+
+Trong những năm gần đây, các ứng dụng nhắn tin và thông báo thời gian thực đã trở
+thành một thành phần hạ tầng quan trọng trong nhiều lĩnh vực của đời sống xã hội và hoạt
+động sản xuất, kinh doanh.Trong khi các nền tảng trao đổi nội bộ doanh nghiệp như Slack, Microsoft Teams,
+Rocket.Chat cũng tăng trưởng mạnh mẽ, đặc biệt sau đại dịch COVID-19.
+
+Tuy nhiên, đằng sau sự tiện lợi mà người dùng cảm nhận được là những yêu cầu kỹ thuật
+rất khắt khe về hiệu năng, độ tin cậy và khả năng mở rộng của hệ thống nhắn tin thời gian
+thực. Trong thực tế triển khai, các hệ thống dạng này phải đáp ứng đồng thời nhiều yêu cầu
+quan trọng như:
+
+\begin{itemize}
+	\item Độ trễ truyền tải tin nhắn phải ở mức thấp (dưới 200 ms), ngay cả trong điều kiện
+	mạng không ổn định như môi trường 3G/4G phổ biến tại Việt Nam.
+	
+	
+	\item Khả năng xử lý số lượng lớn kết nối đồng thời trong các nhóm chat có quy mô lớn.
+	
+	\item Đảm bảo tính sẵn sàng cao của hệ thống (high availability), đáp ứng yêu cầu hoạt động
+	liên tục.
+	
+	\item Khả năng lưu trữ và đồng bộ lịch sử tin nhắn nhanh chóng cho người dùng mới tham
+	gia các nhóm có số lượng thành viên lớn.
+\end{itemize}
+
+Trong khi đó, các phương pháp truyền thống như HTTP polling hoặc long-polling đã bộc
+lộ nhiều hạn chế về độ trễ và mức tiêu thụ tài nguyên khi áp dụng cho hệ thống quy mô lớn.
+Mặc dù WebSocket cho phép thiết lập kết nối hai chiều thời gian thực giữa client và server,
+nhưng khi số lượng kết nối tăng lên đến hàng chục nghìn hoặc hàng trăm nghìn người dùng
+đồng thời, việc quản lý trạng thái kết nối, phân phối tin nhắn, lưu trữ bền vững và mở rộng
+hệ thống theo chiều ngang trở thành một thách thức lớn nếu chỉ sử dụng các kiến trúc đơn
+server hoặc các cơ chế truyền thông điệp đơn lẻ như Redis Pub/Sub hay RabbitMQ.
+
+Xuất phát từ những yêu cầu thực tiễn nêu trên, việc nghiên cứu và xây dựng một nền tảng
+nhắn tin và thông báo thời gian thực có kiến trúc phân tán hiện đại, đảm bảo hiệu năng cao,
+khả năng mở rộng linh hoạt và độ tin cậy lớn là hết sức cần thiết. Do đó, đề tài
+``Xây dựng nền tảng nhắn tin và thông báo thời gian thực'' được lựa chọn nhằm nghiên cứu,
+thiết kế và triển khai một hệ thống nhắn tin sử dụng Golang kết hợp với Apache Kafka,
+hướng đến việc xây dựng nền tảng có khả năng đáp ứng cả yêu cầu học thuật và khả năng
+ứng dụng thực tiễn trong các hệ thống truyền thông nội bộ, nền tảng mạng xã hội và hệ
+thống thông báo thời gian thực trong tương lai.
+
+
+
+\section*{2. Động lực nghiên cứu}
+
+Trong bối cảnh các hệ thống truyền thông thời gian thực ngày càng đóng vai trò quan trọng
+trong nhiều lĩnh vực như mạng xã hội, thương mại điện tử, giáo dục trực tuyến và các hệ
+thống thông báo nội bộ doanh nghiệp, việc nghiên cứu và xây dựng một nền tảng nhắn tin
+có khả năng xử lý dữ liệu với độ trễ thấp, độ tin cậy cao và khả năng mở rộng linh hoạt trở
+thành một nhu cầu cần thiết cả về mặt học thuật lẫn thực tiễn. Đây chính là động lực quan
+trọng thúc đẩy việc lựa chọn và thực hiện đề tài ``Xây dựng nền tảng nhắn tin và thông báo
+thời gian thực sử dụng Kafka, WebSocket và Golang''.
+
+Bên cạnh đó, các công nghệ truyền thông thời gian thực như WebSocket cho phép thiết lập
+kết nối hai chiều giữa client và server đã mở ra nhiều hướng tiếp cận mới trong việc xây dựng
+các hệ thống tương tác trực tuyến. Tuy nhiên, khi quy mô hệ thống tăng lên với số lượng lớn
+người dùng đồng thời, việc đảm bảo khả năng xử lý song song, phân phối thông điệp hiệu quả
+và duy trì tính ổn định của hệ thống đặt ra nhiều thách thức kỹ thuật đáng kể. Do đó, việc nghiên
+cứu kết hợp Apache Kafka trong vai trò nền tảng message streaming phân tán nhằm tăng khả
+năng chịu tải, đảm bảo thứ tự thông điệp và hỗ trợ mở rộng hệ thống theo chiều ngang là một
+hướng tiếp cận phù hợp và cần thiết.
+
+Ngoài ra, việc triển khai hệ thống bằng ngôn ngữ Golang với ưu điểm nổi bật về xử lý đồng
+thời và hiệu năng cao cũng là một động lực quan trọng giúp đề tài hướng đến xây dựng một mô
+hình hệ thống nhắn tin thời gian thực có khả năng ứng dụng trong thực tế.
+\section*{3. Mục tiêu nghiên cứu}
+
+Mục tiêu của đề tài ``Xây dựng nền tảng nhắn tin và thông báo thời gian thực'' là thiết kế và triển khai một hệ thống có khả năng xử lý
+và truyền tải thông điệp theo thời gian thực với độ trễ thấp, đảm bảo tính ổn định và khả
+năng mở rộng cao. Hệ thống cần cho phép nhiều người dùng giao tiếp đồng thời, đồng
+thời đảm bảo dữ liệu tin nhắn được truyền liên tục và không bị gián đoạn ngay cả khi số
+lượng kết nối tăng cao.
+
+Bên cạnh việc xây dựng chức năng nhắn tin cơ bản, đề tài còn hướng đến mục tiêu phát
+triển một nền tảng xử lý thông báo thời gian thực phục vụ cho các tình huống như cập nhật
+trạng thái hoặc các sự kiện của người dùng trong hệ thống. Đồng thời, đề tài tập trung nghiên
+cứu và ứng dụng Apache Kafka trong vai trò message broker nhằm nâng cao khả năng phân
+tải, xử lý song song và tăng cường khả năng dự phòng lỗi cho hệ thống.
+
+Ngoài ra, thông qua việc triển khai hệ thống trong môi trường thực nghiệm, đề tài tiến hành
+đánh giá hiệu năng, độ ổn định và khả năng mở rộng khi ứng dụng WebSocket và Apache
+Kafka trong các hệ thống truyền thông thời gian thực. Kết quả của đề tài hướng đến việc xây
+dựng một mô hình nền tảng có thể làm cơ sở tham khảo cho các ứng dụng yêu cầu giao tiếp
+nhanh, đồng bộ và đáp ứng các yêu cầu của hệ thống thời gian thực trong môi trường doanh
+nghiệp.
+
+\section*{4. Đối tượng và phạm vi nghiên cứu}
+
+\textbf{Đối tượng nghiên cứu}
+
+Đối tượng nghiên cứu của đề tài là các mô hình và kỹ thuật xây dựng hệ thống nhắn tin
+và thông báo thời gian thực dựa trên kiến trúc truyền thông bất đồng bộ, trong đó tập trung
+vào việc ứng dụng WebSocket để thiết lập kết nối hai chiều giữa client và server, kết hợp
+Apache Kafka trong vai trò nền tảng message broker nhằm hỗ trợ truyền tải, phân phối và
+lưu trữ thông điệp trong môi trường hệ thống phân tán. Ngoài ra, đề tài cũng nghiên cứu
+việc sử dụng ngôn ngữ lập trình Golang để xây dựng server xử lý kết nối đồng thời với hiệu
+năng cao và độ trễ thấp. Đồng thời, nghiên cứu cũng đi sâu phân tích cơ chế quản lý vòng đời kết nối WebSocket và tối ưu hóa tài nguyên nhằm hạn chế hao phí bộ nhớ khi hệ thống vận hành dưới tải trọng cao.
+
+\textbf{Phạm vi nghiên cứu}
+
+Phạm vi của đề tài tập trung vào việc thiết kế và xây dựng một nền tảng nhắn tin và thông
+báo thời gian thực ở mức độ mô hình nhằm minh họa nguyên lý hoạt động của hệ thống
+realtime dựa trên WebSocket và Apache Kafka. Hệ thống được triển khai ở mức cơ bản đến
+trung bình, đáp ứng các chức năng cốt lõi như thiết lập kết nối WebSocket, gửi và nhận tin
+nhắn giữa các người dùng, xử lý sự kiện theo thời gian thực và truyền tải thông báo giữa các
+client thông qua Kafka.
+
+Đề tài giới hạn trong phạm vi xử lý tin nhắn dạng văn bản và các thông báo đơn giản, chưa
+triển khai các chức năng nâng cao như tạo bình chọn nhóm, gọi thoại hoặc video, cũng như
+chưa đi sâu vào cơ chế mã hóa đầu cuối trong truyền tải thông điệp.
+
+\section*{5. Phương pháp nghiên cứu}
+
+
+Để thực hiện đề tài ``Xây dựng nền tảng nhắn tin và thông báo thời gian thực sử dụng
+Kafka, WebSocket và Golang'', các phương pháp nghiên cứu sau được áp dụng:
+
+\begin{itemize}
+	
+	\item \textbf{Phương pháp nghiên cứu lý thuyết:}  
+	Đề tài sử dụng phương pháp nghiên cứu lý thuyết nhằm tìm hiểu các kiến thức nền tảng
+	liên quan đến hệ thống truyền thông thời gian thực, WebSocket, hệ thống phân tán và
+	kiến trúc xử lý message streaming. Tài liệu được thu thập từ giáo trình chuyên ngành,
+	tài liệu kỹ thuật, sách tham khảo, blog công nghệ và các trang tài liệu chính thức của
+	Apache Kafka và Golang nhằm nắm rõ nguyên lý hoạt động, ưu điểm, hạn chế và khả
+	năng ứng dụng của từng công nghệ. Đây là cơ sở lý luận quan trọng trước khi triển khai
+	xây dựng hệ thống thực nghiệm.
+	
+	\item \textbf{Phương pháp nghiên cứu mô hình và kiến trúc hệ thống:}  
+	Phương pháp này được sử dụng để phân tích yêu cầu và thiết kế kiến trúc tổng thể cho hệ
+	thống nhắn tin thời gian thực. Các mô hình như Clean Architecture, sơ đồ luồng dữ liệu
+	và kiến trúc WebSocket server được nghiên cứu và áp dụng nhằm đảm bảo hệ thống có
+	khả năng mở rộng tốt, hoạt động ổn định và thuận tiện cho việc bảo trì, phát triển trong
+	tương lai.
+	
+	\item \textbf{Phương pháp thực nghiệm và xây dựng hệ thống:}  
+	Đề tài tiến hành triển khai hệ thống thực nghiệm bằng cách xây dựng WebSocket server
+	sử dụng Golang, cấu hình Apache Kafka làm message broker và phát triển các API phục
+	vụ cho việc gửi và nhận thông điệp giữa các client. Phương pháp thực nghiệm giúp kiểm
+	tra khả năng hoạt động thực tế của hệ thống, đánh giá tính phù hợp của mô hình thiết kế và
+	điều chỉnh giải pháp kỹ thuật khi cần thiết.
+	
+	\item \textbf{Phương pháp kiểm thử và đánh giá:}  
+	Sau khi hoàn thiện hệ thống, tiến hành kiểm thử chức năng, kiểm thử tải và kiểm thử hiệu
+	năng nhằm đánh giá độ ổn định, tốc độ truyền tin, khả năng chịu tải và khả năng mở rộng
+	của nền tảng. Chương trình kiểm thử được xây dựng bằng
+	Golang được sử dụng để thu thập dữ liệu và so sánh với các mục tiêu đề ra ban đầu.
+	
+	\item \textbf{Phương pháp phân tích và tổng hợp kết quả:}  
+	Kết quả thử nghiệm được phân tích và tổng hợp nhằm đánh giá mức độ hiệu quả của việc
+	ứng dụng Apache Kafka và WebSocket trong mô hình hệ thống nhắn tin thời gian thực.
+	Trên cơ sở đó, đề tài đưa ra các nhận xét, rút kinh nghiệm và đề xuất các hướng phát triển
+	tiếp theo cho hệ thống trong tương lai.
+	
+\end{itemize}
+
+\section*{6. Bố cục khóa luận}
+
+Dựa vào mục tiêu và phương pháp nghiên cứu đã trình bày ở trên, khóa luận được bố cục gồm
+3 phần chính là Mở đầu, Nội dung và phần Kết luận. Trong đó phần quan trọng nhất là nội
+dung được chia thành 3 chương, cụ thể như sau:
+
+\begin{itemize}
+	
+	\item \textbf{Chương 1:} Cơ sở lý thuyết và kiến trúc hệ thống
+	
+	\item \textbf{Chương 2:} Phân tích và thiết kế hệ thống
+	
+	\item \textbf{Chương 3:} Đánh giá hiệu năng và kiểm thử chịu tải
+	
+\end{itemize}
+

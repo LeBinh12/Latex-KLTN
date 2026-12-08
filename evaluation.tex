@@ -1,0 +1,326 @@
+\chapter{ĐÁNH GIÁ HIỆU NĂNG VÀ KIỂM THỬ CHỊU TẢI}
+\label{ch:evaluation}
+
+Trong chương này, luận án thực hiện đánh giá hiệu năng và kiểm thử khả năng chịu tải của hệ thống nhắn tin và thông báo thời gian thực đã xây dựng. Quá trình kiểm thử được thiết lập nhằm mô phỏng các kịch bản sử dụng thực tế với số lượng người dùng đồng thời từ mức trung bình đến rất lớn, từ đó đo lường các chỉ số kỹ thuật quan trọng như thông lượng xử lý (throughput), độ trễ truyền tin (latency) và mức độ tiêu thụ tài nguyên hệ thống (CPU, RAM). Kết quả từ các kịch bản kiểm thử tải cao, Spike Test và Soak Test sẽ cung cấp các dữ liệu thực nghiệm khách quan để đánh giá giới hạn vận hành và tính khả thi của kiến trúc hệ thống đã đề xuất.
+
+\section{Mục tiêu kiểm thử}
+\label{sec:eval_objectives}
+
+Mục tiêu của quá trình kiểm thử trong đề tài “Xây dựng nền tảng nhắn tin và thông báo thời gian thực” là đánh giá khả năng hoạt động của hệ thống trong các điều kiện tải khác nhau, đặc biệt khi có nhiều người dùng truy cập và sử dụng dịch vụ đồng thời. Thông qua quá trình kiểm thử, có thể xác định mức độ ổn định, hiệu năng xử lý cũng như khả năng mở rộng của hệ thống.
+
+Trước hết, kiểm thử nhằm đánh giá khả năng xử lý đồng thời của hệ thống khi có nhiều người dùng kết nối WebSocket cùng lúc. Trong các ứng dụng nhắn tin thời gian thực, mỗi người dùng thường duy trì một kết nối liên tục với máy chủ để gửi và nhận tin nhắn. Do đó, hệ thống cần có khả năng quản lý và xử lý hiệu quả hàng trăm đến hàng nghìn kết nối đồng thời mà vẫn đảm bảo hoạt động ổn định.
+
+Bên cạnh đó, quá trình kiểm thử cũng nhằm đo lường các chỉ số hiệu năng quan trọng của hệ thống. Các chỉ số này bao gồm độ trễ khi truyền tin nhắn giữa các người dùng, thông lượng xử lý (throughput) thể hiện số lượng tin nhắn hệ thống có thể xử lý trong một đơn vị thời gian, cũng như tỷ lệ lỗi phát sinh trong quá trình xử lý yêu cầu. Việc phân tích các chỉ số này giúp đánh giá chính xác hiệu quả hoạt động của hệ thống trong môi trường thực tế.
+
+Ngoài ra, kiểm thử còn nhằm xác định mức độ sử dụng tài nguyên của hệ thống, bao gồm mức sử dụng CPU và bộ nhớ trong quá trình xử lý tải cao. Điều này giúp đánh giá khả năng tối ưu tài nguyên và phát hiện các điểm nghẽn có thể ảnh hưởng đến hiệu năng của hệ thống khi số lượng người dùng tăng lên.
+
+Cuối cùng, kết quả của quá trình kiểm thử sẽ được sử dụng để chứng minh tính khả thi của kiến trúc hệ thống được đề xuất trong đề tài. Thông qua việc mô phỏng nhiều người dùng truy cập đồng thời và phân tích kết quả thu được, có thể xác định rằng hệ thống có khả năng đáp ứng các yêu cầu của một nền tảng nhắn tin thời gian thực với quy mô người dùng lớn, đồng thời cung cấp cơ sở để đánh giá và cải thiện hệ thống trong các nghiên cứu hoặc triển khai thực tế sau này.
+
+
+\section{Môi trường kiểm thử}
+\label{sec:eval_environment}
+
+Môi trường kiểm thử được thiết lập nhằm đánh giá hiệu năng và
+khả năng chịu tải của hệ thống trong điều kiện phần cứng và
+phần mềm cụ thể. Việc mô tả chi tiết môi trường kiểm thử
+giúp đảm bảo tính minh bạch và cho phép tái lập quá trình
+kiểm thử trong các nghiên cứu hoặc triển khai sau này.
+
+Hệ thống được triển khai và kiểm thử trên một máy tính cá
+nhân với cấu hình phần cứng tương đối phổ biến, đủ khả năng
+mô phỏng và đánh giá hoạt động của hệ thống trong môi
+trường thực nghiệm.
+
+\subsection{Cấu hình phần cứng}
+
+Bảng~\ref{tab:server_config} trình bày cấu hình phần cứng của máy tính được
+sử dụng để triển khai và thực hiện kiểm thử hiệu năng hệ thống. Đây là môi
+trường ảo hóa với tài nguyên CPU và RAM ở mức trung bình, đại diện cho một
+cấu hình máy chủ phổ biến trong thực tế triển khai nội bộ tại các tổ chức.
+Các thông số phần cứng này đóng vai trò quan trọng trong việc xác định ngưỡng
+chịu tải tối đa của hệ thống và làm cơ sở để đánh giá khả năng mở rộng theo chiều ngang trong tương lai.
+
+\begin{table}[H]
+	\centering
+	\caption{Mô tả cấu hình máy chủ triển khai}
+	\label{tab:server_config}
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Thành phần} & \textbf{Thông tin} \\
+		\hline
+		Môi trường & Máy chủ ảo hóa (QEMU/KVM) \\ \hline
+		CPU & Intel(R) Xeon(R) Platinum 8163 @ 2.50GHz \\ \hline
+		Số nhân / luồng & 4 nhân -- 4 luồng \\ \hline
+		RAM & 6 GB \\ \hline
+		Ổ cứng & 65 GB (Virtio SSD) \\ \hline
+		Hệ thống tập tin & EXT4 \\ \hline
+		Card mạng & Virtio Network (eth0) \\ \hline
+		Hệ điều hành & Linux (Kernel 5.15.x) \\ 
+		\hline
+	\end{tabular}
+\end{table}
+\subsection{Cấu hình phần mềm}
+
+Các thành phần phần mềm trong bảng~\ref{tab:software_environment} được sử dụng trong quá trình xây dựng và kiểm thử hệ thống bao gồm các công nghệ phía máy chủ, cơ sở dữ liệu và công cụ đo lường hiệu năng. Sự nhất quán về phiên bản và cấu hình của các phần mềm này đóng vai trò quyết định đến tính chính xác và độ tin cậy của các chỉ số hiệu năng thu thập được. Mỗi công cụ và thư viện được lựa chọn đều đảm bảo khả năng tối ưu hóa luồng dữ liệu thời gian thực và tương thích hoàn toàn với nền tảng phần cứng đã thiết lập.
+
+\begin{table}[H]
+	\centering
+	\caption{Mô tả môi trường phần mềm}
+	\label{tab:software_environment}
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Thành phần} & \textbf{Công nghệ sử dụng} \\
+		\hline
+		Ngôn ngữ backend & Golang \\ \hline
+		Giao tiếp thời gian thực & WebSocket \\ \hline
+		Message broker & Apache Kafka \\ \hline
+		Cơ sở dữ liệu & MongoDB \\ \hline
+		Công cụ tìm kiếm & Elasticsearch \\ \hline
+		Frontend & React + TypeScript \\ \hline
+		Công cụ phát triển & Visual Studio Code \\ \hline
+		Môi trường container & Docker \\ \hline
+		Realtime-test & SSE \\ 
+		\hline
+	\end{tabular}
+\end{table}
+
+\section{Giới thiệu công cụ kiểm thử}
+\label{sec:eval_tools_intro}
+
+Để thực hiện quá trình đánh giá hiệu năng một cách chính xác và trực quan, đề tài đã phát triển một công cụ giả lập kiểm thử chịu tải chuyên biệt. Công cụ này cho phép cấu hình linh hoạt các thông số như số lượng kết nối đồng thời, chu kỳ gửi tin và thời gian tăng tải, đồng thời thu thập trực tiếp các dữ liệu phản hồi từ máy chủ. Giao diện điều khiển của công cụ được thiết kế hiện đại, cung cấp cái nhìn toàn diện về luồng hoạt động của hệ thống dưới tải trọng thực nghiệm. Thông qua bảng điều khiển này, người vận hành có thể trực tiếp quan sát trạng thái của từng thiết bị giả lập, theo dõi biểu đồ biến động tài nguyên theo thời gian thực và phát hiện sớm các hiện tượng quá tải hoặc nghẽn cổ chai. Điều này đóng vai trò quan trọng trong việc hỗ trợ nhóm phát triển điều chỉnh các cấu hình kết nối WebSocket và tần suất đẩy thông điệp của Kafka sao cho đạt hiệu quả tối ưu nhất. Hình~\ref{fig:ui_testing} dưới đây minh họa chi tiết giao diện làm việc của công cụ kiểm thử:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{figures/media/image48.png}
+	\caption{Giao diện công cụ kiểm thử}
+	\label{fig:ui_testing}
+\end{figure}
+
+Trong quá trình kiểm thử hiệu năng của hệ thống, một công cụ giả lập tải thời gian thực đã được xây dựng nhằm mô phỏng hành vi của nhiều người dùng truy cập đồng thời vào hệ thống nhắn tin.
+
+Giao diện~\ref{fig:ui_testing}  được thiết kế dưới dạng bảng điều khiển trực quan nhằm mô phỏng hoạt động của nhiều người dùng đồng thời trong hệ thống. Phần trên của giao diện cho phép cấu hình các tham số kiểm thử như số lượng người dùng mục tiêu, thời gian tăng tải (ramp-up), thời gian chạy kiểm thử và khoảng cách gửi tin nhắn. Bên cạnh đó, các chỉ số thời gian thực như thời gian chạy, lưu lượng gửi tin nhắn và tỷ lệ lỗi cũng được hiển thị để theo dõi hiệu năng hệ thống. Phần trung tâm của giao diện hiển thị các thiết bị giả lập người dùng dưới dạng các khung điện thoại, giúp trực quan hóa trạng thái kết nối và hoạt động của từng người dùng ảo trong quá trình kiểm thử.
+
+
+Mục tiêu của công cụ này là đánh giá khả năng chịu tải, độ ổn định và hiệu năng của hệ thông nhắn tin WebSocket khi số lượng người dùng tăng lên. Khác với việc sử dụng các công cụ kiểm thử tải bên ngoài, hệ thống giả lập được tích hợp trực tiếp vào Backend bằng Golang, giúp việc mô phỏng kết nối và thu thập dữ liệu hiệu năng trở nên chính xác và linh hoạt hơn.
+
+Thông qua công cụ này, hệ thống có thể mô phỏng hàng trăm đến hàng nghìn người dùng ảo (Virtual Users) thực hiện kết nối WebSocket và gửi tin nhắn đồng thời tới máy chủ.
+
+
+\section{Kiến trúc và kỹ thuật kiểm thử}
+\label{sec:eval_architecture_tech}
+
+Công cụ kiểm thử được xây dựng dựa trên kiến trúc gồm ba thành phần chính:
+
+\begin{itemize}
+	\item \textbf{Backend Engine:} 
+	Backend được phát triển bằng Golang và sử dụng cơ chế \textit{goroutines} để tạo ra nhiều Virtual Users. 
+	Mỗi Virtual User sẽ thực hiện kết nối WebSocket tới server và gửi tin nhắn độc lập, tương tự hành vi của người dùng thực tế. 
+	Nhờ đặc điểm nhẹ của goroutine, hệ thống có thể mô phỏng số lượng lớn kết nối đồng thời mà vẫn đảm bảo hiệu năng.
+	
+	\item \textbf{Real-time Metrics Streaming:} 
+	Các dữ liệu hiệu năng như độ trễ, số lượng tin nhắn xử lý và tỷ lệ lỗi được truyền về giao diện người dùng theo thời gian thực thông qua cơ chế Server-Sent Events (SSE). 
+	Cơ chế này giúp theo dõi kết quả kiểm thử liên tục mà không làm gián đoạn quá trình giả lập tải.
+	
+	\item \textbf{Frontend Dashboard:} 
+	Giao diện quản lý được xây dựng bằng React và TailwindCSS để trực quan hóa dữ liệu kiểm thử. 
+	Các biểu đồ hiệu năng được hiển thị bằng thư viện Recharts, giúp người dùng dễ dàng quan sát sự thay đổi của các chỉ số trong quá trình kiểm thử.
+\end{itemize}
+
+
+\section{Các chỉ số kiểm thử}
+\label{sec:eval_metrics}
+
+Trong quá trình kiểm thử, hệ thống thu thập và phân tích một số chỉ số hiệu năng quan trọng, bao gồm:
+
+\begin{itemize}
+	
+	\item \textbf{Chỉ số về lưu lượng (Traffic Metrics)}
+	\begin{itemize}
+		\item \textbf{Số kết nối hoạt động:} Tổng số ``người dùng ảo'' đang duy trì kết nối WebSocket thời gian thực với máy chủ tại một thời điểm.
+		\item \textbf{Tổng tin nhắn gửi đi:} Tổng số lượng tin nhắn mà tất cả các người dùng ảo đã phát đi kể từ khi bắt đầu bài kiểm tra.
+		\item \textbf{Lưu lượng xử lý (Throughput):} Số lượng tin nhắn mà hệ thống xử lý thành công trên mỗi giây (đơn vị: msg/s). Đây là chỉ số quan trọng để đánh giá khả năng xử lý của Backend.
+	\end{itemize}
+	
+	\item \textbf{Chỉ số về chất lượng và độ tin cậy}
+	\begin{itemize}
+		\item \textbf{Tin nhắn thành công:} Số lượng tin nhắn đã được gửi và xác nhận thành công bởi máy chủ.
+		\item \textbf{Tin nhắn lỗi:} Số lượng tin nhắn bị thất bại do lỗi kết nối, timeout hoặc server từ chối xử lý.
+		\item \textbf{Tỷ lệ lỗi:} Phần trăm tin nhắn lỗi trên tổng số tin nhắn gửi đi (đơn vị: \%). Tỷ lệ này càng thấp thì hệ thống càng ổn định.
+	\end{itemize}
+	
+	\item \textbf{Chỉ số hiệu năng và độ trễ (Performance / Latency)}
+	\begin{itemize}
+		\item \textbf{Độ trễ trung bình:} Khoảng thời gian trung bình (đơn vị: ms) tính từ lúc người dùng gửi tin nhắn cho đến khi nhận được phản hồi từ hệ thống. Chỉ số này phản ánh độ phản hồi của ứng dụng chat.
+		\item \textbf{Thời gian thực thi:} Tổng thời gian (đơn vị: giây) đã trôi qua kể từ khi bài kiểm tra tải bắt đầu chạy.
+	\end{itemize}
+	
+	\item \textbf{Chỉ số về tài nguyên hệ thống (System Resources)}
+	\begin{itemize}
+		\item \textbf{CPU Usage:} Phần trăm tài nguyên xử lý của CPU đang được sử dụng bởi tiến trình Backend (đơn vị: \%).
+		\item \textbf{Memory Usage:} Lượng RAM vật lý mà hệ thống sử dụng để duy trì các kết nối đồng thời (đơn vị: MB).
+	\end{itemize}
+	
+	\item \textbf{Chỉ số về cấu hình kiểm thử}
+	\begin{itemize}
+		\item \textbf{Target Users:} Số lượng người dùng mục tiêu cần mô phỏng.
+		\item \textbf{Ramp-up Time:} Khoảng thời gian để hệ thống tăng dần số lượng người dùng từ 0 đến mức mục tiêu nhằm tránh gây quá tải đột ngột cho máy chủ.
+		\item \textbf{Message Interval:} Khoảng thời gian nghỉ giữa mỗi lần gửi tin nhắn của một người dùng ảo.
+	\end{itemize}
+	
+\end{itemize}
+
+
+\section{Kịch bản và kết quả kiểm thử}
+\label{sec:eval_scenarios_results}
+
+Hệ thống được kiểm thử khả năng chịu tải bằng cách mô phỏng nhiều người dùng kết nối đồng thời thông qua giao thức WebSocket. Trong mỗi kịch bản, các client giả lập sẽ duy trì kết nối và liên tục gửi tin nhắn nhằm đánh giá khả năng xử lý, độ trễ cũng như mức độ sử dụng tài nguyên của hệ thống. Để đạt được kết quả khách quan, các kịch bản kiểm thử được thiết kế tăng dần từ quy mô 5.000 người dùng lên đến 10.000 người dùng đồng thời, kéo dài liên tục trong khoảng thời gian đủ lớn để hệ thống đi vào trạng thái hoạt động ổn định (steady state). Quy trình này giúp nhóm nghiên cứu xác định được giới hạn chịu tải tối đa, cũng như phát hiện các lỗi tiềm ẩn liên quan đến rò rỉ bộ nhớ (memory leak) hoặc nghẽn cổ chai tại các cấu phần trung gian như Kafka broker và cơ sở dữ liệu MongoDB. Các kết quả thực nghiệm cũng chỉ ra cách thức máy chủ phân phối tài nguyên xử lý khi chạm ngưỡng bão hòa phần cứng. Trong suốt quá trình này, các tham số mạng ở cấp độ nhân hệ điều hành như số lượng file descriptor hoạt động, dung lượng bộ đệm ổ cắm TCP (TCP socket buffer size) và tổng số lượng goroutine hoạt động cũng được ghi nhận liên tục. Điều này giúp đảm bảo kết quả thu được phản ánh đúng năng lực của ứng dụng, tránh các tác động tiêu cực từ giới hạn tài nguyên hệ thống mặc định (như ulimit trên Linux). Ngoài ra, các chỉ số về tài nguyên của container Docker chạy các dịch vụ bổ trợ như Elasticsearch và Kafka cũng được thu thập thông qua công cụ giám sát hiệu năng để có cái nhìn toàn diện nhất. Cách tiếp cận này giúp phân lập chính xác nguyên nhân của sự sụt giảm hiệu năng là do tầng xử lý logic hay tầng lưu trữ dữ liệu. Các thông tin chi tiết về từng mức tải sẽ giúp xây dựng phương án tối ưu hóa cấu hình hệ thống phù hợp với thực tế sử dụng. Dưới đây là phân tích chi tiết cho từng kịch bản thử nghiệm tải cụ thể cùng các đồ thị đo lường tương ứng:
+
+\textbf{Kịch bản đầu tiên mô phỏng 5.000 người dùng kết nối đồng thời trong \textbf{6.000 giây}.}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image75.png}
+	\caption{Kết quả kiểm thử tải với 5.000 kết nối WebSocket đồng thời trong 6.000 giây}
+	\label{fig:load_5k}
+\end{figure}
+
+ Như minh họa trong Hình~\ref{fig:load_5k}, số lượng kết nối WebSocket tăng tuyến tính từ 0 lên 5.000 trong khoảng 1.800 giây đầu, sau đó duy trì ổn định hoàn toàn cho đến khi kết thúc bài kiểm thử, cho thấy hệ thống xử lý tốt quá trình thiết lập kết nối hàng loạt mà không xảy ra hiện tượng từ chối hay mất kết nối. Về mức tiêu thụ CPU, tải tăng dần theo số lượng kết nối, đạt đỉnh khoảng \textbf{78\%} tại thời điểm ~1.600 giây — tương ứng với giai đoạn gần đạt tải tối đa — rồi giảm xuống dao động trong khoảng \textbf{20–60\%} trong suốt phần còn lại, phản ánh hành vi xử lý theo từng đợt tin nhắn của máy chủ. Đối với bộ nhớ RAM, biểu đồ ghi nhận một mô hình tăng–giải phóng (\textit{sawtooth pattern}) lặp đi lặp lại có chu kỳ đều đặn: bộ nhớ tích lũy dần theo thời gian và được giải phóng định kỳ, cho thấy cơ chế thu gom rác (\textit{garbage collection}) hoạt động bình thường. Tuy nhiên, đáng chú ý là mức trần của mỗi chu kỳ tăng liên tục từ khoảng \textbf{38 MB} ở đầu lên đến \textbf{532 MB} vào cuối bài kiểm thử, dấu hiệu của một lượng nhỏ bộ nhớ bị giữ lại sau mỗi lần thu gom. Sự gia tăng này xuất phát từ việc Go runtime duy trì các trang nhớ ảo đã cấp phát trong không gian địa chỉ để sẵn sàng phục vụ cho các vòng đời đối tượng tiếp theo thay vì hoàn trả ngay lập tức cho nhân Linux. Thêm vào đó, việc phân phối tin nhắn bất đồng bộ qua hệ thống hàng đợi Apache Kafka giúp giảm tải đáng kể cho luồng xử lý đồng thời, ngăn chặn việc tăng đột biến CPU ở phía máy chủ lưu trữ MongoDB. Điều này khẳng định cấu hình hệ thống hiện tại hoàn toàn đáp ứng tốt nhu cầu truyền thông của 5.000 kết nối đồng thời với độ trễ thấp và độ ổn định cao.
+
+\textbf{Kịch bản thứ hai nâng mức tải lên 7.000 người dùng đồng thời trong cùng khoảng thời gian 6.000 giây.}
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image76.png}
+	\caption{Kết quả kiểm thử tải với 7.000 kết nối WebSocket đồng thời trong 6.000 giây}
+	\label{fig:load_7k}
+\end{figure}
+
+ Số lượng kết nối WebSocket tăng tuyến tính và đạt ngưỡng 7.000 vào khoảng giây thứ \textbf{1.900}, sau đó duy trì ổn định đến cuối bài kiểm thử — cho thấy hệ thống vẫn giữ được toàn bộ kết nối ở mức tải này. Tuy nhiên, mức tiêu thụ CPU tăng rõ rệt so với kịch bản 5.000 người dùng: CPU liên tục leo thang và chạm ngưỡng \textbf{gần 100\%} trong khoảng từ giây 1.500 đến 2.000, trước khi dao động trong vùng \textbf{60–85\%}. Hệ thống gần như không còn vùng đệm CPU, phản ánh áp lực xử lý đang tiệm cận giới hạn. Về bộ nhớ, mô hình răng cưa tiếp tục xuất hiện, nhưng mức trần tích lũy tăng từ khoảng \textbf{38 MB} lên đến \textbf{778 MB} vào cuối bài kiểm thử — cao hơn đáng kể so với kịch bản 5.000 người dùng, cho thấy lượng bộ nhớ dư lại tỉ lệ thuận với số lượng kết nối đang hoạt động.
+
+
+\textbf{Kịch bản đầu tiên mô phỏng 8.000 người dùng kết nối đồng thời trong 6.000 giây}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image77.png}
+	\caption{Kết quả kiểm thử tải với 8.000 kết nối WebSocket đồng thời trong 6.000 giây}
+	\label{fig:load_8k}
+\end{figure}
+
+Ở kịch bản \textbf{8.000 người dùng}, kết quả kiểm thử được minh họa trong 
+Hình~\ref{fig:load_8k}. Biểu đồ cho thấy hệ thống vẫn duy trì toàn bộ kết nối 
+WebSocket ổn định sau khi đạt đỉnh vào khoảng giây thứ \textbf{1.900}. Điều này 
+chứng tỏ máy chủ vẫn đảm bảo khả năng thiết lập và duy trì kết nối đồng thời ở 
+mức tải cao hơn so với các kịch bản trước đó.
+
+Tuy nhiên, áp lực lên CPU trở nên rõ rệt hơn. Trong giai đoạn tăng tải ban đầu, 
+mức sử dụng CPU nhanh chóng tiệm cận \textbf{100\%} và sau đó duy trì dao động 
+trong khoảng \textbf{70–95\%} gần như liên tục trong suốt thời gian còn lại của 
+bài kiểm thử. Điều này cho thấy máy chủ đang hoạt động sát ngưỡng bão hòa xử lý, 
+khiến hệ thống có rất ít khả năng dự phòng cho các đột biến tải phát sinh.
+
+Về bộ nhớ RAM, mô hình tăng–giải phóng theo chu kỳ (\textit{sawtooth pattern}) 
+tiếp tục xuất hiện với biên độ lớn hơn so với kịch bản 7.000 người dùng. Bộ nhớ 
+khởi đầu ở mức khoảng \textbf{\textasciitilde{}40 MB} và tăng dần theo thời gian, 
+đạt mức trần khoảng \textbf{890 MB} vào cuối bài kiểm thử. Xu hướng tăng trưởng 
+bộ nhớ theo tỉ lệ phi tuyến này cho thấy hệ thống bắt đầu tiến gần đến giới hạn 
+khả năng mở rộng khi vượt ngưỡng 8.000 kết nối.
+
+
+\textbf{Kịch bản 10.000 người dùng bộc lộ rõ giới hạn chịu tải của hệ thống.}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image78.png}
+	\caption{Kết quả kiểm thử tải với 10.000 kết nối WebSocket đồng thời trong 6.000 giây}
+	\label{fig:load_10k}
+\end{figure}
+
+Kịch bản kiểm thử với \textbf{10.000 người dùng} đồng thời, được trình bày trong 
+Hình~\ref{fig:load_10k}, cho thấy rõ giới hạn chịu tải của hệ thống với cấu hình 
+phần cứng hiện tại.
+ Trong giai đoạn tăng tải, CPU nhanh chóng đạt \textbf{100\%} và duy trì mức bão hòa hoàn toàn từ khoảng giây thứ \textbf{800} đến \textbf{1.900}. Tuy nhiên, thay vì ổn định như các kịch bản trước, CPU đột ngột sụt giảm xuống chỉ còn \textbf{10–15\%} kể từ giây 1.900 và gần như về 0 vào cuối bài — dấu hiệu rõ ràng của việc hệ thống ngừng xử lý tin nhắn do quá tải. Điều này được xác nhận trực tiếp qua biểu đồ kết nối WebSocket: số lượng kết nối chỉ đạt đỉnh khoảng \textbf{8.600} thay vì 10.000 như mục tiêu, rồi bắt đầu giảm mạnh từ giây \textbf{5.200} và gần về 0 vào giây \textbf{5.800} — cho thấy máy chủ đã bắt đầu từ chối hoặc ngắt kết nối hàng loạt khi không còn đủ tài nguyên xử lý. Về bộ nhớ, mô hình răng cưa vẫn xuất hiện với mức trần tăng đều lên đến \textbf{\textasciitilde{}1.3 GB}, song sự sụp đổ kết nối ở giai đoạn cuối khiến dữ liệu bộ nhớ không còn phản ánh trạng thái hoạt động bình thường. Kết quả này xác định ngưỡng tới hạn của hệ thống nằm trong khoảng \textbf{8.900–9.500 kết nối đồng thời} với cấu hình phần cứng hiện tại.
+
+\section{So sánh và đánh giá kết quả kiểm thử}
+\subsection{Phân tích và so sánh khả năng thiết lập và duy trì kết nối}
+
+Để có cái nhìn tổng quan về hiệu quả quản lý kết nối của hệ thống chat, dữ liệu từ cả bốn kịch bản thử nghiệm tải (5.000, 7.000, 8.000 và 10.000 kết nối) được tổng hợp trên cùng một đồ thị thời gian. Việc đối chiếu này giúp đánh giá khả năng duy trì trạng thái kết nối đồng thời của máy chủ WebSocket khi quy mô tải tăng dần. Dưới đây là Hình~\ref{fig:ws_all_scenarios} thể hiện số lượng kết nối WebSocket hoạt động theo thời gian:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image79.png}
+	\caption{Kết quả kiểm thử số lượng kết nối WebSocket theo thời gian với các mức tải người dùng khác nhau.}
+	\label{fig:ws_all_scenarios}
+\end{figure}
+
+
+Hình~\ref{fig:ws_all_scenarios} tổng hợp diễn biến kết nối WebSocket của cả bốn kịch bản trên cùng một trục thời gian, cho phép so sánh trực tiếp hành vi thiết lập và duy trì kết nối ở các mức tải khác nhau.
+
+Về \textbf{tốc độ thiết lập kết nối}, cả bốn kịch bản đều thể hiện pha tăng tuyến tính với tốc độ tương đương nhau trong giai đoạn đầu — xấp xỉ \textbf{2.700 kết nối/phút} — phản ánh tốc độ spawn client được cấu hình cố định trong công cụ kiểm thử. Sự khác biệt nằm ở thời điểm đạt ngưỡng mục tiêu: kịch bản 5.000 người dùng hoàn thành sớm nhất vào khoảng giây \textbf{1.800}, tiếp theo là 7.000 và 8.000 người dùng vào khoảng giây \textbf{1.900}, trong khi kịch bản 10.000 người dùng có tốc độ tăng nhanh hơn rõ rệt và chạm đỉnh \textbf{\textasciitilde{}9.400 kết nối} vào giây \textbf{1.750} trước khi ổn định ở mức \textbf{8.600–8.900}.
+
+Về \textbf{khả năng duy trì kết nối}, ba kịch bản 5.000, 7.000 và 8.000 người dùng đều duy trì số lượng kết nối \textbf{ổn định hoàn toàn} ở đúng mức mục tiêu trong suốt phần còn lại của bài kiểm thử cho đến giây 6.000, không ghi nhận bất kỳ sự sụt giảm nào. Điều này chứng tỏ hệ thống có khả năng giữ kết nối bền vững ở các mức tải từ 5.000 đến 8.000 người dùng đồng thời. Ngược lại, kịch bản 10.000 người dùng cho thấy hành vi hoàn toàn khác biệt: sau khi duy trì ổn định ở mức \textbf{\textasciitilde{}8.600 kết nối} từ giây 1.900 đến giây \textbf{5.200}, số lượng kết nối sụp đổ đột ngột và gần về \textbf{0} chỉ trong vòng chưa đầy 200 giây — cho thấy máy chủ đã cạn kiệt tài nguyên và buộc phải ngắt hàng loạt kết nối thay vì từ chối có kiểm soát.
+
+Một điểm đáng chú ý là ngay cả ở đỉnh tải, kịch bản 10.000 người dùng \textbf{không bao giờ đạt được} mức mục tiêu 10.000 kết nối, chỉ dừng lại ở \textbf{8.600–9.400} — tức là hệ thống đã bắt đầu từ chối một phần kết nối mới ngay từ giai đoạn tăng tải. Kết hợp với thời điểm sụp đổ ở giây 5.200, có thể suy luận rằng \textbf{ngưỡng kết nối bền vững tối đa} của hệ thống với cấu hình hiện tại nằm trong khoảng \textbf{8.000–8.600 kết nối đồng thời}.
+
+\subsection{Phân tích và so sánh mức sử dụng CPU theo các mức tải kết nối đồng thời}
+
+Mức tiêu thụ tài nguyên vi xử lý là chỉ số trực quan phản ánh mức độ tối ưu hóa mã nguồn xử lý logic và cơ chế điều phối goroutine của Golang. Việc so sánh biểu đồ CPU giữa các kịch bản tải giúp xác định ngưỡng hoạt động lý tưởng của máy chủ cũng như phát hiện các trạng thái quá tải xử lý. Biểu đồ so sánh mức sử dụng CPU của hệ thống dưới các mức tải khác nhau được thể hiện cụ thể tại Hình~\ref{fig:cpu_all_scenarios}:
+
+\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{figures/media/image80.png}
+		\caption{Biểu đồ mức sử dụng CPU theo thời gian dưới các mức tải người dùng khác nhau.}
+		\label{fig:cpu_all_scenarios}
+	\end{figure}
+
+Hình~\ref{fig:cpu_all_scenarios} so sánh mức tiêu thụ CPU của cả bốn kịch bản trên cùng một trục thời gian, làm nổi bật sự phân tầng rõ rệt giữa các mức tải cũng như một số hành vi bất thường đáng chú ý.
+
+Về \textbf{pha tăng tải} (0–1.900 giây), mức CPU của các kịch bản tăng dần tương ứng với số lượng kết nối: kịch bản 5.000 người dùng đạt đỉnh \textbf{\textasciitilde{}75\%}, trong khi 7.000 và 8.000 người dùng chạm ngưỡng \textbf{\textasciitilde{}100\%}, và 10.000 người dùng bão hòa hoàn toàn ở \textbf{100\%} sớm nhất — từ khoảng giây \textbf{1000}. Điều này phản ánh đúng mối quan hệ tuyến tính giữa số lượng kết nối và chi phí xử lý trong giai đoạn thiết lập.
+
+Về \textbf{pha ổn định} (sau giây 1.900), ba kịch bản 5.000, 7.000 và 8.000 người dùng đều duy trì CPU ở mức hoạt động liên tục với biên độ dao động khác nhau. Kịch bản 8.000 người dùng có mức nền cao nhất, dao động trong vùng \textbf{60–95\%}, tiếp theo là 7.000 người dùng ở vùng \textbf{55–85\%}. Đáng chú ý, kịch bản \textbf{5.000 người dùng lại thể hiện biên độ dao động lớn hơn} so với 7.000 và 8.000 người dùng — CPU liên tục lên xuống giữa \textbf{15\% và 55\%} thay vì duy trì mức nền ổn định. Nguyên nhân có thể do ở mức tải thấp hơn, máy chủ xử lý tin nhắn theo từng đợt rõ ràng hơn với khoảng nghỉ giữa các đợt, trong khi ở 7.000–8.000 người dùng, lượng tin nhắn đến liên tục đủ để CPU luôn có việc làm mà không có khoảng trống đáng kể.
+
+Kịch bản \textbf{10.000 người dùng} cho thấy hành vi hoàn toàn trái ngược: sau khi bão hòa ở 100\% trong pha tăng tải, CPU đột ngột sụt xuống chỉ còn \textbf{10–15\%} từ giây 1.900 và tiếp tục giảm dần về \textbf{gần 0\%} vào cuối bài kiểm thử. Nghịch lý này — nhiều kết nối hơn nhưng CPU thấp hơn — được lý giải bởi việc hệ thống đã \textbf{không còn khả năng ghi dữ liệu vào cơ sở dữ liệu}: khi tầng lưu trữ bị tắc nghẽn hoàn toàn, máy chủ chỉ đơn thuần duy trì các kết nối WebSocket ở trạng thái thụ động mà không thực sự xử lý hay phân phát tin nhắn, dẫn đến chi phí CPU cực kỳ thấp. Đây là biểu hiện của một \textit{lỗi im lặng} (\textit{silent failure}): hệ thống trông có vẻ ổn định về mặt kết nối nhưng thực chất đã ngừng cung cấp dịch vụ đúng nghĩa.
+
+
+
+\subsection{Phân tích và so sánh mức sử dụng bộ nhớ RAM theo các mức tải kết nối đồng thời}
+
+Bộ nhớ RAM đóng vai trò cực kỳ quan trọng trong việc duy trì trạng thái của các kết nối WebSocket liên tục cũng như quản lý hàng đợi thông điệp tạm thời của Kafka. Sự biến động và tích lũy bộ nhớ qua các chu kỳ thu gom rác (Garbage Collection) dưới các tải trọng khác nhau sẽ làm rõ tính bền vững của hệ thống. Biểu đồ so sánh mức độ tiêu hao bộ nhớ RAM của hệ thống được minh họa chi tiết tại Hình~\ref{fig:ram_all_scenarios} dưới đây:
+
+	\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/media/image81.png}
+	\caption{Biểu đồ mức sử dụng bộ nhớ (RAM) theo thời gian dưới các mức tải người dùng khác nhau.}
+	\label{fig:ram_all_scenarios}
+\end{figure}
+
+Hình~\ref{fig:ram_all_scenarios} so sánh mức tiêu thụ RAM của bốn kịch bản, qua đó làm rõ mối quan hệ giữa số lượng kết nối đồng thời và áp lực bộ nhớ theo thời gian.
+
+Cả bốn kịch bản đều thể hiện mô hình \textit{sawtooth} đặc trưng: bộ nhớ tăng dần theo chu kỳ và giảm đột ngột khi cơ chế Garbage Collection (GC) của Go kích hoạt. Tuy nhiên, một đặc điểm quan trọng là sau mỗi lần GC, mức bộ nhớ không quay về giá trị ban đầu mà duy trì ở một “mức nền” cao hơn. Điều này không hoàn toàn phản ánh rò rỉ bộ nhớ, mà chủ yếu đến từ cơ chế quản lý heap của Go: runtime có xu hướng giữ lại vùng nhớ đã cấp phát để tái sử dụng (free pool) thay vì trả ngay về hệ điều hành. Ngoài ra, stack của các goroutine sau khi kết thúc cũng không bị giải phóng hoàn toàn mà được giữ lại cho các lần sử dụng tiếp theo.
+
+Xu hướng “mức nền tăng dần” theo thời gian vẫn thể hiện rõ mối tương quan với số lượng kết nối. Kịch bản 5.000 người dùng có tốc độ tăng chậm nhất, trong khi 7.000 và 8.000 người dùng cho thấy mức tăng nhanh hơn do chi phí bộ nhớ tích lũy từ WebSocket connections, goroutines và các buffer xử lý tin nhắn. Đặc biệt, khi số lượng kết nối tăng, số lượng goroutine (mỗi connection thường đi kèm 1–2 goroutine) và các buffer đi kèm cũng tăng theo, dẫn đến tổng RAM tăng đáng kể.
+
+Kịch bản 8.000 người dùng không phải là trường hợp tiêu thụ RAM cao nhất một cách bất thường, mà vẫn tuân theo xu hướng tăng tuyến tính theo tải. Tuy nhiên, tại mức này hệ thống bắt đầu tiến gần ngưỡng bão hòa, khiến các hàng đợi nội bộ (Kafka Consumer buffer, batch xử lý) có xu hướng tích lũy nhiều hơn trong bộ nhớ, góp phần làm tăng biên độ dao động của RAM.
+
+Đối với kịch bản 10.000 người dùng, mặc dù số kết nối thực tế không duy trì được ở mức tối đa, nhưng mức RAM vẫn cao và không giảm tương ứng khi số connection giảm. Nguyên nhân chính không phải do hệ thống “nhẹ hơn”, mà do ba yếu tố:
+
+Thứ nhất, Go runtime giữ lại heap đã cấp phát sau đỉnh tải để tái sử dụng, nên RAM không giảm ngay khi tải giảm.
+Thứ hai, số lượng lớn goroutines được tạo ra trước đó để xử lý kết nối vẫn để lại dấu vết bộ nhớ (stack đã cấp phát).
+Thứ ba, hiện tượng phân mảnh bộ nhớ (memory fragmentation) xảy ra khi hệ thống xử lý lượng lớn object nhỏ trong thời gian ngắn, khiến việc thu hồi và trả lại RAM cho OS trở nên kém hiệu quả.
+
+Ngoài ra, khi hệ thống vượt ngưỡng bão hòa, các request và message có thể bị tồn đọng trong buffer do không xử lý kịp. Các object này vẫn còn được tham chiếu nên GC không thể thu hồi, làm cho mức RAM tiếp tục duy trì cao ngay cả khi số lượng kết nối giảm xuống gần bằng 0.
+
+Tóm lại, việc RAM không giảm tương ứng với số lượng connection là đặc trưng bình thường của Go dưới tải cao, chưa thể kết luận là rò rỉ bộ nhớ. Cần quan sát thêm từ 5–10 phút sau khi tải kết thúc; nếu bộ nhớ vẫn duy trì ở mức cao và không giảm về trạng thái ổn định ban đầu, khi đó mới cần xem xét khả năng rò rỉ.
+
+\subsection{Kết luận kiểm thử hiệu năng}
+
+
+
+Qua bốn kịch bản kiểm thử với mức tải tăng dần từ 5.000 đến 10.000 người dùng đồng thời, có thể rút ra một số nhận xét tổng quát về khả năng chịu tải của hệ thống Chattrix trong điều kiện hiện tại.
+
+Hệ thống hoạt động \textbf{ổn định và đáng tin cậy} ở mức tải từ 5.000 đến 8.000 kết nối đồng thời: toàn bộ kết nối WebSocket được thiết lập và duy trì xuyên suốt bài kiểm thử, CPU và RAM duy trì ở mức có thể kiểm soát được, và cơ chế GC của Go hoạt động đúng chu kỳ. Tuy nhiên, khi vượt ngưỡng \textbf{8.000–8.600 kết nối}, hệ thống bắt đầu bộc lộ các điểm yếu cấu trúc: CPU bão hòa hoàn toàn trong pha tăng tải, tầng lưu trữ MongoDB trở thành điểm nghẽn khiến toàn bộ pipeline xử lý đình trệ, và hệ thống rơi vào trạng thái \textit{Congestion Collapse} — vẫn duy trì kết nối nhưng không còn xử lý được tin nhắn, dẫn đến sự cố im lặng khó phát hiện trong môi trường thực tế.
+
+Để nâng cao khả năng mở rộng và đáp ứng các mức tải lớn hơn trong tương lai, một số hướng cải tiến có thể được xem xét. Trước hết, việc triển khai \textbf{Load Balancer} (chẳng hạn NGINX hoặc HAProxy) để phân phối kết nối WebSocket đồng đều across nhiều instance máy chủ sẽ giúp loại bỏ điểm đơn lỗi và tăng tổng throughput theo chiều ngang. Song song đó, bổ sung \textbf{Redis} làm lớp cache trung gian cho các thao tác đọc thường xuyên — như thông tin phòng chat, danh sách thành viên và trạng thái người dùng — sẽ giảm đáng kể số lượng truy vấn trực tiếp xuống MongoDB, từ đó giảm áp lực lên tầng lưu trữ vốn là điểm nghẽn chính trong kịch bản 10.000 người dùng. Ngoài ra, Redis Pub/Sub hoặc Redis Streams cũng có thể thay thế một phần vai trò của Kafka trong việc phân phát tin nhắn real-time giữa các node, giúp giảm độ trễ end-to-end. Về phía cơ sở dữ liệu, việc cấu hình \textbf{MongoDB Replica Set} kết hợp với tăng giới hạn Connection Pool và tối ưu chỉ mục sẽ cải thiện khả năng ghi đồng thời. Cuối cùng, cần bổ sung cơ chế \textbf{backpressure} rõ ràng tại tầng Consumer — ví dụ giới hạn tốc độ nhận tin nhắn từ phía client khi hàng đợi nội bộ vượt ngưỡng — để tránh tình trạng tích lũy bộ nhớ không kiểm soát và bảo vệ hệ thống khỏi nguy cơ OOM khi tải đột biến.
+
+

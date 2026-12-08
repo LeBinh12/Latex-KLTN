@@ -1,0 +1,29 @@
+\newpage
+\centerline{\bf \large\MakeUppercase{KẾT LUẬN}}
+\vspace{20pt}
+
+Xây dựng một nền tảng nhắn tin và cộng tác thời gian thực có khả năng chịu tải cao là bài toán đòi hỏi sự kết hợp chặt chẽ giữa thiết kế kiến trúc, lựa chọn công nghệ và kiểm chứng hiệu năng thực tế. Qua quá trình nghiên cứu và phát triển, đề tài đã đạt được một số kết quả đáng kể, đồng thời chỉ ra các hạn chế cần tiếp tục hoàn thiện.
+
+\textit{a) Kết quả đạt được.} Hệ thống nhắn tin đã được thiết kế, phát triển và triển khai hoàn chỉnh với các thành phần chính bao gồm Backend Golang, Frontend React/TypeScript và hạ tầng container hóa bằng Docker. Cụ thể:
+
+\begin{enumerate}
+	\item[(1)] Hệ thống cung cấp đầy đủ các API RESTful kết hợp với WebSocket để xử lý giao tiếp thời gian thực. Các middleware quan trọng như JWT Authentication, Recovery, Logger và CORS đã được tích hợp, đảm bảo tính bảo mật và ổn định trong vận hành. Các chức năng nghiệp vụ cốt lõi bao gồm quản lý nhóm trò chuyện, gửi/nhận tin nhắn, giao việc và tạo bình chọn đã được xây dựng hoàn chỉnh.
+	
+	\item[(2)] Hệ thống tích hợp Apache Kafka theo mô hình Producer/Consumer nhằm xử lý bất đồng bộ và tăng khả năng mở rộng, kết hợp với Elasticsearch để đánh chỉ mục và tìm kiếm tin nhắn theo thời gian thực. Ngoài ra, một module Load Test nội bộ đã được phát triển để mô phỏng lượng lớn người dùng truy cập đồng thời, phục vụ đánh giá hiệu năng hệ thống một cách có hệ thống.
+	
+	\item[(3)] Giao diện người dùng được xây dựng bằng React và TypeScript với thiết kế hiện đại, hỗ trợ Responsive trên nhiều thiết bị. Các thành phần phức tạp như trình phát tin nhắn thoại, bộ lọc tin nhắn, biểu mẫu giao việc và chức năng ghim tin nhắn đã được hiện thực hóa. Admin Dashboard cung cấp khả năng theo dõi hoạt động hệ thống thông qua biểu đồ thống kê trực quan.
+	
+	\item[(4)] Kết quả kiểm thử tải cho thấy hệ thống duy trì hoạt động ổn định ở mức \textbf{5.000 đến 8.000 kết nối WebSocket đồng thời} trong suốt 6.000 giây kiểm thử, không ghi nhận mất kết nối. Ngưỡng tới hạn được xác định ở mức \textbf{8.000–8.600 kết nối}, vượt quá ngưỡng này hệ thống rơi vào trạng thái tắc nghẽn do bottleneck tại tầng lưu trữ MongoDB.
+\end{enumerate}
+
+\textit{b) Hạn chế và hướng phát triển.} Bên cạnh các kết quả đạt được, hệ thống vẫn còn một số hạn chế cần tiếp tục nghiên cứu và cải thiện trong các giai đoạn tiếp theo:
+
+\begin{enumerate}
+	\item[(1)] Cơ chế bảo mật hiện tại mới dừng ở mức xác thực kết nối và phân quyền cơ bản, chưa hỗ trợ mã hóa đầu cuối (E2EE). Trong tương lai, hệ thống cần xây dựng lộ trình triển khai E2EE theo các nguyên tắc của Signal Protocol, kết hợp thuật toán \textit{AES-256} cho mã hóa nội dung và \textit{Elliptic Curve Cryptography (ECC)} cho trao đổi khóa, đồng thời bổ sung cơ chế \textit{forward secrecy} và \textit{key rotation} nhằm đảm bảo an toàn dữ liệu ở quy mô lớn.
+	
+	\item[(2)] Khả năng mở rộng theo chiều ngang hiện còn phụ thuộc nhiều vào cấu hình thủ công. Để vượt qua ngưỡng giới hạn hiện tại, cần triển khai \textbf{Load Balancer} (NGINX hoặc HAProxy) để phân phối kết nối đồng đều across nhiều instance, bổ sung \textbf{Redis} làm lớp cache trung gian giảm áp lực lên MongoDB, đồng thời hướng đến tự động hóa mở rộng cho Kafka và WebSocket Gateway.
+	
+	\item[(3)] Giao diện client chưa hỗ trợ chế độ ngoại tuyến. Hệ thống cần tích hợp cơ chế lưu trữ cục bộ thông qua \textit{IndexedDB} hoặc \textit{SQLite} theo mô hình offline-first, cho phép hiển thị tin nhắn đã tải trước đó và đồng bộ thông minh khi kết nối được khôi phục.
+	
+	\item[(4)] Dung lượng lưu trữ có thể tăng nhanh theo thời gian do toàn bộ lịch sử tin nhắn được lưu tại MongoDB. Cần bổ sung cơ chế lưu trữ lạnh (cold storage) và dọn dẹp dữ liệu định kỳ nhằm duy trì hiệu năng truy vấn khi khối lượng dữ liệu ngày càng lớn.
+\end{enumerate}

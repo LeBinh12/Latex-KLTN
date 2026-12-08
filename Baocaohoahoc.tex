@@ -1,0 +1,202 @@
+\documentclass[12pt, a4paper, reqno, oneside]{book}
+\usepackage{amsmath,amsxtra,amssymb,latexsym, amscd,amsthm}
+\usepackage{tikz}
+\usepackage{indentfirst}
+\usepackage{color}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\usepackage[mathscr]{eucal}
+\usepackage{amsfonts}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage[labelfont=bf]{caption}
+\usepackage{sectsty}
+\usepackage{indentfirst}
+\usepackage{blindtext}
+\usepackage{scrextend}
+\usepackage{array}
+\usepackage{subfigure}
+\usetikzlibrary{arrows} 
+\usepackage{pgf,tikz}
+\usepackage[normalem]{ulem}
+\usepackage[noend]{algpseudocode}
+\usepackage[linesnumbered, ruled,vlined, resetcount, algochapter]{algorithm2e}
+%\usepackage[ruled,vlined,linesnumbered,algo2e,resetcount,algochapter]{algorithm2e}
+%\usepackage{algorithm}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{xurl}
+%\addtokomafont{labelinglabel}{\sffamily}
+
+\usepackage{enumitem}
+\makeatletter
+	
+%\input setbmp
+\usepackage[unicode]{hyperref}
+\usepackage{titledot}
+\titlename{Chương}
+\titleformat{\section}
+       {\normalfont\fontsize{13}{13}\bfseries}{\thesection}{1.3em}{}
+\titleformat{\subsection}
+       {\normalfont\fontsize{12.5}{12.5}\bfseries}{\thesubsection}{1.3em}{}
+%\titleformat{\subsubsection}
+%     {\normalfont\fontsize{13}{13}\itshape}{\thesubsubsection}{1.3em}{}
+\titleformat{\subsubsection}
+       {\normalfont\fontsize{12.5}{12.5}\itshape}{\thesubsubsection}{1.3em}{}
+\captionsetup{labelfont=bf}
+
+%+ Can le van ban
+%\setlength{\oddsidemargin}{0in}
+\setlength{\textwidth}{5.0in}
+%\setlength{\topmargin}{-0.5in}
+\setlength{\textheight}{9.25in}
+\renewcommand{\baselinestretch}{1.1}
+
+\setcounter{secnumdepth}{4}
+\usepackage[left=3.5cm, right=2.0cm, top=3.0cm, bottom=3.0cm]{geometry}
+
+
+%\renewcommand{\labelitemi}{$-$}
+%\renewcommand{\labelitemii}{$+$}
+
+%+ Dinh nghia mot so ky hieu toan hoc.
+\def\B{\mathscr B}
+\def\one{\mathbf 1}
+\def\R{{\mathbb R}}
+\def\LL{{\mathbb L}}
+\newcommand\abs[1]{|#1|}
+\newcommand\set[1]{\{#1\}}
+\newcommand\norm[1]{||#1||}
+\DeclareMathOperator{\vrai}{vrai}
+\DeclareMathOperator{\const}{const}
+\newcommand{\eoproof}{\hfill $\square$}
+\newcommand{\spro}[1]{\left<#1\right>}
+\newcommand{\argmin}{\arg\min}
+
+%\renewcommand{\theequation}{\arabic{chapter}.\arabic{section}.\arabic{equation}}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+%\newtheorem{lemma}{\bf Bổ đề}[section]
+%\newtheorem{proposition}{\bf Mệnh đề}[section]
+%\newtheorem{corollary}{\bf Hệ quả}[section]
+\newtheorem{definition}{\bf Định nghĩa}[chapter]
+\newtheorem{theorem}{\bf Định lý}[chapter]
+\chapterfont{\centering \Large}
+
+\newcounter{example}[chapter]
+\newenvironment{example}[1][]{\refstepcounter{example}\par\medskip
+\textbf{Ví dụ~\thechapter.\theexample: #1} \rmfamily}{\medskip}
+
+\titlespacing\section{0pt}{12pt plus 4pt minus 2pt}{0pt plus 2pt minus 2pt}
+\titlespacing\subsection{0pt}{12pt plus 4pt minus 2pt}{0pt plus 2pt minus 2pt}
+\titlespacing\subsubsection{0pt}{12pt plus 4pt minus 2pt}{0pt plus 2pt minus 2pt}
+
+
+%+ Bat dau tai lieu tai day.
+\begin{document}
+	
+\SetKwInput{KwData}{Input}
+\SetKwInput{KwResult}{Output}
+ 	
+\pagenumbering{roman}%gobble}
+\captionsetup[figure]{labelfont={},labelformat={default},labelsep=period,name={Hình}}
+\captionsetup[table]{labelfont={},labelformat={default},labelsep=period,name={Bảng}}
+
+%+ ====================================================
+\makeatletter
+
+%\renewcommand\thealgorithm{\thechapter.\arabic{algorithm}} 
+%\@addtoreset{algorithm}{chapter} 
+
+\renewcommand{\ps@myheadings}{
+\renewcommand{\@oddhead}{\textsf{Luận án Tiến sĩ- ngành Khoa học máy tính}\hfil\textrm{\thepage}}
+\renewcommand{\@oddfoot}{\textsf{Lương Thái Ngọc - Nghiên cứu sinh 2015-2018 }\hfil}
+}
+
+\makeatother 
+
+%+ Page style
+\newpage
+\input bialuanan
+\input biaphu
+
+
+\setlength{\parskip}{0.7em}
+\setlength{\parindent}{1.1cm}
+\setcounter{page}{0}
+\pagestyle{plain}
+\newpage
+\vspace*{5cm}
+\addcontentsline{toc}{section}{Lời cam đoan}
+\input loicamon\
+\addcontentsline{toc}{section}{Lời cảm ơn}
+
+\setlength{\parskip}{0.1em}
+\renewcommand{\contentsname}{\centering \large \bf MỤC LỤC}
+\renewcommand{\listfigurename}{\centering \large \bf DANH MỤC HÌNH ẢNH VÀ ĐỒ THỊ}
+\renewcommand{\listtablename}{\centering \large \bf DANH MỤC BẢNG BIỂU}
+
+\newpage
+\addcontentsline{toc}{section}{Mục lục}
+\tableofcontents
+
+\pagestyle{plain}
+\newpage
+
+\input tuviettat
+\addcontentsline{toc}{section}{Danh mục từ viết tắt}
+\newpage
+
+% \addcontentsline{toc}{section}{Danh mục ký hiệu}
+\input kyhieu
+
+\newpage
+\listoffigures
+\addcontentsline{toc}{section}{Danh mục hình ảnh và đồ thị}
+
+\newpage
+\addcontentsline{toc}{section}{Danh mục bảng biểu}
+\listoftables
+
+\newpage
+\setcounter{page}{0}
+\pagenumbering{arabic}
+\setlength{\parskip}{0.7em}
+\addcontentsline{toc}{section}{Mở đầu}
+`
+\input {modau}
+
+\newpage
+\input {chuong1}
+
+\newpage
+\input {chuong2}
+
+\newpage
+\input {evaluation}
+
+%\newpage
+%\input {chuong4}
+
+\addcontentsline{toc}{section}{KẾT LUẬN}
+\input {Ketluan}
+
+
+\newpage
+\renewcommand{\bibname}{\vspace{-15mm} \centering \large \bf TÀI LIỆU THAM KHẢO}
+% \addcontentsline{toc}{section}{TÀI LIỆU THAM KHẢO}
+{\small 
+	\input {Tailieuthamkhao}
+}
+
+%\newpage
+%\addcontentsline{toc}{section}{PHỤ LỤC}
+%\input {Phuluc}
+
+\end{document}
