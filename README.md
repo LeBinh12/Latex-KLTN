@@ -1,6 +1,6 @@
 # Báo cáo Khóa luận Tốt nghiệp (LaTeX)
 
-**Đề tài:** Xây dựng website phản hồi và phản hồi kiến nghị của sinh viên
+**Đề tài:** Xây dựng website nhắn tin và thông báo thời gian thực
 **Sinh viên thực hiện:** Lê Phước Bình — MSSV 0022410512 — Lớp ĐHCNTT22A
 **Giảng viên hướng dẫn:** ThS. Nguyễn Quốc Anh
 **Đơn vị:** Trường Đại học Đồng Tháp — Năm học 2025–2026
